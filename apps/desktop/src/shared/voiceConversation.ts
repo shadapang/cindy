@@ -1,8 +1,10 @@
 import type { VoiceCallRecord } from '@cindy/maker-core';
+export { readVoiceCallRecord } from '@cindy/maker-shared/voice-call-record';
 export type { VoiceCallRecord } from '@cindy/maker-core';
 import type { AudioTrace, ConversationInputEvent } from '@cindy/voice-input-core';
 import type { AgentKind } from '@cindy/model-providers';
 import type { AgentRequestReceipt } from './forwardedRequest.js';
+import type { RealtimeVoiceSelection, RealtimeVoiceModel, RealtimeVoiceEvent, RealtimePlaybackPosition } from './realtimeVoice.js';
 
 /** Display-only recognition of the existing host-generated dispatch id and
  * protected source receipt. Never use this marker as permission or acceptance.
@@ -24,23 +26,72 @@ export function isVoiceCallTaskMessage(
     && clientId.length > prefix.length + suffix.length;
 }
 
-/** Persisted metadata can come from an older or incomplete history projection. */
-export function readVoiceCallRecord(value: unknown): VoiceCallRecord | null {
-  if (!value || typeof value !== 'object') return null;
-  const record = value as Partial<VoiceCallRecord>;
-  if (record.version !== 1 || typeof record.callId !== 'string'
-    || !Number.isFinite(record.startedAt)
-    || (record.endedAt !== undefined && !Number.isFinite(record.endedAt))
-    || !Array.isArray(record.turns) || record.turns.length > 2_000
-    || !Array.isArray(record.handoffs) || record.handoffs.length > 2_000) return null;
-  if (!record.turns.every(turn => turn && typeof turn.id === 'string'
-    && (turn.role === 'user' || turn.role === 'assistant') && typeof turn.text === 'string'
-    && Number.isFinite(turn.createdAt) && typeof turn.complete === 'boolean')) return null;
-  if (!record.handoffs.every(task => task && typeof task.id === 'string'
-    && typeof task.inputId === 'string' && typeof task.text === 'string'
-    && ['sending', 'accepted', 'failed', 'completed'].includes(task.state))) return null;
-  return record as VoiceCallRecord;
-}
+/** Presentation frame of the one live call, published by the main window's call host. */
+export type VoiceCallSnapshot = {
+  callRecord?: VoiceCallRecord;
+  phase:
+    | 'idle'
+    | 'connecting'
+    | 'microphone'
+    | 'listening'
+    | 'thinking'
+    | 'preparing'
+    | 'speaking'
+    | 'paused'
+    | 'error';
+  transcript: string;
+  unsent: string;
+  /** Partial question answers must never be concatenated into ordinary chat. */
+  questionDraft?: string;
+  level: number;
+  error: 'connection' | 'busy' | 'microphone' | 'send' | 'speech' | 'speechTimeout' | null;
+  muted: boolean;
+  microphonePending: boolean;
+  microphoneError: boolean;
+  /** "Recognize my voice" just muted someone else; cleared shortly after. */
+  speakerFiltered: boolean;
+  /** Non-null while a dropped realtime socket is automatically reconnecting in place. */
+  reconnecting?: { attempt: number; maxAttempts: number } | null;
+  exitCountdown: {
+    reason: 'idle' | 'farewell' | 'semantic';
+    secondsRemaining: number;
+    waitingForSend?: boolean;
+  } | null;
+};
+export type VoiceCallBot = {
+  id: string;
+  name: string;
+  templateId?: string;
+  avatar?: string | null;
+  avatarColor?: string | null;
+};
+/** A call is owned by the app, not by a task page: every window renders this same state. */
+export type VoiceCallStatus = {
+  /** False only during the exit transition, before the status is cleared. */
+  open: boolean;
+  bot: VoiceCallBot;
+  sessionId: string;
+  callId: string | null;
+  state: VoiceCallSnapshot;
+  loading: boolean;
+  blocked: boolean;
+  configurationError: boolean;
+  questionPending: boolean;
+  /** The task asks a question, but its card is not on screen in the host window. */
+  questionElsewhere: boolean;
+};
+/** Level-only updates keep PCM-rate meters from cloning the call record over IPC. */
+export type VoiceCallStatusUpdate =
+  | { status: VoiceCallStatus | null }
+  | { level: number }
+  /** The main window's call host can (or can no longer) receive commands. Never broadcast. */
+  | { ready: boolean };
+export type VoiceCallCommand =
+  | { type: 'start'; bot: VoiceCallBot; sessionId: string }
+  | {
+      type: 'end' | 'mute' | 'interrupt' | 'send' | 'cancel-exit' | 'resume';
+      sessionId: string;
+    };
 
 /** Call-local exit decision, observed alongside normal message dispatch.
  * true offers a cancellable countdown after acceptance; submit_then_exit closes
@@ -61,6 +112,7 @@ export type SpeechModelSelection = {
   protocol?: SpeechProtocol;
 };
 export type VoiceConversationSelection = SpeechModelSelection & {
+  mode?: 'speech';
   voice: string;
   /** Explicit per-companion synthesis speed. Absent keeps the provider default (1×). */
   speed?: number;
@@ -74,7 +126,8 @@ export type SpeechVoiceCatalog = {
   /** Public references and verified entries remain usable after a partial private lookup. */
   customVoicesUnavailable?: boolean;
 };
-export type SpeechPreviewStart = VoiceConversationSelection & {
+export type VoicePreviewSelection = VoiceConversationSelection | RealtimeVoiceSelection;
+export type SpeechPreviewStart = VoicePreviewSelection & {
   previewId: string;
   botId: string;
   sessionId: string;
@@ -101,6 +154,9 @@ export type VoiceConversationPreference = {
   customized: boolean;
   /** Absent on older local bridges; the current default is enabled. */
   sentencePlayback?: boolean;
+  realtimeSelection?: RealtimeVoiceSelection | null;
+  /** Inactive choice for the settings picker only. */
+  previousRealtimeSelection?: RealtimeVoiceSelection;
 };
 /** Local-only synthesis result. PCM remains pull-driven; encoded segments are
  * received during bounded prefetch and decoded by the sandboxed audio player. */
@@ -120,14 +176,28 @@ export type VoiceConversationEvent = {
   callId: string;
   /** Identifies the ASR capture generation; ended events have no input generation. */
   inputGeneration?: number;
-  event: ConversationInputEvent | { type: 'ended' } | { type: 'call-record'; record: VoiceCallRecord };
+  event:
+    | ConversationInputEvent
+    | RealtimeVoiceEvent
+    | { type: 'ended' }
+    | { type: 'call-record'; record: VoiceCallRecord }
+    /** "Recognize my voice" muted speech judged to be someone else. */
+    | { type: 'speaker-filtered' }
+    /** Local dictation temporarily suspended/resumed this desktop call's mic and playback. */
+    | { type: 'dictation-suspended'; suspended: boolean };
 };
-export type VoiceConversationStart = VoiceConversationSelection & {
+export type VoiceCallSelection = VoiceConversationSelection | RealtimeVoiceSelection;
+export type VoiceConversationStart = VoiceCallSelection & {
   callId: string;
   botId: string;
   sessionId: string;
 };
 export interface VoiceConversationApi {
+  realtimeCustomVoices?(route: Pick<RealtimeVoiceSelection, 'providerId' | 'agent' | 'modelId'>, requestId: string): Promise<SpeechVoiceCatalog>;
+  cancelRealtimeCustomVoices?(requestId: string): Promise<void>;
+  realtimeModels?(): Promise<RealtimeVoiceModel[]>;
+  setRealtimePreference?(botId: string, selection: RealtimeVoiceSelection | null): Promise<VoiceConversationPreference>;
+  setRealtimeQuestion?(callId: string, pending: boolean): Promise<void>;
   models(): Promise<VoiceConversationModel[]>;
   voices(selection: SpeechModelSelection): Promise<SpeechVoiceCatalog>;
   preview(input: SpeechPreviewStart): Promise<SpeechAudioResult>;
@@ -168,8 +238,16 @@ export interface VoiceConversationApi {
     streaming?: boolean;
   }): Promise<SpeechStartResult>;
   readSpeech(callId: string, requestId: string): Promise<{ pcm: ArrayBuffer; done: boolean }>;
-  interrupt(callId: string): Promise<void>;
+  interrupt(callId: string, position?: RealtimePlaybackPosition, throughResponse?: number): Promise<void>;
   onEvent(callback: (event: VoiceConversationEvent) => void): () => void;
+  /** Reads the live call and subscribes this window to its later updates. */
+  callStatus(): Promise<VoiceCallStatus | null>;
+  /** Main window only: Main ignores status published by any other window. */
+  publishCallStatus(update: VoiceCallStatusUpdate): void;
+  /** Routes an operation to the main window, which owns capture and playback. */
+  callCommand(command: VoiceCallCommand): Promise<{ ok: boolean }>;
+  onCallStatus(callback: (update: VoiceCallStatusUpdate) => void): () => void;
+  onCallCommand(callback: (command: VoiceCallCommand) => void): () => void;
 }
 
 export function normalizeVoiceConversationSelection(

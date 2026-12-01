@@ -9,11 +9,12 @@ import { TelegramApiError } from '@cindy/im';
 
 import {
   beginChannelToolScope,
+  beginTelegramReplyMediaScope,
   resetChannelToolScopeForTests,
   type TelegramToolScope,
   type TelegramToolTransport,
 } from '../../im/shared/channelToolScope';
-import { createTelegramBotMcpServer, TELEGRAM_DOWNLOAD_SUBDIR, type TelegramBotMcpDeps } from '../telegramBotMcpServer';
+import { createTelegramBotMcpServer, TELEGRAM_DOWNLOAD_SUBDIR } from '../telegramBotMcpServer';
 
 vi.mock('../../logger.js', () => ({
   createLogger: () => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }),
@@ -105,13 +106,12 @@ function ownerDmScope(t: FakeTransport): TelegramToolScope {
 async function withServer(
   scope: TelegramToolScope | null,
   run: (call: (name: string, args?: Record<string, unknown>) => Promise<Record<string, unknown>>) => Promise<void>,
-  options: { workingDir?: string; contextInstanceId?: string; prepareOutboundImage?: TelegramBotMcpDeps['prepareOutboundImage'] } = {},
+  options: { workingDir?: string; contextInstanceId?: string } = {},
 ) {
   const release = scope
     ? beginChannelToolScope({ sessionId: 's-1', sessionInstanceId: 'i-1', scope })
     : null;
   const server = createTelegramBotMcpServer({
-    prepareOutboundImage: options.prepareOutboundImage,
     getSessionContext: () => ({
       agentKind: 'claude-code',
       workingDir: options.workingDir ?? '/tmp/task',
@@ -140,28 +140,6 @@ afterEach(() => {
 });
 
 describe('cindy_telegram_bot scope gate', () => {
-  // Unit: the real send_media handler must expose local sent photos in chat;
-  // existing media tests covered only transport and file permission behavior.
-  it('returns a local photo preview while URL and file-id sends retain their existing behavior', async () => {
-    const t = fakeTransport();
-    const source = path.join(os.tmpdir(), 'photo.png');
-    const stored = path.join(os.tmpdir(), 'stored.png');
-    const url = `cindy-media://blobs/${'a'.repeat(64)}.png`;
-    const prepareOutboundImage = vi.fn(async () => ({ path: stored, url }));
-    await withServer(ownerDmScope(t), async (call) => {
-      expect(await call('send_media', { kind: 'photo', path: source, caption: 'design' })).toMatchObject({
-        ok: true, xdt_image_urls: [url], _xdt_forward_media: false,
-      });
-      expect(t.sendMedia).toHaveBeenCalledExactlyOnceWith('123', { kind: 'photo', absPath: stored, caption: 'design' });
-      for (const input of [{ url: 'https://example.test/photo.png' }, { file_id: 'photo-id' }]) {
-        const sent = await call('send_media', { kind: 'photo', ...input });
-        expect(sent.ok).toBe(true);
-        expect(sent.xdt_image_urls).toBeUndefined();
-      }
-      expect(prepareOutboundImage).toHaveBeenCalledExactlyOnceWith(source);
-    }, { prepareOutboundImage });
-  });
-
   it('fails closed without an active scope, and when the session instance changed', async () => {
     await withServer(null, async (call) => {
       const r = await call('send_text', { text: 'hi' });
@@ -223,7 +201,8 @@ describe('cindy_telegram_bot sends into the current lane', () => {
     });
   });
 
-  it('send_media goes through the transport; guests may only upload files inside the task directory', async () => {
+  // Unit regression: late question replies retain the same realpath boundary as guest turns.
+  it.each(['turn', 'late-answer'])('send_media enforces guest file limits for %s', async (mode) => {
     const t = fakeTransport();
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tg-mcp-'));
     try {
@@ -240,8 +219,12 @@ describe('cindy_telegram_bot sends into the current lane', () => {
       // Windows junctions keep this regression runnable without symlink privileges.
       fs.symlinkSync(outsideDir, escapeDir, process.platform === 'win32' ? 'junction' : 'dir');
       const escapeLink = path.join(escapeDir, 'private.txt');
+      const releaseReply = mode === 'late-answer' ? beginTelegramReplyMediaScope({
+        sessionId: 's-1', sessionInstanceId: 'i-1',
+        scope: { im: t, laneUserId: 'g/-100/7', requesterIsOwner: false }, isActive: () => true,
+      }) : () => {};
       await withServer(
-        groupScope(t),
+        mode === 'turn' ? groupScope(t) : null,
         async (call) => {
           expect(await call('send_media', { kind: 'photo', path: inside, caption: 'c' })).toMatchObject({
             ok: true,
@@ -265,6 +248,7 @@ describe('cindy_telegram_bot sends into the current lane', () => {
         },
         { workingDir },
       );
+      releaseReply();
       // The owner may send any absolute path (same as the Feishu send_file_to_user tool).
       await withServer(ownerDmScope(t), async (call) => {
         expect(await call('send_media', { kind: 'document', path: outside })).toMatchObject({ ok: true });
@@ -412,5 +396,46 @@ describe('cindy_telegram_bot owner-only and call_api boundaries', () => {
       // Cross-chat sends are not echoed into the DM lane window (nothing to echo for a DM anyway).
       expect(t.echoes).toEqual([]);
     });
+  });
+});
+
+// Regression: task-result turns had no Telegram scope, so screenshots could not be delivered.
+// Unit, real MCP handlers: distinguish media-only authority from full inbound authority and expiry.
+describe('background reply media', () => {
+  it('sends all media sources only to the admitted topic without granting other tools', async () => {
+    const t = fakeTransport();
+    let active = true;
+    const release = beginTelegramReplyMediaScope({
+      sessionId: 's-1', sessionInstanceId: 'i-1', scope: { im: t, laneUserId: 'g/-100/7' },
+      isActive: () => active,
+    });
+    try {
+      await withServer(null, async call => {
+        // Background delivery has no extra kind/source/root restrictions; transport validates payloads.
+        for (const kind of ['photo', 'document', 'video', 'audio', 'voice', 'animation', 'sticker', 'video_note']) {
+          for (const [source, value, transportField] of [
+            ['path', '/outside-task/result.bin', 'absPath'],
+            ['url', 'https://example.com/result', 'url'],
+            ['file_id', 'telegram-file-id', 'fileId'],
+          ]) {
+            expect(await call('send_media', { kind, [source]: value, caption: 'result', reply_to_message_id: '81' })).toMatchObject({ ok: true });
+            expect(t.sendMedia).toHaveBeenLastCalledWith('g/-100/7', {
+              kind, [transportField]: value, caption: 'result', replyToMessageId: '81',
+            });
+          }
+        }
+        expect(await call('send_text', { text: 'hi' })).toMatchObject({ errorCode: 'NO_ACTIVE_TELEGRAM_SCOPE' });
+        expect(await call('call_api', { method: 'sendMessage', params: { chat_id: '-200', text: 'hi' } })).toMatchObject({ errorCode: 'NO_ACTIVE_TELEGRAM_SCOPE' });
+        expect(await call('send_media', { kind: 'document', path: 'relative.txt' })).toMatchObject({ errorCode: 'PATH_NOT_ABSOLUTE' });
+        expect(await call('send_media', { kind: 'document', path: '/result.txt', reply_to_message_id: 'invalid' })).toMatchObject({ errorCode: 'INVALID_MESSAGE_ID' });
+        active = false;
+        expect(await call('send_media', { kind: 'document', path: '/result.txt' })).toMatchObject({ errorCode: 'NO_ACTIVE_TELEGRAM_SCOPE' });
+        expect(t.sendMedia).toHaveBeenCalledTimes(24);
+      });
+      active = true;
+      await withServer(null, async call => {
+        expect(await call('send_media', { kind: 'document', path: '/result.txt' })).toMatchObject({ errorCode: 'NO_ACTIVE_TELEGRAM_SCOPE' });
+      }, { contextInstanceId: 'replacement' });
+    } finally { release(); }
   });
 });

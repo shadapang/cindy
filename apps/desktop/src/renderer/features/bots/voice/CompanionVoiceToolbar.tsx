@@ -1,23 +1,34 @@
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
-import { MessageSquareText, Mic, MicOff, PhoneOff, Send, Settings2, VolumeX } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CircleAlert,
+  MessageSquareText,
+  Mic,
+  MicOff,
+  PhoneOff,
+  Send,
+  Settings2,
+  VolumeX,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tip } from '@/components/ui/tooltip';
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { BotAvatar } from '../BotAvatar';
-import type { BotChatIdentity } from '../BotSessionContentHeader';
+import type { VoiceCallBot } from '@/../shared/voiceConversation';
 import type { VoiceSnapshot } from './VoiceConversationController';
 import './voiceConversation.css';
 import { VoiceCallDuration, VoiceCallTranscript } from './VoiceCallTranscript';
 
 type Props = {
   callOpen?: boolean;
-  bot: BotChatIdentity;
+  bot: VoiceCallBot;
   state: VoiceSnapshot;
   loading: boolean;
   blocked: boolean;
   questionPending?: boolean;
+  questionElsewhere?: boolean;
   configurationError: boolean;
   titleRef: RefObject<HTMLHeadingElement | null>;
   onResume(): void;
@@ -28,6 +39,7 @@ type Props = {
   onClose(): void;
   onConfigure(): void;
   onOpenTask?(clientId: string): void;
+  onOpenConversation?(): void;
 };
 
 /** Presentation only: expanding details must never recreate capture, playback or exit timers. */
@@ -47,6 +59,10 @@ export function CompanionVoiceToolbar(props: Props) {
   useEffect(() => {
     if (!callOpen) setExpanded(false);
   }, [callOpen]);
+  const reconnecting = !props.blocked && Boolean(state.reconnecting);
+  const disconnected =
+    !props.blocked &&
+    (state.phase === 'error' || Boolean(state.error) || props.configurationError);
   const active =
     !props.blocked &&
     (props.loading ||
@@ -55,15 +71,30 @@ export function CompanionVoiceToolbar(props: Props) {
       ));
   const status = props.blocked
     ? 'confirmation'
-    : props.loading && state.phase === 'idle'
-      ? 'loading'
-      : state.muted && state.phase === 'listening'
-        ? 'muted'
-        : props.questionPending && state.phase === 'listening'
-          ? 'question'
-          : state.phase;
-  const waiting = ['loading', 'connecting', 'microphone', 'thinking', 'preparing'].includes(status);
-  const wave = status === 'listening' || status === 'speaking' || status === 'question';
+    : reconnecting
+      ? 'reconnecting'
+      : props.loading && state.phase === 'idle'
+        ? 'loading'
+        : state.muted && state.phase === 'listening'
+          ? 'muted'
+          : props.questionPending && state.phase === 'listening'
+            ? 'question'
+            : props.questionElsewhere && state.phase === 'listening'
+              ? 'questionElsewhere'
+              : state.phase;
+  const waiting = [
+    'loading',
+    'connecting',
+    'reconnecting',
+    'microphone',
+    'thinking',
+    'preparing',
+  ].includes(status);
+  const wave =
+    status === 'listening' ||
+    status === 'speaking' ||
+    status === 'question' ||
+    status === 'questionElsewhere';
   // A late send failure can coexist with new input. Keep both visible; the
   // controller still owns their ordering and the existing retry/send action.
   const text = [state.unsent, state.questionDraft, state.transcript].filter(Boolean).join('\n');
@@ -187,6 +218,7 @@ export function CompanionVoiceToolbar(props: Props) {
           <div
             ref={bar}
             className="companion-voice-bar"
+            data-state={disconnected ? 'error' : reconnecting ? 'reconnecting' : undefined}
             onPointerDownCapture={(event) => {
               controlPointerDown.current = event.nativeEvent;
             }}
@@ -198,7 +230,13 @@ export function CompanionVoiceToolbar(props: Props) {
                   <span className="truncate text-13 font-medium">{props.bot.name}</span>
                 </div>
                 <p
-                  className="text-11 leading-4 text-[var(--text-secondary)]"
+                  className={
+                    disconnected
+                      ? 'text-11 leading-[1.455] font-medium text-[var(--error-fg)]'
+                      : reconnecting
+                        ? 'text-11 leading-[1.455] font-medium text-[var(--warning-fg)]'
+                        : 'text-11 leading-[1.455] text-[var(--text-secondary)]'
+                  }
                   role="status"
                   aria-live="polite"
                 >
@@ -208,7 +246,9 @@ export function CompanionVoiceToolbar(props: Props) {
                           ? 'bots.voiceMode.exit.sending'
                           : `bots.voiceMode.exit.${state.exitCountdown.reason}`,
                       )
-                    : t(`bots.voiceMode.status.${status}`)}
+                    : reconnecting && state.reconnecting
+                      ? t('bots.voiceMode.status.reconnecting', state.reconnecting)
+                      : t(`bots.voiceMode.status.${status}`)}
                 </p>
                 {state.exitCountdown && !state.exitCountdown.waitingForSend ? (
                   <p
@@ -224,6 +264,10 @@ export function CompanionVoiceToolbar(props: Props) {
                   <p className="mt-0.5 text-11 text-[var(--text-tertiary)]">
                     {t('bots.voiceMode.microphoneMuted')}
                   </p>
+                ) : state.speakerFiltered ? (
+                  <p className="mt-0.5 text-11 text-[var(--text-tertiary)]">
+                    {t('voiceInputOverlay.speakerFiltered')}
+                  </p>
                 ) : null}
               </div>
             </div>
@@ -234,7 +278,7 @@ export function CompanionVoiceToolbar(props: Props) {
                 </Button>
               ) : !active ? (
                 <Button
-                  variant="secondary"
+                  variant={disconnected ? 'primary' : 'secondary'}
                   size="md"
                   compact
                   onClick={props.onResume}
@@ -243,7 +287,9 @@ export function CompanionVoiceToolbar(props: Props) {
                   {t(
                     state.unsent || state.questionDraft
                       ? 'bots.voiceMode.retrySend'
-                      : 'bots.voiceMode.resume',
+                      : disconnected
+                        ? 'bots.voiceMode.reconnect'
+                        : 'bots.voiceMode.resume',
                   )}
                 </Button>
               ) : (
@@ -264,6 +310,20 @@ export function CompanionVoiceToolbar(props: Props) {
                   )}
                 </div>
               )}
+              {props.onOpenConversation ? (
+                <Tip text={t('bots.voiceMode.openConversation')}>
+                  <Button
+                    variant="secondary"
+                    tone="quiet"
+                    size="md"
+                    className="w-8 px-0"
+                    aria-label={t('bots.voiceMode.openConversation')}
+                    onClick={props.onOpenConversation}
+                  >
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </Button>
+                </Tip>
+              ) : null}
               <Tip text={detailsLabel}>
                 <PopoverTrigger asChild>
                   <Button
@@ -331,17 +391,20 @@ export function CompanionVoiceToolbar(props: Props) {
         </PopoverAnchor>
         {state.error ? (
           <p role="alert" className="companion-voice-error">
-            {t(`bots.voiceMode.errors.${state.error}`)}
+            <CircleAlert size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>{t(`bots.voiceMode.errors.${state.error}`)}</span>
           </p>
         ) : null}
         {state.microphoneError ? (
           <p role="alert" className="companion-voice-error">
-            {t('bots.voiceMode.microphoneResumeError')}
+            <CircleAlert size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>{t('bots.voiceMode.microphoneResumeError')}</span>
           </p>
         ) : null}
         {props.configurationError ? (
           <p role="alert" className="companion-voice-error">
-            {t('bots.voiceMode.preferenceError')}
+            <CircleAlert size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>{t('bots.voiceMode.preferenceError')}</span>
           </p>
         ) : null}
       </section>

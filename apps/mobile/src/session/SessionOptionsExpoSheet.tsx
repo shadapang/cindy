@@ -1,3 +1,4 @@
+import { sessionAllowsProjectMove, useSessionProjectMoveSheet } from './SessionProjectMoveSheet';
 import { useEffect, useState } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -26,7 +27,11 @@ import { useTheme, iconSize } from '@/theme';
 
 type SessionOptionsProps = {
   session?: RemoteSession | null;
+  inboxMode?: boolean;
   onAction(action: SessionSwipeAction): void;
+  onMove?(): void;
+  onOpenSharing?(): void;
+  sharingOnly?: boolean;
   onClose(): void;
   onClosed?(): void;
   pinnedAt: string | null | undefined;
@@ -35,11 +40,18 @@ type SessionOptionsProps = {
 };
 
 export function SessionOptionsPresenter(props: SessionOptionsProps) {
-  return Platform.OS === 'ios' ? (
-    <SessionOptionsExpoSheet {...props} />
-  ) : (
-    <SessionActionSheet {...props} />
-  );
+  const move = useSessionProjectMoveSheet();
+  const onMove = !props.sharingOnly && sessionAllowsProjectMove(props.session)
+    ? () => move.open(props.session!, props.onClose) : undefined;
+  const onClosed = () => { props.onClosed?.(); move.parentClosed(); };
+  return <>
+    {Platform.OS === 'ios' ? (
+      <SessionOptionsExpoSheet {...props} onMove={onMove} onClosed={onClosed} />
+    ) : (
+      <SessionActionSheet {...props} onMove={onMove} onClosed={onClosed} />
+    )}
+    {move.sheet}
+  </>;
 }
 
 const SWATCH_CELL = 44;
@@ -125,7 +137,11 @@ export function NativeTagShortcuts({ state }: { state: TaskTagsCompactState }) {
 
 function SessionOptionsExpoSheet({
   session,
+  inboxMode = false,
   onAction,
+  onMove,
+  onOpenSharing,
+  sharingOnly = false,
   onClose,
   onClosed,
   pinnedAt,
@@ -139,7 +155,7 @@ function SessionOptionsExpoSheet({
   useEffect(() => {
     if (!visible) setTagsExpanded(false);
   }, [visible]);
-  const menu = buildSessionActionMenu(pinnedAt, status);
+  const menu = sharingOnly ? [] : buildSessionActionMenu(pinnedAt, status, inboxMode ? session ?? undefined : undefined);
   const regular = menu.filter(
     (item) => !item.destructive && item.action !== 'archive' && item.action !== 'restore',
   );
@@ -159,6 +175,7 @@ function SessionOptionsExpoSheet({
       onClose={onClose}
       onClosed={onClosed}
       nativeContent
+      nativeEditMode={page === 'list' && tagPage.sorting}
       testID="home.sessionActions"
     >
       {!tagsExpanded ? (
@@ -171,20 +188,26 @@ function SessionOptionsExpoSheet({
               testID={`home.sessionActions.${item.action}`}
             />
           ))}
+          {onMove ? <ComposerNativeRow title={t('session.menu.moveToProject')}
+            onPress={onMove} testID="home.sessionActions.move" /> : null}
+          {onOpenSharing ? <ComposerNativeRow title={t('sharedTask.title')}
+            onPress={onOpenSharing} testID="session.sharingButton" /> : null}
         </Section>
       ) : null}
-      {visible && session ? (
+      {visible && session && !sharingOnly ? (
         <TaskTagsPanel
           key={`${session.canonicalDeviceId ?? session.deviceLinkDeviceId}:${session.id}`}
           session={session}
           expanded={tagsExpanded}
           onExpandedChange={setTagsExpanded}
           renderCompact={(state) => <NativeTagShortcuts state={state} />}
-          renderExpanded={(state) => <NativeTaskTagsExpanded state={state} />}
+          renderExpanded={(state) => (
+            <NativeTaskTagsExpanded state={state} onSortingChange={tagPage.onSortingChange} />
+          )}
           onPageChange={tagPage.onPageChange}
         />
       ) : null}
-      {!tagsExpanded ? (
+      {!tagsExpanded && destructive.length > 0 ? (
         <Section>
           {destructive.map((item) => (
             <Button

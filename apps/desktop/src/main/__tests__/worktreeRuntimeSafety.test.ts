@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({ root: '', userData: '' }));
 const notify = vi.hoisted(() => vi.fn());
 const readIdentity = vi.hoisted(() => vi.fn());
 vi.mock('electron', () => ({ app: { getPath: (name: string) => name === 'appData' ? path.join(state.root, 'app-data') : (state.userData || state.root) } }));
+vi.mock('../userDataPath', () => ({ getUserDataDir: () => state.userData || state.root, getAppDataDir: () => path.join(state.root, 'app-data') }));
 vi.mock('../worktree/recycleEvents', () => ({ notifyWorktreeRecycleOpportunity: notify }));
 vi.mock('../desktopProcessIdentity', async (importOriginal) => ({
   ...await importOriginal<typeof import('../desktopProcessIdentity')>(),
@@ -496,9 +497,10 @@ describe('worktree runtime evidence and physical locks', () => {
       const old = new Date(Date.now() - 2 * hourMs);
       await fs.utimes(lease.file, old, old);
       await vi.advanceTimersByTimeAsync(5 * 60_000);
-      let mtimeMs = old.getTime();
-      for (let check = 0; check < 50 && mtimeMs === old.getTime(); check++) mtimeMs = (await fs.stat(lease.file)).mtimeMs;
-      expect(mtimeMs).toBeGreaterThan(Date.now() - 60_000);
+      // Heartbeat writes are asynchronous; a rounded old mtime is not evidence of a refresh.
+      await vi.waitFor(async () => {
+        expect((await fs.stat(lease.file)).mtimeMs).toBeGreaterThan(Date.now() - 60_000);
+      });
       await releaseWorktreeRuntimeLease(lease);
     });
 

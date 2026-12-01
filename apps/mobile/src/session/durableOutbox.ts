@@ -16,6 +16,8 @@ export interface DurableUpload {
   annotationRegions?: AnnotationRegion[];
 }
 
+export type OutboxHistoryConfirmation = 'unconfirmed' | 'requested';
+
 export interface DurableOutboxRecord {
   version: 1;
   /** Canonical realm-qualified auth accountKey; unqualified pre-release rows are never claimed. */
@@ -27,6 +29,13 @@ export interface DurableOutboxRecord {
     input: import('../chat/chatServerClient').ChatSendInput;
     body?: import('../chat/chatServerClient').ChatSendBody;
     messageId?: string;
+    /** Optional second stage; absent on all pre-topic records. */
+    shareToMain?: {
+      state: 'pending' | 'failed' | 'sent' | 'unavailable';
+      body?: import('../chat/chatServerClient').ChatSendBody;
+      messageId?: string | null;
+      error?: 'THREAD_SHARE_FAILED' | 'SHARE_UNAVAILABLE';
+    };
     quote?: import('@cindy/maker-shared/botGroupChat').BotGroupQuoteView;
     after: number;
     /** Server cursor; `after` above is only the local displayed row position. */
@@ -49,6 +58,10 @@ export interface DurableOutboxRecord {
   retrySafe?: boolean;
   /** A persisted host user row was observed; only local history caching remains. */
   historyConfirmed?: boolean;
+  /** A legacy peer could not confirm this send. Only a read may release it. */
+  historyConfirmation?: OutboxHistoryConfirmation;
+  /** Failed awaits a Retry tap; queued must verify absence before one retry; sending is an uncertain retry. */
+  retryAfterConfirmedMiss?: true;
   error?: string;
   cancelRequested?: boolean;
   /** Delivery is settled; retain the ledger solely until local cleanup succeeds. */
@@ -61,6 +74,10 @@ export interface DurableOutboxRecord {
   failedUploadSlot?: number;
   creation?: {
     draft: NewSessionDraft;
+    /** Explicit first-send intent, saved after the form accepted this plain dialogue. */
+    needsHostCreation?: true;
+    /** Host task creation was confirmed by outbox recovery before the first input was prepared. */
+    hostCreated?: true;
     originalWorkingDir?: string;
     cancelled?: true;
     /** Creation was handed back to the editor; restore its entry after restart. */
@@ -90,8 +107,21 @@ export function isDurableOutboxSettled(record: DurableOutboxRecord): boolean {
 export function isDurableCreationDraft(record: DurableOutboxRecord): boolean {
   return record.suspended === true && record.state === 'failed'
     && !!(record.creation?.editReady || record.creation?.cancelled)
+    && !record.creation?.hostCreated
     && !record.prepared && !record.template && !record.enqueueStarted && record.sendAtMs === undefined
     && !record.cancelRequested && !isDurableOutboxSettled(record);
+}
+
+/** True while a creation record still owns an unconfirmed host task, including after a failed create attempt. */
+export function hasUncreatedHostSession(record: DurableOutboxRecord): boolean {
+  return !!record.creation && !record.creation.hostCreated
+    && !record.prepared && !record.template
+    && !isDurableOutboxSettled(record);
+}
+
+/** True while a submitted dialogue creation record still has no confirmed host task (queued or failed). */
+export function isPendingHostDialogueCreation(record: DurableOutboxRecord): boolean {
+  return record.creation?.needsHostCreation === true && hasUncreatedHostSession(record);
 }
 
 /**
@@ -109,6 +139,17 @@ export function isDurableOutboxHandedOff(record: Pick<DurableOutboxRecord, 'stat
 export function isDurableOutboxUnsent(record: DurableOutboxRecord): boolean {
   return record.enqueueStarted === false || (record.enqueueStarted === undefined
     && !record.prepared && record.sendAtMs === undefined);
+}
+
+export function needsHostCreation(record: DurableOutboxRecord): boolean {
+  const creation = record.creation;
+  return creation?.needsHostCreation === true && !creation.hostCreated && creation.draft?.workspaceKind === 'dialogue'
+    && !creation.draft.pluginEngine && !creation.draft.agentDeviceId && !creation.originalWorkingDir
+    && !record.chat && !record.resourceRef && !record.uploads.length && !record.item.attachmentSlots.length
+    && record.state === 'queued'
+    && !record.suspended && !record.creation!.cancelled && !record.creation!.editReady
+    && !record.cancelRequested && !record.template && !record.prepared
+    && !isDurableOutboxSettled(record) && isDurableOutboxUnsent(record);
 }
 
 export const DURABLE_OUTBOX_PREFIX = "cindy.mobile.outbox.v1.";
@@ -243,7 +284,11 @@ export function createDurableOutbox(storage: OutboxStorage, reconcileDraft?: (
             console.warn('[outbox] skipped unreadable ledger row', key);
             continue;
           }
-          loaded.push(record);
+          // A check or an already-started retry interrupted by exit needs a new check.
+          loaded.push(record.retryAfterConfirmedMiss && record.state === 'sending'
+            ? { ...record, state: 'failed', historyConfirmation: 'unconfirmed', retryAfterConfirmedMiss: undefined }
+            : record.historyConfirmation === 'requested'
+              ? { ...record, historyConfirmation: 'unconfirmed' } : record);
         }
         assertOwner(owner, epoch);
         records = loaded.sort((a, b) => a.createdAt - b.createdAt);
@@ -274,6 +319,14 @@ export function createDurableOutbox(storage: OutboxStorage, reconcileDraft?: (
         deviceId: record.deviceId,
       }, false, expectedRecords) as Promise<DurableOutboxRecord>,
     remove: (record: DurableOutboxRecord) => mutate(record, null),
+    async discardUnconfirmed(record: DurableOutboxRecord): Promise<void> {
+      if (record.historyConfirmation !== 'unconfirmed') return;
+      // Release the local FIFO without cancelling the remote write or cleaning
+      // uploads that a received message may already reference.
+      await store.update(record, { state: 'host-owned', cleanupOutcome: 'accepted',
+        historyConfirmation: undefined, retryAfterConfirmedMiss: undefined,
+        cancelRequested: undefined, error: undefined });
+    },
     editCreationDraft: (record: DurableOutboxRecord, edit: (current: DurableOutboxRecord) => DurableOutboxRecord | null) =>
       mutate(record, edit),
     ready: (): Promise<void> => store.activate(accountId),
@@ -302,6 +355,10 @@ function isLoadableOutboxRecord(
     && keyFor(row) === key
     && Array.isArray(row.uploads)
     && (row.historyConfirmed === undefined || typeof row.historyConfirmed === 'boolean')
+    && (row.historyConfirmation === undefined
+      || row.historyConfirmation === 'unconfirmed'
+      || row.historyConfirmation === 'requested')
+    && (row.retryAfterConfirmedMiss === undefined || row.retryAfterConfirmedMiss === true)
     && (row.cleanupOutcome === undefined
       || row.cleanupOutcome === 'accepted'
       || row.cleanupOutcome === 'cancelled')
@@ -312,6 +369,14 @@ function isLoadableOutboxRecord(
 
 function validChatDestination(row: DurableOutboxRecord): boolean {
   const chat = row.chat;
+  const share = chat?.shareToMain;
+  if (share && ((chat?.messageId !== undefined && (typeof chat.messageId !== 'string' || !chat.messageId))
+    || !chat?.input?.threadRootId || !['pending', 'failed', 'sent', 'unavailable'].includes(share.state)
+    || (share.state === 'sent' && !chat.messageId)
+    || (share.error !== undefined && !['THREAD_SHARE_FAILED', 'SHARE_UNAVAILABLE'].includes(share.error))
+    || (share.messageId !== undefined && share.messageId !== null && typeof share.messageId !== 'string')
+    || (share.body && (!chat.messageId || share.body.threadRootId || share.body.operationId !== `thread-share:${chat.messageId}`
+      || !Array.isArray(share.body.content) || !Array.isArray(share.body.mentions))))) return false;
   if (chat?.afterServerSequence !== undefined && !/^[1-9][0-9]{0,18}$/.test(chat.afterServerSequence)) return false;
   return !!chat && row.deviceId === '' && typeof chat.roomId === 'string' && !!chat.roomId
     && row.item?.sessionId === chat.roomId && chat.input?.clientId === row.item.clientId

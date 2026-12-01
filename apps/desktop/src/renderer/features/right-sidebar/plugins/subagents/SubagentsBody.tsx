@@ -1,3 +1,7 @@
+import { useInRouterContext, useNavigate } from 'react-router-dom';
+import { isSharedTaskPeer } from '@cindy/device-link';
+import { buildErrorDiagnosisPrompt, prefillErrorDiagnosisDraft, type ErrorDiagnosisSource } from '@/lib/errorDiagnosisPrompt';
+import { buildSessionDeepLink } from '@/lib/deepLink';
 import { Button } from '@/components/ui/button';
 /**
  * SubagentsBody — data orchestration for the durable Subagent workspace tab.
@@ -37,6 +41,7 @@ import type {
 } from '@cindy/maker-shared/subagent-workspace';
 
 import { getDataOwnerGeneration } from '@/contexts/dataOwnerGeneration';
+import { isRemoteControlUpdateRequired, reportBackgroundTaskStopFailure } from '@/lib/backgroundTaskStopFailure';
 import type { TabKindHostContext } from '../../types';
 import type { SubagentsState } from './index';
 import { DetailView, type SubagentControlIntent } from './DetailView';
@@ -92,7 +97,23 @@ export function SubagentsBody(props: SubagentsBodyProps) {
     props.ctx.deviceLinkDeviceId,
     props.ctx.remoteHostId,
   );
-  return <ScopedSubagentsBody key={scopeKey} {...props} />;
+  const canNavigate = useInRouterContext();
+  return canNavigate
+    ? <NavigableSubagentsBody key={scopeKey} {...props} />
+    : <ScopedSubagentsBody key={scopeKey} {...props} />;
+}
+
+function NavigableSubagentsBody(props: SubagentsBodyProps) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { sessionId, deviceLinkDeviceId } = props.ctx;
+  const diagnose = useCallback((source: ErrorDiagnosisSource) => {
+    prefillErrorDiagnosisDraft(buildErrorDiagnosisPrompt(t,
+      buildSessionDeepLink(sessionId, { deviceId: deviceLinkDeviceId }), source));
+    navigate('/cc-agent/new');
+  }, [t, navigate, sessionId, deviceLinkDeviceId]);
+  return <ScopedSubagentsBody {...props}
+    onDiagnose={deviceLinkDeviceId !== undefined && !isSharedTaskPeer(deviceLinkDeviceId) ? diagnose : undefined} />;
 }
 
 function ScopedSubagentsBody({
@@ -100,7 +121,8 @@ function ScopedSubagentsBody({
   ctx,
   active = true,
   shellVisible = true,
-}: SubagentsBodyProps) {
+  onDiagnose,
+}: SubagentsBodyProps & { onDiagnose?: (source: ErrorDiagnosisSource) => void }) {
   const { t } = useTranslation();
   const visible = active && shellVisible;
   const [loadState, setLoadState] = useState<LoadState>('idle');
@@ -490,12 +512,12 @@ function ScopedSubagentsBody({
       action: SubagentControlIntent,
       message: string,
       childId?: string,
-    ): Promise<boolean> => {
+    ): Promise<'ok' | 'upgrade' | 'failed'> => {
       const api = window.electronAPI?.maker;
       const allowed = action === 'resume'
         ? run.capabilities.resume && run.status !== 'running'
         : run.capabilities.steer && run.status === 'running';
-      if (run.provider !== 'pi' || !allowed || !api?.controlPiSubagent) return false;
+      if (run.provider !== 'pi' || !allowed || !api?.controlPiSubagent) return 'failed';
       const taskId = run.parentToolUseId ?? run.logicalAgentId;
       const input = {
         sessionId: ctx.sessionId,
@@ -516,9 +538,9 @@ function ScopedSubagentsBody({
           setTranscriptForRunId(null);
           setDetailRefreshVersion((version) => version + 1);
         }
-        return result.ok;
-      } catch {
-        return false;
+        return result.ok ? 'ok' : 'failed';
+      } catch (error) {
+        return remoteDevice && isRemoteControlUpdateRequired(error) ? 'upgrade' : 'failed';
       }
     },
     [ctx.deviceLinkDeviceId, ctx.sessionId, remoteDevice],
@@ -554,13 +576,14 @@ function ScopedSubagentsBody({
             })
           : api.stopAgentTask(ctx.sessionId, controlTaskId);
       void request
-        .catch(() => {
+        .catch((error: unknown) => {
           // Keep the durable status as the source of truth. A failed request
           // leaves the run visible and retryable instead of painting it stopped.
+          if (remoteDevice) reportBackgroundTaskStopFailure(error, t);
         })
         .finally(() => setStoppingRunId((current) => (current === run.id ? null : current)));
     },
-    [ctx.deviceLinkDeviceId, ctx.sessionId, remoteDevice],
+    [ctx.deviceLinkDeviceId, ctx.sessionId, remoteDevice, t],
   );
 
   const loadMoreTranscript = useCallback(() => {
@@ -602,6 +625,7 @@ function ScopedSubagentsBody({
         onBack={back}
         onStop={stopRun}
         onControl={controlRun}
+        onDiagnose={onDiagnose}
       />
     );
   }

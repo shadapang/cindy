@@ -92,6 +92,27 @@ it('finishing an older archive preview keeps a newer preview hidden and cannot r
 // Unit: side-chat details are omitted by the Host list. A list refresh must
 // retain opened details without leaking them into Home, and deletion must still
 // remove them. Existing tests only cover ordinary listed task reconciliation.
+it.each(['side-chat', 'bot'] as const)('retains hidden %s details across list refresh without changing composer availability', source => {
+  remoteSessionStore.clear();
+  try {
+    const detail = session('hidden', { source });
+    remoteSessionStore.upsertDeviceSession('dev-1', 'Computer', detail);
+    const previous = remoteSessionStore.getSessions().find(row => row.id === 'hidden');
+    const observed: boolean[] = [];
+    const off = remoteSessionStore.subscribe(() => observed.push(remoteSessionStore.getSessions().some(row => row.id === 'hidden')));
+    try {
+      for (let i = 0; i < 3; i++) remoteSessionStore.setDeviceSessions('dev-1', 'Computer', [session('ordinary')]);
+      expect(remoteSessionStore.getSessions().find(row => row.id === 'hidden')).toBe(previous);
+      expect(observed).not.toContain(false);
+      expect(remoteSessionStore.getHomeSessions().map(row => row.id)).toEqual(['ordinary']);
+      remoteSessionStore.applySessionPatch('dev-1', 'hidden', { status: 'deleted' });
+      expect(remoteSessionStore.getSessions().some(row => row.id === 'hidden')).toBe(false);
+      remoteSessionStore.setDeviceSessions('dev-1', 'Computer', []);
+      expect(remoteSessionStore.getSessions()).toEqual([]);
+    } finally { off(); }
+  } finally { remoteSessionStore.clear(); }
+});
+
 it.each(['deleted', 'archived'] as const)('retains hidden side-chat details across refresh, then reports %s after removal', status => {
   remoteSessionStore.clear();
   const parent = session('main');
@@ -234,8 +255,86 @@ function pending(kind: string, requestId?: string, persistId?: string): PendingI
   };
 }
 
+// Android stall regression (Lycidas 2026-11: ~35 sessions:activity pushes per 30 s, each
+// notifying every store subscriber). Entry: applyRemotePush. A burst of running steps must
+// notify once within the window; a push that needs the user must notify at once.
+// Minimal failure: three running steps -> three notifications. Tier: unit, fake timers.
+it('coalesces running step pushes and still notifies interaction phases immediately', () => {
+  vi.useFakeTimers();
+  try {
+    remoteSessionStore.clear();
+    remoteSessionStore.setDeviceSessions('dev-1', 'Computer', [session('s1')]);
+    const notify = vi.fn();
+    const off = remoteSessionStore.subscribe(notify);
+    for (const detail of ['Reading a', 'Reading b', 'Editing c']) {
+      remoteSessionStore.applyRemotePush('dev-1', 'local-db:sessions:activity', {
+        sessionId: 's1', phase: 'running', compactDetail: detail,
+      });
+    }
+    expect(remoteSessionStore.getSessionLiveActivity('s1')?.compactDetail).toBe('Editing c');
+    expect(notify).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(200);
+    expect(notify).toHaveBeenCalledTimes(1);
+    remoteSessionStore.applyRemotePush('dev-1', 'local-db:sessions:activity', {
+      sessionId: 's1', phase: 'needs-interaction', interactionKind: 'permission',
+    });
+    expect(notify).toHaveBeenCalledTimes(2);
+    vi.advanceTimersByTime(1_000);
+    expect(notify).toHaveBeenCalledTimes(2);
+    off();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 describe('remoteSessionStore', () => {
   beforeEach(() => remoteSessionStore.clear());
+
+  it('lists independent teammate lanes, excludes canonical chat and retains attribution after legacy detail reads', () => {
+    const taskTeammate = { id: 'cindy-default', name: 'Cindy' };
+    remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [
+      session('routine', { source: 'bot', companion: { id: 'cindy-default', role: 'routine' }, taskTeammate }),
+      session('channel', { source: 'bot', companion: { id: 'cindy-default', role: 'channel' }, taskTeammate }),
+      session('canonical', { source: 'bot', companion: { id: 'cindy-default', role: 'canonical' } }),
+      session('thread', { source: 'bot' }),
+    ]);
+    expect(remoteSessionStore.getHomeSessions().map(row => row.id).sort()).toEqual(['channel', 'routine']);
+    remoteSessionStore.upsertDeviceSession('dev-1', 'Mac', session('routine', { source: 'bot', status: 'archived' }));
+    expect(remoteSessionStore.getHomeSessions().find(row => row.id === 'routine')).toMatchObject({
+      status: 'archived', companion: { id: 'cindy-default', role: 'routine' }, taskTeammate,
+    });
+  });
+
+  it.each(['superseded', 'resolved', 'session_closed'])('releases an edited async question on %s', (reason) => {
+    remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [session('s1')]);
+    const item: PendingInteraction = { request: { kind: 'ask_user_question', requestId: 'q1', delivery: 'async', questions: [{ question: 'Q?' }] } };
+    remoteSessionStore.setPendingInteractions('s1', [item]);
+    remoteSessionStore.protectAsyncQuestion('s1', item);
+    remoteSessionStore.applyRemotePush('dev-1', 'maker:interaction-dismissed', {
+      sessionId: 's1', requestId: 'q1', reason, decision: { dismissed: true },
+    });
+    expect(remoteSessionStore.getVisiblePendingInteractions('s1')).toHaveLength(0);
+  });
+
+  // Regression: editing a second async question must not drop the first one's unsent supplement when it is withdrawn.
+  it('keeps every edited async question when an earlier one is withdrawn', () => {
+    remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [session('s1')]);
+    const ask = (requestId: string): PendingInteraction => ({ persistId: `p-${requestId}`,
+      request: { kind: 'ask_user_question', requestId, delivery: 'async', questions: [{ question: `${requestId}?` }] } });
+    const [a, b] = [ask('qa'), ask('qb')];
+    remoteSessionStore.setPendingInteractions('s1', [a, b]);
+    remoteSessionStore.protectAsyncQuestion('s1', a);
+    remoteSessionStore.protectAsyncQuestion('s1', b);
+    remoteSessionStore.applyRemotePush('dev-1', 'maker:interaction-dismissed', {
+      sessionId: 's1', requestId: 'qa', reason: 'question_withdrawn', withdrawalReason: '已确认',
+    });
+    expect(remoteSessionStore.getVisiblePendingInteractions('s1').map(i => i.request.requestId)).toEqual(['qa', 'qb']);
+    expect(remoteSessionStore.getVisiblePendingInteractions('s1')[0]).toMatchObject({
+      retainedDraft: true, request: { withdrawalReason: '已确认' },
+    });
+    remoteSessionStore.releaseProtectedQuestion('s1', 'qa');
+    expect(remoteSessionStore.getVisiblePendingInteractions('s1').map(i => i.request.requestId)).toEqual(['qb']);
+  });
 
   it('keeps an edited async question across disconnection but removes it on explicit history clearing', () => {
     remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [session('s1')]);
@@ -244,7 +343,7 @@ describe('remoteSessionStore', () => {
     remoteSessionStore.setPendingInteractions('s1', [item]);
     remoteSessionStore.protectAsyncQuestion('s1', item);
     remoteSessionStore.applyRemotePush('dev-1', 'maker:interaction-dismissed', {
-      sessionId: 's1', requestId: 'q1', reason: 'resolved', decision: { dismissed: true },
+      sessionId: 's1', requestId: 'q1', reason: 'turn_completed', decision: { dismissed: true },
     });
     const visible = remoteSessionStore.getVisiblePendingInteractions('s1');
     expect(remoteSessionStore.getVisiblePendingInteractions('s1')).toBe(visible);
@@ -656,6 +755,12 @@ describe('remoteSessionStore', () => {
       expect(renamed).not.toBe(before);
       expect(renamed[0]).toMatchObject({ id: 's1', title: 'Renamed' });
       expect(renamed[0]).not.toHaveProperty('totalTokenUsage');
+
+      // Context usage patches update detail sessions without rebuilding Home.
+      remoteSessionStore.applySessionPatch('dev-1', 's1', { contextTokens: 1200, contextWindow: 200_000 });
+      expect(remoteSessionStore.getHomeSessions()).toBe(renamed);
+      expect(remoteSessionStore.getSessions()[0]).toMatchObject({ contextTokens: 1200, contextWindow: 200_000 });
+      expect(remoteSessionStore.getHomeSessions()[0]).not.toHaveProperty('contextTokens');
       expect(renamed[1]).toBe(before[1]);
       expect(homeChanged).toHaveBeenCalledTimes(1);
 
@@ -664,6 +769,23 @@ describe('remoteSessionStore', () => {
       expect(homeChanged).toHaveBeenCalledTimes(2);
     } finally {
       unsubscribe();
+    }
+  });
+
+  it('fast-path metadata patches update Home preview and fire turn-ended history prefetch listeners', () => {
+    remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [session('s1'), session('s2')]);
+    const before = remoteSessionStore.getHomeSessions();
+    const onRefresh = vi.fn();
+    const unsubRefresh = remoteSessionStore.onSessionHistoryPrefetchRequested(onRefresh);
+    try {
+      remoteSessionStore.applySessionPatch('dev-1', 's1', { preview: 'Done!', lastTurnEndedAt: 2000 });
+      const after = remoteSessionStore.getHomeSessions();
+      expect(after).not.toBe(before);
+      expect(after[0]).toMatchObject({ id: 's1', preview: 'Done!', lastTurnEndedAt: 2000 });
+      expect(after[1]).toBe(before[1]);
+      expect(onRefresh).toHaveBeenCalledWith('dev-1', 's1');
+    } finally {
+      unsubRefresh();
     }
   });
 
@@ -924,6 +1046,34 @@ describe('remoteSessionStore', () => {
     expect(remoteSessionStore.getMessages('s1')).toHaveLength(1);
     expect(remoteSessionStore.getMessages('s1')[0].content).toBe('updated');
     expect(remoteSessionStore.getMessageVersion()).toBeGreaterThan(versionAfterCreate);
+  });
+
+  // #8005, unit: import timestamps can be later than the live copy. The
+  // deletion push must remove that displayed copy without removing live text.
+  // Existing draft/round deletion cases did not cover this import ordering.
+  it('removes a reconciled Codex import copy from the displayed remote history', () => {
+    const importedId = 'codex-import:thread:1';
+    remoteSessionStore.setMessages('s1', [{
+      ...message(importedId, 's1'), content: 'Same answer', createdAt: '2026-06-15T00:00:06.000Z',
+    }]);
+    remoteSessionStore.applyRemotePush('dev-1', 'local-db:messages:created', {
+      sessionId: 's1', message: {
+        ...message('live-answer', 's1'), content: 'Same answer', createdAt: '2026-06-15T00:00:05.000Z',
+      },
+    });
+    expect(remoteSessionStore.getMessages('s1')).toHaveLength(2);
+    remoteSessionStore.applyRemotePush('dev-1', 'local-db:messages:deleted', {
+      sessionId: 's1', clientId: importedId, clientIds: [importedId],
+    });
+    const enriched = 'Same answer\n<oai-mem-citation><citation_entries>MEMORY.md:1[note]</citation_entries></oai-mem-citation>';
+    remoteSessionStore.applyRemotePush('dev-1', 'local-db:messages:created', {
+      sessionId: 's1', message: { ...message('live-answer', 's1'), content: enriched,
+        createdAt: '2026-06-15T00:00:05.000Z', agentMeta: { assistantPhase: 'final_answer', totalCostUsd: 1 } },
+    });
+    expect(remoteSessionStore.getMessages('s1')).toEqual([
+      expect.objectContaining({ clientId: 'live-answer', content: enriched,
+        agentMeta: expect.objectContaining({ assistantPhase: 'final_answer', totalCostUsd: 1 }) }),
+    ]);
   });
 
   it('removes a deleted AI round from the device-link transcript mirror', () => {
@@ -4035,18 +4185,33 @@ describe('remoteSessionStore', () => {
     expect(remoteSessionStore.isSessionMakerTurnRunning('s1')).toBe(false);
   });
 
-  it('keeps terminal prediction eligibility through acknowledgement and clears it for the next run', () => {
+  // Unit, #8147 r4427259022: soft offline must retain the known failure ID;
+  // reconnect restores the projection but does not replay the terminal event.
+  it('keeps terminal prediction eligibility and identity through acknowledgement and reconnect until the next run', () => {
+    remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [session('s1')]);
     pushMakerStatus('s1', { isRunning: true });
     remoteSessionStore.applyRemotePush('dev-1', 'maker:event', {
-      sessionId: 's1', event: { type: 'error', data: { message: 'Failed', isTerminal: true } },
+      sessionId: 's1', persistId: 'failed-row', event: { type: 'error', data: { message: 'Failed', isTerminal: true } },
     });
     expect(remoteSessionStore.getSessionRunStatus('s1').hasTerminalError).toBe(true);
+    expect(remoteSessionStore.getSessionRunStatus('s1').terminalError).toEqual({ clientId: 'failed-row', message: 'Failed' });
     remoteSessionStore.applySessionActivity('dev-1', { sessionId: 's1', phase: 'completed', attention: false });
     expect(remoteSessionStore.getSessionRunStatus('s1').hasTerminalError).toBe(true);
     pushMakerStatus('s1', { isRunning: false });
     expect(remoteSessionStore.getSessionRunStatus('s1').hasTerminalError).toBe(true);
+    expect(remoteSessionStore.getSessionRunStatus('s1').terminalError?.clientId).toBe('failed-row');
+    remoteSessionStore.markDeviceOffline('dev-1');
+    remoteSessionStore.markDeviceOffline('dev-1');
+    expect(remoteSessionStore.getSessionRunStatus('s1').isRunning).toBe(false);
+    remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [session('s1')]);
+    remoteSessionStore.setInputProjection('s1', { ...projection('s1'), error: 'Failed' });
+    pushMakerStatus('s1', { isRunning: false });
+    expect(remoteSessionStore.getSessionRunStatus('s1').terminalError).toEqual({
+      clientId: 'failed-row', message: remoteSessionStore.getInputProjection('s1').error,
+    });
     pushMakerStatus('s1', { isRunning: true });
     expect(remoteSessionStore.getSessionRunStatus('s1').hasTerminalError).toBe(false);
+    expect(remoteSessionStore.getSessionRunStatus('s1').terminalError).toBeNull();
   });
 
   it('recovers a terminal error from activity even without its maker event', () => {
@@ -4175,6 +4340,18 @@ describe('remoteSessionStore', () => {
     });
 
     expect(remoteSessionStore.getSessions()[0].title).toBe('New');
+  });
+
+  // A disabled provider explicitly sends idle over the existing list patch.
+  // Keep the last preview and overwrite a cached running phase (unit receiver).
+  it('applies serialized plugin shutdown activity to the cached session', () => {
+    remoteSessionStore.setDeviceSessions('dev-1', 'Mac', [
+      session('s1', { source: 'plugin-page', pluginPageActivityPhase: 'running', preview: 'Last activity' }),
+    ]);
+    remoteSessionStore.applyRemotePush('dev-1', 'local-db:sessions:patched', JSON.parse(JSON.stringify({
+      sessionId: 's1', patch: { pluginPageActivityPhase: 'idle' },
+    })));
+    expect(remoteSessionStore.getSessions()[0]).toMatchObject({ pluginPageActivityPhase: 'idle', preview: 'Last activity' });
   });
 
   it('fences an older whole-list snapshot after created/patched pushes per device', () => {
@@ -4502,11 +4679,23 @@ describe('remoteSessionStore', () => {
     remoteSessionStore.applyRemotePush('dev-1', 'usage:message-model-mismatch', {
       sessionId: 's1',
       clientId: 'm1',
-      modelMismatch: { selected: 'claude-fable-5', actual: 'claude-opus-4-8' },
+      modelMismatch: { selected: 'claude-fable-5-2', actual: 'claude-opus-4-8', providerName: ' Anthropic ' },
     });
 
     expect(remoteSessionStore.getMessages('s1')[0].agentMeta).toMatchObject({
+      modelMismatch: { selected: 'claude-fable-5-2', actual: 'claude-opus-4-8', providerName: 'Anthropic' },
+    });
+
+    // 不带 providerName 的旧端/通用 push 照旧写入，不补空字段。
+    remoteSessionStore.setMessages('s3', [message('m3', 's3')]);
+    remoteSessionStore.applyRemotePush('dev-1', 'usage:message-model-mismatch', {
+      sessionId: 's3',
+      clientId: 'm3',
       modelMismatch: { selected: 'claude-fable-5', actual: 'claude-opus-4-8' },
+    });
+    expect(remoteSessionStore.getMessages('s3')[0].agentMeta?.modelMismatch).toEqual({
+      selected: 'claude-fable-5',
+      actual: 'claude-opus-4-8',
     });
 
     // 字段不全的 push 一律忽略,不写入半截标记。

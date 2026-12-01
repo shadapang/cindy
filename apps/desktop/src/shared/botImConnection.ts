@@ -8,10 +8,37 @@
  * 正本与语义见 main/im/shared/botImConnectionStore.ts 与 botImConnectionRuntime.ts。
  */
 
-export const BOT_IM_CHANNELS = ['telegram', 'feishu', 'wecom', 'dingtalk', 'discord'] as const;
+export const BOT_IM_CHANNELS = ['telegram', 'feishu', 'wecom', 'dingtalk', 'discord', 'imessage'] as const;
 export type BotImChannel = (typeof BOT_IM_CHANNELS)[number];
 
+/** Group participation identifiers shared by local IPC, remote settings and persistence. */
+export function isBotImGroupChatId(value: unknown): value is string {
+  return typeof value === 'string' && /^(?:-?\d{1,32}|(?:iMessage|any);\+;[^\r\n]{1,480})$/.test(value);
+}
+
 export type BotImFeishuService = 'feishu' | 'lark';
+
+/**
+ * 设置 → IM 机器人 里每个平台那份个人 bot 的「谁来回复」: null = Cindy 按该渠道的 Agent / 模型开任务,
+ * 否则交给这位伙伴(凭证留在原处, 只改落点; 与个人微信的伙伴绑定同一模型)。
+ */
+export const PERSONAL_REPLY_TARGET_CHANNELS = ['telegram', 'feishu', 'wecom', 'dingtalk', 'discord'] as const;
+export type PersonalReplyTargetChannel = (typeof PERSONAL_REPLY_TARGET_CHANNELS)[number];
+
+export interface PersonalReplyTargetState {
+  channel: PersonalReplyTargetChannel;
+  companionBotId: string | null;
+}
+
+/** 设置 → IM 机器人 → 某平台(个人机器人)的项目与「谁来回复」。微信的伙伴归属另走 wechatBot。 */
+export interface PersonalChannelState {
+  channel: PersonalReplyTargetChannel | 'wechat';
+  /** 新任务放进的侧栏项目目录; null = 机器人自己的对话目录。 */
+  projectDir: string | null;
+  companionBotId: string | null;
+  /** 可选的侧栏本机项目(名字与「项目与模型」一致)。 */
+  projects: Array<{ dir: string; name: string }>;
+}
 
 /**
  * 伙伴主任务(主人私聊落点)的 vendorOptions 标记: 这个伙伴绑定了哪些平台的机器人。
@@ -40,6 +67,7 @@ export const BOT_IM_CHANNEL_CHAT_VENDOR_KEY: Record<BotImChannel, string> = {
   wecom: 'wecomConversationId',
   dingtalk: 'dingtalkChatId',
   discord: 'discordChatId',
+  imessage: 'imessageChatId',
 };
 
 /** 这个会话的轮次能用某个渠道的原生 API 工具: 专线带该渠道 chat, 或主任务标记绑了该渠道。 */
@@ -82,6 +110,14 @@ export interface BotImConnectionRecord {
    * 个人 bot 的同名配置互不相干 —— 每条连接自己一份。
    */
   groupActivation?: Record<string, 'always'>;
+  /** An approved group can use another teammate on this same local transport. */
+  iMessageGroupRoutes?: Record<string, { botId: string; revision: string; authorization: string; replyMode: 'always' | 'mention' }>;
+  /**
+   * 服务器频道白名单（Discord 连接）：缺省 / 空 = 不开放任何频道。每条连接独立一份，随连接记录
+   * 删除而消失；`allowMembers` 缺省 = 只有主人能在该频道召唤，显式开启后成员沿用该伙伴既有的权限与
+   * 共享记忆。与 设置 → IM 机器人 里那份个人 bot 的白名单互不相干。
+   */
+  discordChannelAccess?: BotImDiscordChannelAccess;
   /** List-only archive cutoffs. Never changes the referenced session or its routing. */
   archivedTaskRows?: Record<string, number>;
   /** Optional anchors for the same archived rows; older clients retain numeric cutoffs. */
@@ -97,12 +133,63 @@ export interface BotImConnectionGroup {
   activation: BotImGroupActivationMode;
 }
 
+export interface BotImDiscordChannelEntry {
+  guildId: string;
+  channelId: string;
+  allowMembers?: boolean;
+}
+/** 一个服务器的准入：见 packages/lizi-im 的 DiscordGuildAccessEntry（同一形状，渲染端不依赖传输包）。 */
+export interface BotImDiscordGuildAccess {
+  guildId: string;
+  enabled: boolean;
+  mode: 'all' | 'selected';
+  allowMembers?: boolean;
+  savedChannels?: Array<{ channelId: string; allowMembers?: boolean }>;
+}
+export interface BotImDiscordChannelAccess {
+  /** 当前生效的显式频道选择（旧版本只认这一项）。 */
+  channels: BotImDiscordChannelEntry[];
+  /** 服务器级设置；没有这一项的服务器按 `channels` 里是否有它的频道判定（存量含义）。 */
+  guilds?: BotImDiscordGuildAccess[];
+}
+
+/** 白名单形状版本：2 = 含服务器级设置。读到别的版本的电脑（更旧）一律拒绝编辑，避免写丢 / 误放大。 */
+export const BOT_IM_DISCORD_ACCESS_VERSION = 2;
+
+/** 伙伴页「服务器频道」小节：机器人当前连接里的服务器 / 频道（含机器人权限）+ 这条连接的白名单。 */
+export interface BotImDiscordChannelsPayload {
+  connectionId: string;
+  /** 白名单形状版本（见 BOT_IM_DISCORD_ACCESS_VERSION）；缺失 = 更旧的电脑。 */
+  accessVersion?: number;
+  /** 机器人当前是否连着（没连着时 guilds 为空，白名单照常返回）。 */
+  online: boolean;
+  guilds: Array<{
+    id: string;
+    name: string;
+    channels: Array<{
+      id: string;
+      name: string;
+      permissions: {
+        view: boolean;
+        send: boolean;
+        readHistory: boolean;
+        embed: boolean;
+        attachFiles: boolean;
+        sendInThreads: boolean;
+      };
+    }>;
+  }>;
+  access: BotImDiscordChannelAccess;
+}
+
 export interface BotImConnectionGroupsPayload {
   connectionId: string;
   groups: BotImConnectionGroup[];
 }
 
 export interface BotImConnectionView extends BotImConnectionRecord {
+  /** Optional local bridge health; older clients ignore it. Never contains credentials or message text. */
+  health?: { lastCatchUpAt: number | null; lastWebhookAt: number | null; uncertainInputs: number; uncertainSends: number; automationDenied?: boolean };
   status: BotImConnectionStatus;
   identity: {
     /** Telegram bot 用户名 / Discord bot 标签(连上后才有); 其它渠道为 null。 */
@@ -117,6 +204,7 @@ export interface BotImConnectionListPayload {
 }
 
 export type BotImConnectionAddInput =
+  | { botId: string; channel: 'imessage'; groupAliases?: string[]; mentionAddress?: string; selfAccountAddresses?: Record<string, string>; serverUrl: string; password: string; ownerAddress: string; chatGuids: string[]; listenHost: string; listenPort: number }
   | { botId: string; channel: 'telegram'; token: string; ownerUserId: string }
   | {
       botId: string;
@@ -191,3 +279,30 @@ export interface BotImConnectionLanesPayload {
 }
 
 export const BOT_IM_CONNECTION_CHANGED_EVENT = 'botImConnection:changed';
+
+/**
+ * 添加连接失败的 `CONNECT_FAILED: <原因>` 里, 「只是建连握手超时」用的稳定原因。
+ * 页面据此提示「连接超时, 请重试」并保留刚填的内容; 其它原因仍是诊断原文。
+ */
+export const BOT_IM_CONNECT_TIMEOUT_REASON = 'timeout';
+
+/** Local-only settings: passwords are write-only and an empty value retains the saved password. */
+export type BotIMessageConfig = Omit<Extract<BotImConnectionAddInput, { channel: 'imessage' }>, 'botId' | 'channel' | 'password'>;
+export type BotIMessageUpdateInput = BotIMessageConfig & { password?: string };
+
+/** 伙伴自有飞书连接的扫码授权: main 只回验证信息与轮次, 凭证不经过 renderer。 */
+export interface BotImFeishuRegistrationBeginResult {
+  ok: boolean;
+  userCode?: string;
+  verificationUrl?: string;
+  expiresIn?: number;
+  runId?: number;
+  error?: string;
+}
+
+export interface BotImFeishuRegistrationStatus {
+  status: 'pending' | 'success' | 'expired' | 'cancelled' | 'error';
+  /** 产生该结果的授权轮次; renderer 据此丢弃旧轮次。 */
+  runId?: number;
+  error?: string;
+}

@@ -1,3 +1,4 @@
+import { REMOTE_DISPLAY_REUSE_MS } from '@/device-link/remoteResourceAvailability';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -7,6 +8,8 @@ import { mobileDebugLog } from '@/debug/mobileDebugLog';
 import { useDeviceLink } from '@/device-link/DeviceLinkContext';
 import { useRevokedDevices, revokedDevicesStore } from '@/device-link/revokedDevicesStore';
 import { startFocusedTopicSubscription } from '@/device-link/focusedTopicSubscription';
+import { botGroupViewTopic } from '@cindy/device-link';
+import { BOT_GROUP_REMOTE_COLLECTION_ID } from '@cindy/maker-shared/botGroupChat';
 import {
   cacheRemoteResourceItems, peekRemoteResourceSnapshot, readRemoteResourceSnapshot,
   remoteResourceCacheRevision, subscribeRemoteResourceCache,
@@ -25,7 +28,7 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
   const revoked = useRevokedDevices();
   const { t, i18n } = useTranslation();
   const { connectionEpoch, status, presenceVersion, getPresenceAvailability, invoke, openLink,
-    onRemoteResourceChanged, subscribe, unsubscribe } = useDeviceLink();
+    onRemoteResourceChanged, subscribe, unsubscribe, getSubscriptionIdentity } = useDeviceLink();
   useSyncExternalStore(subscribeRemoteResourceCache, remoteResourceCacheRevision);
   const owner = `${user?.id ?? ''}:${accountGeneration}`;
   const binding = JSON.stringify([owner, collectionId]);
@@ -38,7 +41,10 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
   const [state, setState] = useState<{
     binding: string; items: HostedRemoteCollectionItem[]; replies: Record<string, number>;
     settled: boolean; loading: boolean; refreshing: boolean; error: string | null;
-  }>(() => ({ binding, items: localItems(), replies: {}, settled: hasRemoteCollectionCache(owner, collectionId), loading: true, refreshing: false, error: null }));
+    /** null means a relay-wide failure; otherwise errors belong to individual devices. */
+    deviceErrors: Record<string, string> | null;
+  }>(() => ({ binding, items: localItems(), replies: {}, settled: hasRemoteCollectionCache(owner, collectionId), loading: true, refreshing: false, error: null, deviceErrors: {} }));
+  const deviceErrorsRef = useRef<Record<string, string> | null>({});
   const generation = useRef(0);
   const active = useRef(false);
   const focusController = useRef(new AbortController());
@@ -47,12 +53,25 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
   const settledRef = useRef(false);
   settledRef.current = state.binding === binding && state.settled;
   const presenceKey = targets.map((target) => `${target.deviceId}:${getPresenceAvailability(target.deviceId)}`).join('|');
+  const readKey = JSON.stringify([binding, connectionEpoch, status, presenceKey, targets, i18n.language]);
+  const validatedRead = useRef<string | null>(null);
+  const subscriptionReader = useRef(getSubscriptionIdentity); subscriptionReader.current = getSubscriptionIdentity;
+  const subscriptionStamp = () => {
+    if (!targets.length) return 'empty';
+    const stamps = targets.map(host => subscriptionReader.current?.(host.deviceId, ['sessions']) ?? null);
+    return stamps.some(stamp => stamp === null) ? null : JSON.stringify(stamps);
+  };
+  const validatedSubscription = useRef<string | null>(null);
+  const validatedAt = useRef(0);
+  const changes = useRef(0);
+  const validatedChanges = useRef(-1);
   void presenceVersion;
   useEffect(() => {
     generation.current += 1;
+    deviceErrorsRef.current = {};
     let cancelled = false;
     const cached = localItems();
-    setState({ binding, items: cached, replies: {}, settled: hasRemoteCollectionCache(owner, collectionId), loading: true, refreshing: false, error: null });
+    setState({ binding, items: cached, replies: {}, settled: hasRemoteCollectionCache(owner, collectionId), loading: true, refreshing: false, error: null, deviceErrors: {} });
     const cacheRead = startBoundedStartupRead(readRemoteResourceSnapshot(user?.id ?? ''), { home: [], items: {}, read: {} });
     // A slow local cache must not hold up live reads. A late cache never replaces a fresh roster.
     const restore = (snapshot: Awaited<ReturnType<typeof readRemoteResourceSnapshot>>) => {
@@ -78,8 +97,9 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
   useEffect(() => {
     if (!enabled || hydrated !== binding || state.settled || (status !== 'stopped' && status !== 'connecting')) return;
     const timer = setTimeout(() => {
+      deviceErrorsRef.current = null;
       setState((old) => old.binding === binding && !old.settled ? {
-        ...old, settled: true, loading: false, refreshing: false, error: t('devices.resources.hostOffline'),
+        ...old, settled: true, loading: false, refreshing: false, error: t('devices.resources.hostOffline'), deviceErrors: null,
       } : old);
     }, REMOTE_RESOURCE_STARTUP_TIMEOUT_MS);
     return () => clearTimeout(timer);
@@ -92,14 +112,28 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
     // dependency will schedule the same read once the relay is online.
     if ((status === 'stopped' || status === 'connecting') && !settledRef.current) return;
     const expected = ++generation.current;
+    const changeAtStart = changes.current;
+    const subscriptionAtStart = subscriptionStamp();
+    validatedRead.current = null;
     const signal = focusController.current.signal;
     const current = () => !run.isStale() && !signal.aborted && generation.current === expected
       && bindingRef.current === binding && active.current && AppState.currentState === 'active';
-    const selected = run.reasons.every(reason => reason === 'retry')
+    const retryOnly = run.reasons.every(reason => reason === 'retry');
+    const selected = retryOnly
       ? targets.filter(host => failedHosts.current.has(host.deviceId)) : targets;
+    const selectedIds = new Set(selected.map(host => host.deviceId));
+    const targetIds = new Set(targets.map(host => host.deviceId));
+    const untouchedErrors = (errors: Record<string, string> | null) => retryOnly && errors
+      ? Object.fromEntries(Object.entries(errors).filter(([id]) => targetIds.has(id) && !selectedIds.has(id))) : {};
+    const preservedErrors = untouchedErrors(deviceErrorsRef.current);
+    deviceErrorsRef.current = preservedErrors;
     failedHosts.current.clear();
-    setState((old) => ({ ...old, loading: true, refreshing: run.reasons.includes('visible'), error: null }));
-    const failures: unknown[] = [];
+    setState((old) => {
+      const deviceErrors = preservedErrors;
+      return { ...old, loading: true, refreshing: run.reasons.includes('visible'),
+        error: Object.values(deviceErrors).slice(0, 2).join('\n') || null, deviceErrors };
+    });
+    const failures: Array<{ deviceId: string; error: unknown }> = [];
     let offset = 0;
     // Two workers, committing each host as it answers. A slow peer does not
     // hold successful shards or the next free worker behind a batch barrier.
@@ -127,22 +161,33 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
         } catch (error) {
           if (!current()) return;
           mobileDebugLog('warn', 'recovery', 'companion-roster-refresh', { source: 'computer-list', collectionId });
-          failures.push(error);
+          failures.push({ deviceId: host.deviceId, error });
           if (isAutoRecoveringRemoteError(error)) failedHosts.current.add(host.deviceId);
         }
       }
     };
     await Promise.all([worker(), worker()]);
     if (!current()) return;
-    setState((old) => ({ ...old, binding,
-      items: mergeRemoteCollectionHostShards(old.items, [], new Set(), targets),
-      replies: Object.fromEntries(Object.entries(old.replies).filter(([id]) => targets.some(host => host.deviceId === id))),
-      settled: true, loading: false, refreshing: false,
-      error: failures.length ? failures.slice(0, 2).map(formatRemoteError).join('\n') : targets.length ? null : t('devices.resources.noHosts'),
-    }));
-    if (!failures.length) recovery.current?.succeeded();
-    else failures.forEach(error => recovery.current?.failed(error));
-  }, [binding, collectionId, connectionEpoch, enabled, getPresenceAvailability, hydrated, i18n.language, invoke, openLink, presenceKey, status, t, targets]);
+    const deviceErrors = { ...preservedErrors,
+      ...Object.fromEntries(failures.map(({ deviceId, error }) => [deviceId, formatRemoteError(error)])) };
+    deviceErrorsRef.current = targets.length ? deviceErrors : null;
+    setState((old) => {
+      return { ...old, binding,
+        items: mergeRemoteCollectionHostShards(old.items, [], new Set(), targets),
+        replies: Object.fromEntries(Object.entries(old.replies).filter(([id]) => targetIds.has(id))),
+        settled: true, loading: false, refreshing: false,
+        error: Object.values(deviceErrors).slice(0, 2).join('\n') || (targets.length ? null : t('devices.resources.noHosts')),
+        deviceErrors: targets.length ? deviceErrors : null,
+      };
+    });
+    if (!failures.length) {
+      if (!Object.keys(deviceErrors).length) {
+        validatedRead.current = readKey; validatedChanges.current = changeAtStart; validatedAt.current = Date.now(); validatedSubscription.current = subscriptionAtStart === subscriptionStamp() ? subscriptionAtStart : null;
+      }
+      recovery.current?.succeeded();
+    }
+    else failures.forEach(({ error }) => recovery.current?.failed(error));
+  }, [binding, collectionId, connectionEpoch, enabled, getPresenceAvailability, hydrated, i18n.language, invoke, openLink, presenceKey, readKey, status, t, targets]);
 
   // Phase pushes can arrive faster than a roster RPC. Keep one active read and
   // one latest follow-up, using the same coordinator as other remote snapshots.
@@ -150,6 +195,17 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
     read, JSON.stringify([binding, connectionEpoch, status, presenceKey, targets, enabled, hydrated]),
   );
   const refresh = useCallback((visible = true) => requestRefresh({ reason: visible ? 'visible' : 'changed' }), [read, requestRefresh]);
+
+  // Keep invalidation listening while hidden, but do no network work until visible.
+  useEffect(() => {
+    const off = onRemoteResourceChanged((deviceId, payload) => {
+      if (payload.collectionId !== collectionId || !targets.some(host => host.deviceId === deviceId)) return;
+      changes.current++;
+      if (active.current && AppState.currentState === 'active') void refresh(false);
+    });
+    const app = AppState.addEventListener('change', next => { if (next !== 'active') changes.current++; });
+    return () => { off(); app.remove(); };
+  }, [collectionId, onRemoteResourceChanged, refresh, targets]);
 
   // Persist after commit, never from a React state updater (which may be replayed).
   useEffect(() => {
@@ -164,21 +220,35 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
       focusController.current = new AbortController();
       recovery.current = createRemoteReadRecovery(() => { void requestRefresh({ reason: 'retry' }); },
         () => active.current && status === 'online' && AppState.currentState === 'active');
-      if (active.current) void refresh(false);
+      if (active.current && (validatedRead.current !== readKey || validatedChanges.current !== changes.current || validatedSubscription.current === null || validatedSubscription.current !== subscriptionStamp() || Date.now() - validatedAt.current >= REMOTE_DISPLAY_REUSE_MS)) void refresh(false);
     };
     const stop = () => { active.current = false; generation.current += 1;
       focusController.current.abort(); recovery.current?.dispose(); };
     start();
     const foreground = AppState.addEventListener('change', (value) => { stop(); if (value === 'active') start(); });
-    const off = onRemoteResourceChanged((deviceId, payload) => {
-      if (AppState.currentState === 'active' && payload.collectionId === collectionId && targets.some((host) => host.deviceId === deviceId)) void refresh(false);
-    });
     const cleanups = targets.map((target) => startFocusedTopicSubscription({
       deviceId: target.deviceId, owner: `remote-collection:${collectionId}:${target.deviceId}`,
       subscribe, topic: 'sessions', unsubscribe,
     }));
-    return () => { stop(); foreground.remove(); off(); cleanups.forEach((cleanup) => cleanup()); };
-  }, [collectionId, enabled, onRemoteResourceChanged, refresh, requestRefresh, status, subscribe, targets, unsubscribe]));
+    return () => { stop(); foreground.remove(); cleanups.forEach((cleanup) => cleanup()); };
+  }, [collectionId, enabled, readKey, refresh, requestRefresh, status, subscribe, targets, unsubscribe]));
+  // A roster refresh or disk hydration does not change which page the user is viewing.
+  useFocusEffect(useCallback(() => {
+    if (!enabled || status !== 'online' || collectionId !== BOT_GROUP_REMOTE_COLLECTION_ID) return;
+    let releaseViews: Array<() => void> = [];
+    const sync = () => {
+      if (AppState.currentState === 'active') {
+        if (!releaseViews.length) releaseViews = targets.map(target => startFocusedTopicSubscription({
+          deviceId: target.deviceId, owner: 'bot-groups-list-view', topic: botGroupViewTopic(),
+          subscribe, unsubscribe,
+        }));
+      } else stop();
+    };
+    const stop = () => { releaseViews.forEach(release => release()); releaseViews = []; };
+    sync();
+    const foreground = AppState.addEventListener('change', sync);
+    return () => { foreground.remove(); stop(); };
+  }, [collectionId, enabled, status, subscribe, targets, unsubscribe]));
   const ownState = state.binding === binding;
   const visibleItems = useMemo(() => revoked.size ? state.items.filter(row => !revoked.has(row.host.deviceId)) : state.items, [state.items, revoked]);
   const isOnline = useCallback((host: RemoteResourceHostTarget) => ownState && isRemoteResourceHostOnline(
@@ -193,6 +263,10 @@ export function useRemoteResourceList(collectionId: string, targets: readonly Re
     syncing: !ownState || state.loading || hydrated !== binding,
     refreshing: ownState && state.refreshing,
     error: ownState ? state.error : null,
+    errorForDevice: (deviceId: string) => {
+      if (!ownState || !state.error) return null;
+      return state.deviceErrors === null ? state.error : state.deviceErrors[deviceId] ?? null;
+    },
     isOnline, refresh,
     connectionState: (host: RemoteResourceHostTarget) => ownState ? remoteResourceConnectionState(status, getPresenceAvailability(host.deviceId)) : null,
   };

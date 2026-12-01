@@ -258,7 +258,8 @@ describe('mobile settings overview', () => {
     expect(dictionaryEffectIndex).toBeGreaterThan(-1);
     expect(hydrateIndex).toBeGreaterThan(dictionaryEffectIndex);
     expect(source).toContain('[desktopDevices, refreshVoiceDictionary]');
-    expect(source).toContain('[desktopDevices, invoke]');
+    expect(source).toContain('[invoke, onlineDesktops]');
+    expect(source).toContain('hydrateAllCachedMobileVoiceDictionaries()');
     expect(source).not.toContain('[desktopDevices, deviceLink]');
     expect(source).toContain('subscribeMobileVoiceDictionaryCache(() => {');
   });
@@ -273,7 +274,7 @@ describe('mobile settings overview', () => {
     const filingNumberIndex = source.indexOf('testID="settings.appFilingNumber"');
     const accountActionsIndex = source.indexOf('testID="settings.accountActions"');
 
-    // 链接不再本地写死:与登录页共用 legalLinks 区域分流单点(protocol.xd.cn/.com)
+    // 链接不再本地写死:与登录页共用 legalLinks 区域分流单点(cindy.cn / cindy.app)
     expect(source).toContain("import { LEGAL_LINKS } from '@/config/legalLinks';");
     expect(source).toContain('Linking.openURL(LEGAL_LINKS.privacyPolicy)');
     expect(source).toContain('Linking.openURL(LEGAL_LINKS.termsOfService)');

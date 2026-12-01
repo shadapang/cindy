@@ -2,6 +2,7 @@
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { act } from 'react';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   SubagentRunDetail,
@@ -54,6 +55,19 @@ vi.mock('@/components/chat/AssistantMessage', () => ({
 }));
 
 import { SubagentsBody } from '../SubagentsBody';
+import { prefillErrorDiagnosisDraft } from '@/lib/errorDiagnosisPrompt';
+import { toast } from '@/lib/toast';
+
+vi.mock('@/lib/toast', () => ({ toast: { warning: vi.fn() } }));
+
+vi.mock('@/lib/errorDiagnosisPrompt', () => ({
+  buildErrorDiagnosisPrompt: (_t: unknown, url: string, source: { details: string }) => `${url}\n${source.details}`,
+  prefillErrorDiagnosisDraft: vi.fn(),
+}));
+
+function CurrentRoute() {
+  return <span data-testid="current-route">{useLocation().pathname}</span>;
+}
 
 const OWNER_STAMP = { dataOwnerId: 'owner-1', ownerGeneration: 1 };
 
@@ -170,6 +184,31 @@ describe('SubagentsBody', () => {
     cleanup();
     dataOwnerTesting.reset();
     Reflect.deleteProperty(window, 'electronAPI');
+  });
+
+  it('opens a diagnosis draft for a failed child without retrying or controlling it', async () => {
+    currentDetail = {
+      ...detail(''), status: 'failed',
+      capabilities: { ...detail('').capabilities, viewFullTranscript: true },
+      children: [{ id: 'child-1', role: 'worker', status: 'failed', error: 'provider mismatch' }],
+    };
+    render(<MemoryRouter initialEntries={['/cc-agent/session-1']}>
+      <CurrentRoute />
+      <SubagentsBody
+        state={{ selectedRunId: 'run-1', selectedProvider: 'pi' }}
+        ctx={{
+          tabId: 'tab-1', sessionId: 'session-1', workdir: '/workspace',
+          remoteHostId: null, deviceLinkDeviceId: null, patchState: vi.fn(),
+          onVisibilityChange: vi.fn(), setCloseInterceptor: vi.fn(() => () => undefined),
+        }}
+      />
+    </MemoryRouter>);
+    fireEvent.click(await screen.findByRole('button', { name: 'chat.errorBanner.networkShowRaw' }));
+    fireEvent.click(screen.getByRole('button', { name: 'chat.errorBanner.diagnose' }));
+    expect(prefillErrorDiagnosisDraft).toHaveBeenLastCalledWith(expect.stringMatching(/session-1[\s\S]*subagentRunId: run-1\nchildId: child-1\nprovider mismatch/));
+    expect(screen.getByTestId('current-route').textContent).toBe('/cc-agent/new');
+    expect(controlPiSubagent).not.toHaveBeenCalled();
+    expect(stopAgentTask).not.toHaveBeenCalled();
   });
 
   it('polls a local run to completion when no change push ever arrives', async () => {
@@ -2033,6 +2072,61 @@ describe('SubagentsBody', () => {
     });
     expect(stopAgentTask).not.toHaveBeenCalled();
   });
+
+  /*
+   * Production entry: the real panel sends Pi control over Device Link.
+   * An old channel refusal needs upgrade guidance, while a channel that is
+   * present can still refuse the current operation (UNSUPPORTED_CAPABILITY).
+   * Minimal input: one remote running Pi run and one refused write. Preserve
+   * drafts and running state in both cases, and keep stop retryable.
+   * Tier: renderer integration, with the production panel and transport stub.
+   */
+  it.each([
+    ['CHANNEL_NOT_ALLOWED', 'commands.toast.remoteUnsupported'],
+    ['DEVICE_LINK_CHANNEL_NOT_ALLOWED', 'commands.toast.remoteUnsupported'],
+    ['UNSUPPORTED_CAPABILITY', 'rightSidebar.subagents.controlFailed'],
+  ] as const)(
+    'explains remote Pi control refusal (%s) without clearing the draft', async (code, notice) => {
+      currentDetail = { ...detail('still running'),
+        capabilities: { ...detail('unused').capabilities, viewFullTranscript: true, steer: true, stop: true } };
+      deviceInvoke.mockImplementation(async (_deviceId, channel) => {
+        if (channel === 'maker:pi-subagent:control') throw new Error(`[${code}] unavailable`);
+        return defaultDeviceInvoke(_deviceId, channel);
+      });
+      render(<SubagentsBody state={{ selectedRunId: 'run-1', selectedProvider: 'pi' }} ctx={{
+        tabId: 'tab-1', sessionId: 'session-1', workdir: '/workspace', remoteHostId: null,
+        deviceLinkDeviceId: 'device-1', patchState: vi.fn(), onVisibilityChange: vi.fn(),
+        setCloseInterceptor: vi.fn(() => () => undefined),
+      }} />);
+      const input = await screen.findByPlaceholderText('rightSidebar.subagents.composerPlaceholders.runningWithSteer');
+      fireEvent.change(input, { target: { value: 'keep this draft' } });
+      fireEvent.click(screen.getByLabelText('rightSidebar.subagents.controlActions.follow_up'));
+      expect((await screen.findByRole('alert')).textContent).toBe(notice);
+      expect((input as HTMLTextAreaElement).value).toBe('keep this draft');
+      expect(screen.getByText(/chat.agentTask.status.running · Pi/)).toBeTruthy();
+    },
+  );
+
+  it.each(['CHANNEL_NOT_ALLOWED', 'DEVICE_LINK_CHANNEL_NOT_ALLOWED'])(
+    'explains old Host Pi stop refusal (%s) and keeps the run retryable', async code => {
+      currentDetail = { ...detail('still running'),
+        capabilities: { ...detail('unused').capabilities, viewFullTranscript: true, stop: true } };
+      deviceInvoke.mockImplementation(async (_deviceId, channel) => {
+        if (channel === 'maker:pi-subagent:control') throw new Error(`[${code}] unavailable`);
+        return defaultDeviceInvoke(_deviceId, channel);
+      });
+      render(<SubagentsBody state={{ selectedRunId: 'run-1', selectedProvider: 'pi' }} ctx={{
+        tabId: 'tab-1', sessionId: 'session-1', workdir: '/workspace', remoteHostId: null,
+        deviceLinkDeviceId: 'device-1', patchState: vi.fn(), onVisibilityChange: vi.fn(),
+        setCloseInterceptor: vi.fn(() => () => undefined),
+      }} />);
+      await screen.findByText('still running');
+      fireEvent.click(screen.getByLabelText('chat.agentTask.stop'));
+      await waitFor(() => expect(toast.warning).toHaveBeenCalledWith('chat.backgroundActivity.remoteStopUnsupported'));
+      expect(screen.getByText(/chat.agentTask.status.running · Pi/)).toBeTruthy();
+      await waitFor(() => expect((screen.getByLabelText('chat.agentTask.stop') as HTMLButtonElement).disabled).toBe(false));
+    },
+  );
 
   it('removes stale list and detail content after a session boundary invalidation', async () => {
     render(

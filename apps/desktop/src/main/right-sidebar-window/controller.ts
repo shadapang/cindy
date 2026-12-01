@@ -29,6 +29,7 @@ import type {
   RsbWindowTabHandoff,
 } from '../../shared/rightSidebarWindow.js';
 import {
+  RSB_WINDOW_STATE_CHANGED_CHANNEL,
   RSB_WINDOW_LOCALE_CHANGED_CHANNEL,
   RSB_WINDOW_PRESENTATION_READY_CHANNEL,
   RSB_WINDOW_RENDERER_READY_CHANNEL,
@@ -36,6 +37,18 @@ import {
 } from '../../shared/rightSidebarWindow.js';
 import type { SupportedLocale } from '../../shared/locale.js';
 import type { RsbWindowSettings } from './settings-store.js';
+
+import { sendToLiveWindow } from '../sendToLiveWindow.js';
+
+export function broadcastRsbWindowState(windows: BrowserWindow[], state: Parameters<RsbWindowControllerDeps['broadcastState']>[0]): void {
+  for (const win of windows) {
+    try {
+      sendToLiveWindow(win, RSB_WINDOW_STATE_CHANGED_CHANNEL, state);
+    } catch {
+      // A closing window must not interrupt delivery to the remaining windows.
+    }
+  }
+}
 
 interface ControllerLogger {
   info(message: string, ...args: unknown[]): void;
@@ -111,6 +124,8 @@ const MAX_DEFERRED_COMMANDS_PER_SESSION = 32;
  * worker,tab 落在 lead 的桶),其余命令宿主即自身 sessionId。
  */
 function commandHostSessionId(cmd: RsbWindowCommand): string {
+  // Global commands are delivered directly, without a task bucket or adoption.
+  if (cmd.type === 'open-plugin-view') return '';
   return cmd.type === 'open-turn-review' ? (cmd.hostSessionId ?? cmd.sessionId) : cmd.sessionId;
 }
 
@@ -466,6 +481,14 @@ export class RsbWindowController {
       : request.command;
     const userInitiated = request.userInitiated !== false;
     if (!this.deps.settings.read().detached) return 'attached';
+    if (command.type === 'open-plugin-view') {
+      if (allowOpen) await this.ensureOpenForAutomation({ userInitiated });
+      if (!this.deps.settings.read().detached) return 'attached';
+      const win = this.winRef;
+      if (!win || win.isDestroyed() || !this.presentationReady || !this.visible) return 'stale-context';
+      this.deps.sendToWindow(win, this.deps.commandChannel, command);
+      return 'routed';
+    }
     const hostSessionId = commandHostSessionId(command);
     if (!allowOpen) {
       const windowReady =

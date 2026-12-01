@@ -1,4 +1,5 @@
 import { serializeModelRoutes } from '@cindy/maker-shared/model-route';
+import { normalizeSchedulerEvent } from '@cindy/maker-shared/schedule-events';
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +12,7 @@ import {
 } from '@cindy/device-link';
 import { Button } from '@/components/ui/button';
 import { Input, Textarea } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Select } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { useConfirmDialog } from '@/components/ui/confirm-dialog-provider';
@@ -22,8 +23,8 @@ import {
 import { isDeviceLinkRemotePushCurrent } from '@/lib/remoteDataOwnerPushFence';
 import { createCoalescedRefresh } from '@/lib/coalescedRefresh';
 import { extractIpcError } from '@/utils/ipcError';
+import { cn } from '@/lib/utils';
 import { BotModelChainEditor } from './BotModelChainEditor';
-import { BotTaskModelEditor } from './BotTaskModelEditor';
 import { BotPortraitPicker } from './BotPortraitPicker';
 import { BotAvatar } from './BotAvatar';
 import { isManagedBotAvatarUrl, isSupportedBotAvatarValue } from '../../../shared/botAvatarValue';
@@ -42,6 +43,8 @@ import {
   type SettingsPanel,
   type SettingsValues,
 } from './remoteBotSettingsData';
+
+const PROJECT_AUTOMATION_REFRESH_MS = 400;
 
 interface Props {
   initialPage?: 'home' | 'memory' | 'capabilities';
@@ -118,7 +121,7 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
     [bot.deviceId, i18n.language],
   );
   const coalesce = useMemo(() => createCoalescedRefresh<void>(), [read, resourceId]);
-  const load = useCallback(() => {
+  const load = useCallback((background = false) => {
     const token = ++sequence.current;
     return coalesce(async () => {
       if (!current() || token !== sequence.current) return;
@@ -154,7 +157,7 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
         if (!latest.current.dirty)
           setDraft(next.panels.find((item) => item.id === latest.current.panel?.id)?.values ?? {});
       } catch {
-        if (current() && token === sequence.current) setError('loadFailed');
+        if (current() && token === sequence.current && (!background || !latest.current.data)) setError('loadFailed');
       } finally {
         if (current() && token === sequence.current) setLoading(false);
       }
@@ -166,28 +169,54 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
       sequence.current++;
     };
   }, [load, bot.online]);
-  useEffect(
-    () =>
-      window.electronAPI.deviceLink.onRemotePush((push, stamp) => {
+  useEffect(() => {
+    const showingPlans = bot.online && resourceId === bot.id && (page === null || page === 'project-automations');
+    let disposed = false;
+    let pending = false;
+    let reading = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const queue = () => {
+      if (disposed || !pending || reading || timer !== undefined || document.hidden) return;
+      // Fixed window: sustained changes still update the open drawer. An in-flight
+      // read collects at most one follow-up, scheduled after that read settles.
+      timer = setTimeout(() => {
+        timer = undefined;
+        if (document.hidden) return;
+        pending = false;
+        reading = true;
+        void load(true).finally(() => {
+          reading = false;
+          queue();
+        });
+      }, PROJECT_AUTOMATION_REFRESH_MS);
+    };
+    const unsubscribe = window.electronAPI.deviceLink.onRemotePush((push, stamp) => {
+      if (push.deviceId !== bot.deviceId) return;
+      if (push.channel === REMOTE_RESOURCE_CHANGED_CHANNEL) {
         const payload = parseRemoteResourceChangedPayload(push.payload);
-        if (
-          payload?.collectionId === 'teammates' &&
-          (!payload.resourceRefs?.length ||
-            payload.resourceRefs.some(
-              (ref) =>
-                ref.kind === 'bot' &&
-                (ref.id === bot.id || ref.id === resourceId || ref.id.startsWith(`${resourceId}/`)),
-            )) &&
-          push.deviceId === bot.deviceId &&
-          push.channel === REMOTE_RESOURCE_CHANGED_CHANNEL &&
+        if (payload?.collectionId === 'teammates' &&
+          (!payload.resourceRefs?.length || payload.resourceRefs.some(ref => ref.kind === 'bot' &&
+            (ref.id === bot.id || ref.id === resourceId || ref.id.startsWith(`${resourceId}/`)))) &&
           isDeviceLinkRemotePushCurrent(push, stamp) &&
-          !latest.current.dirty &&
-          !(portraitPending.current || portraitPreparing.current)
-        )
-          void load();
-      }),
-    [bot.deviceId, bot.id, load, resourceId],
-  );
+          !latest.current.dirty && !portraitPending.current && !portraitPreparing.current) void load();
+        return;
+      }
+      if (!showingPlans || push.channel !== 'maker:schedule:event' || !isDeviceLinkRemotePushCurrent(push, stamp)) return;
+      const event = normalizeSchedulerEvent(push.payload);
+      const matches = event.type === 'changed' && (event.projectTeammateIds === null || event.projectTeammateIds?.includes(bot.id));
+      const lostChanges = event.type === 'ready' || (event.type === 'unknown' && event.rawType === 'resync');
+      if (!matches && !lostChanges) return;
+      pending = true;
+      queue();
+    });
+    if (showingPlans) document.addEventListener('visibilitychange', queue);
+    return () => {
+      disposed = true;
+      clearTimeout(timer);
+      unsubscribe();
+      document.removeEventListener('visibilitychange', queue);
+    };
+  }, [bot.deviceId, bot.id, bot.online, load, page, resourceId]);
 
   const submit = async (
     target: SettingsPanel,
@@ -361,6 +390,8 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
       setDraft({});
     } else setDraft(data?.panels.find((item) => item.id === id)?.values ?? {});
     setPage(id);
+    // This panel may have changed while another settings editor was open.
+    if (id === 'project-automations' && resource === resourceId) void load(true);
   };
   const reload = async () => {
     if (inFlight.current || portraitPending.current || portraitPreparing.current) return;
@@ -389,13 +420,19 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
     error === 'conflict' ||
     !!panel?.action?.disabled;
   const disabled = unavailable || convertingPortrait || preparingPortrait;
-  const row = (id: string, title: string, action: () => void) => (
+  // Irreversible actions (delete, remove) take the danger treatment (DESIGN.md §4 destructive actions).
+  const row = (id: string, title: string, action: () => void, danger = false) => (
     <button
       key={id}
       type="button"
       disabled={busy || convertingPortrait || preparingPortrait || loading || revisionPending}
       onClick={action}
-      className="flex min-h-10 w-full items-center justify-between gap-3 rounded-full px-3 py-2 text-left text-13 hover:bg-[var(--surface-hover)] disabled:opacity-50"
+      className={cn(
+        'flex min-h-10 w-full items-center justify-between gap-3 rounded-full px-3 py-2 text-left text-13 disabled:opacity-50',
+        danger
+          ? 'text-[var(--text-danger)] hover:bg-[color-mix(in_srgb,var(--text-danger)_8%,transparent)]'
+          : 'hover:bg-[var(--surface-hover)]',
+      )}
     >
       <span>{title}</span>
       <ChevronRight size={16} />
@@ -404,6 +441,7 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
   const fields = (item: SettingsPanel) =>
     item.action?.fields?.map((field) => {
       const id = `remote-bot-${field.id}`;
+      // An older host still lists the retired task model fields; they are not shown and go back unchanged.
       if (['modelChain', 'taskModel', 'taskFollowsPrimary', 'confirmName'].includes(field.id)) return null;
       const change = (value: string | boolean) => {
         if (!disabled && !revisionPendingRef.current)
@@ -413,15 +451,19 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
         <label
           key={field.id}
           htmlFor={id}
-          className="flex flex-col gap-2 text-13 text-[var(--text-secondary)]"
+          className={cn(
+            'flex gap-2 text-13 text-[var(--text-secondary)]',
+            // A Save-gated option is a Checkbox, its label to the right (DESIGN.md §4 Switch or Checkbox).
+            field.kind === 'toggle' ? 'flex-row-reverse items-center justify-end' : 'flex-col',
+          )}
         >
           <span>{label(field.label)}</span>
           {field.kind === 'toggle' ? (
-            <Switch
+            <Checkbox
               id={id}
               checked={draft[field.id] === true}
               disabled={disabled}
-              onCheckedChange={change}
+              onChange={(event) => change(event.target.checked)}
             />
           ) : field.kind === 'select' ? (
             <Select
@@ -546,6 +588,7 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
         <><BotModelChainEditor
           label={t('bots.model.primary')}
           deviceId={bot.deviceId}
+          {...(item.modelGroups ? { hostModelGroups: item.modelGroups } : {})}
           value={readRemoteBotModelChain(draft.modelChain)}
           disabled={disabled || draft.followsDefault === true}
           onChange={(chain) => {
@@ -557,16 +600,6 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
               }));
           }}
         />
-        {item.action?.fields?.some(field => field.id === 'taskModel') &&
-          <BotTaskModelEditor deviceId={bot.deviceId} disabled={disabled}
-            value={draft.taskFollowsPrimary === true ? null : readRemoteBotModelChain(draft.taskModel)[0] ?? null}
-            inheritedRoute={readRemoteBotModelChain(draft.modelChain)[0]}
-            onChange={route => {
-              if (!disabled && !revisionPendingRef.current) setDraft(previous => ({ ...previous,
-                taskFollowsPrimary: route === null,
-                taskModel: serializeModelRoutes(route ? [route] : readRemoteBotModelChain(previous.modelChain).slice(0, 1)),
-              }));
-            }} />}
         </>
       ) : null}
       <Button
@@ -663,12 +696,12 @@ function RemoteBotSettingsContent({ bot, beforeCloseRef, onDeleted, initialPage 
                   )}
                 </div>
               ) : item.action && ['restart', 'resume', 'delete', 'remove'].includes(item.id) ? (
-                row(item.id, label(item.action.label), () => void submit(item, {}, true))
+                row(item.id, label(item.action.label), () => void submit(item, {}, true), item.id === 'delete' || item.id === 'remove')
               ) : item.action || item.text ? (
                 row(item.id, label(item.title), () => void open(item.id))
               ) : null,
             )}
-          {!panels.some((item) => item.action || item.entries.length) ? (
+          {!panels.some((item) => item.action || item.entries.length || item.id === 'project-automations') ? (
             <p className="py-3 text-13 text-[var(--text-secondary)]">
               {t(
                 resourceId === bot.id

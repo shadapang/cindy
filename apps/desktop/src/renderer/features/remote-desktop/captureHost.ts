@@ -1,5 +1,6 @@
 import {
   isDesktopInput,
+  isLinkLocalHostIceCandidate,
   isRemoteDesktopChannelId,
   parseDesktopIceCandidates,
   parseRemoteDesktopChannelRequest,
@@ -29,6 +30,7 @@ import {
 import { nativeCaptureStream } from './nativeCaptureStream';
 import { PortalCaptureStream } from './portalCaptureStream';
 import { nativeAudioStream } from './nativeAudioStream';
+import { liveScreenStream } from './liveScreenStream';
 
 /** Runs exclusively in the isolated capture renderer; never import into the chat entry. */
 export function startDesktopCaptureHost(api: DesktopCaptureApi): () => void {
@@ -43,6 +45,7 @@ export function startDesktopCaptureHost(api: DesktopCaptureApi): () => void {
   let latestCursor: RemoteDesktopCursor | null | undefined;
   let cursorTimer: ReturnType<typeof setInterval> | null = null;
   let native: Awaited<ReturnType<typeof nativeCaptureStream>> | null = null;
+  let live: Awaited<ReturnType<typeof liveScreenStream>> | null = null;
   let audio: Awaited<ReturnType<typeof nativeAudioStream>> | null = null;
   let recoverCapture: (() => void) | null = null;
   let resetAudio: ((resume: boolean) => void) | null = null;
@@ -111,6 +114,8 @@ export function startDesktopCaptureHost(api: DesktopCaptureApi): () => void {
     cursorTimer = null;
     native?.stop();
     native = null;
+    live?.stop();
+    live = null;
     audio?.stop();
     audio = null;
     recoverCapture = null;
@@ -226,7 +231,7 @@ export function startDesktopCaptureHost(api: DesktopCaptureApi): () => void {
       command.op !== 'offer' ||
       !command.lease ||
       !command.sdp ||
-      (!command.sourceId && !command.nativeCapture && !command.portalCapture)
+      (!command.sourceId && !command.nativeCapture && !command.portalCapture && !command.liveScreen)
     )
       return;
     if (!command.portalCapture) portal.stop();
@@ -267,7 +272,7 @@ export function startDesktopCaptureHost(api: DesktopCaptureApi): () => void {
         };
         const capture = () =>
           navigator.mediaDevices.getDisplayMedia({
-            audio: command.settings?.audio === true,
+            audio: command.settings?.audio === true && !command.nativeAudio,
             video: {
               frameRate: { ideal: fps, max: fps },
             },
@@ -326,13 +331,26 @@ export function startDesktopCaptureHost(api: DesktopCaptureApi): () => void {
           return result.stream;
         };
         let captured: MediaStream;
-        if (command.portalCapture) captured = await portal.capture(lease);
+        if (command.liveScreen) {
+          if (!api.liveScreenFrames) throw new Error('DESKTOP_VIDEO_UNAVAILABLE');
+          const result = await liveScreenStream(
+            (keyframe) => api.liveScreenFrames!(lease, keyframe),
+            () => current === generation,
+            () => stop(),
+          );
+          if (current !== generation) {
+            result.stop();
+            throw new Error('DESKTOP_VIDEO_STOPPED');
+          }
+          live = result;
+          captured = result.stream;
+        } else if (command.portalCapture) captured = await portal.capture(lease);
         else if (command.cursorOverlay) {
           // Chromium in our runtime exposes no cursor constraint. Use the
           // cursor-free native video while retaining the normal audio track.
           let audioSource: MediaStream | null = null;
           try {
-            if (command.settings?.audio && command.sourceId) {
+            if (command.settings?.audio && command.sourceId && !command.nativeAudio) {
               try {
                 audioSource = await boundedCapture();
               } catch (error) {
@@ -380,14 +398,18 @@ export function startDesktopCaptureHost(api: DesktopCaptureApi): () => void {
         stream = captured;
         const rtc = new RTCPeerConnection({
           iceServers: command.iceServers ?? REMOTE_DESKTOP_ICE_SERVERS,
+          bundlePolicy: 'max-bundle',
         });
         peer = rtc;
         rtc.onicecandidate = ({ candidate }) => {
-          if (!command.attemptId || current !== generation || !candidate?.candidate) return;
-          if (localCandidates.length >= REMOTE_DESKTOP_NETWORK.maxCandidates) {
-            stop();
+          if (
+            !command.attemptId ||
+            current !== generation ||
+            !candidate?.candidate ||
+            isLinkLocalHostIceCandidate(candidate.candidate) ||
+            localCandidates.length >= REMOTE_DESKTOP_NETWORK.maxCandidates
+          )
             return;
-          }
           localCandidates.push({
             candidate: candidate.candidate,
             sdpMid: candidate.sdpMid,

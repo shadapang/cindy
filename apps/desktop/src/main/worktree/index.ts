@@ -7,17 +7,26 @@
  */
 
 import path from 'node:path';
+import { createCheckoutHandler } from './checkoutHandler';
+import type { CheckoutActivity } from './checkout';
 import { readOriginDefaultBranch } from './branchSync';
 import { createBranchSyncHandlers } from './branchSyncHandlers';
+import { readWorkspaceClutterSummary } from './workspaceClutter';
 import { assertTrustedAppRendererEvent } from '../security/trustedAppRenderer';
-import { isDeviceLinkInvoke } from '../device-link/invoke-context';
+import { getDeviceLinkInvokeContext, isDeviceLinkInvoke } from '../device-link/invoke-context';
+import { isDesktopPlatform } from '../device-link/controllerPlatform';
+import { getCurrentDbClientSnapshot } from '../localDb/client/current';
 
 import { ipcMain as ipcMainType, type IpcMain, shell } from 'electron';
+// Bind the Desktop platform ports before any Worktree operation runs.
+import './WorktreeManagerPorts.desktop.js';
 import * as WorktreeManager from './WorktreeManager';
 import * as worktreeStore from './worktreeStore';
 import { getWorktreeRestoreStatus, restoreWorktreeForSession } from './restore';
+import { generateModelWorktreeName } from './modelName';
 import { createLogger } from '../logger';
-import { throwIpcError } from '../utils/ipcValidate';
+import { requireObject, requireString, throwIpcError } from '../utils/ipcValidate';
+import { WORKTREE_PROVISIONING_CHANNELS } from '../../shared/worktreeProvisioning';
 
 const log = createLogger('worktree');
 
@@ -32,12 +41,18 @@ import type {
 export * as WorktreeManager from './WorktreeManager';
 export * as WorktreePool from './WorktreePool';
 export * as worktreeStore from './worktreeStore';
-export { resolveFreshSourceBranch, type FreshSourceResolution } from './freshBase';
+export {
+  resolveExplicitSourceRef,
+  resolveFreshSourceBranch,
+  type ExplicitSourceResolution,
+  type FreshSourceResolution,
+} from './freshBase';
 export {
   recycleWorktreeForRemovedSession,
   reconcileWorktreesForDeletedSessions,
 } from './sessionRemovalRecycle';
 export { reconcilePendingSafeDirectoryCleanups } from './WorktreeManager';
+export { configureWorktreeStoreDbSync } from './worktreeStoreCore.js';
 export {
   getWorktreeRestoreStatus,
   getManagedWorktreeReadinessForSession,
@@ -52,14 +67,61 @@ export * from './types';
  * 注册所有 worktree 相关 IPC handler。重复调用会抛(ipcMain 不允许重复 handle)——
  * 调用方保证只调一次。
  */
-export function registerWorktreeIpc(ipcMain: IpcMain = ipcMainType): void {
-  const branchSync = createBranchSyncHandlers({ assertTrustedAppRendererEvent, isDeviceLinkInvoke });
+export function registerWorktreeIpc(
+  ipcMain: IpcMain = ipcMainType,
+  listActivity: () => Promise<CheckoutActivity[]> = async () => [],
+): void {
+  ipcMain.handle(
+    'worktree:checkout',
+    createCheckoutHandler({
+      assertTrustedAppRendererEvent,
+      isDeviceLinkInvoke,
+      listActivity,
+      getCallerScope: () => {
+        const owner = getCurrentDbClientSnapshot();
+        return owner
+          ? JSON.stringify([
+              owner.userId,
+              owner.clientEpoch,
+              getDeviceLinkInvokeContext()?.controllerDeviceId ?? 'local',
+            ])
+          : null;
+      },
+    }),
+  );
+  const branchSync = createBranchSyncHandlers({
+    assertTrustedAppRendererEvent,
+    isDeviceLinkInvoke,
+    getCallerScope: () => {
+      const owner = getCurrentDbClientSnapshot();
+      return owner
+        ? JSON.stringify([
+            owner.userId,
+            owner.clientEpoch,
+            getDeviceLinkInvokeContext()?.controllerDeviceId ?? 'local',
+          ])
+        : null;
+    },
+  });
   ipcMain.handle('worktree:branch-sync-status', branchSync.status);
   ipcMain.handle('worktree:sync-branch', branchSync.sync);
+  ipcMain.handle('worktree:workspace-clutter-summary', (event, input: unknown) => {
+    if (!isDeviceLinkInvoke()) assertTrustedAppRendererEvent(event);
+    const body = requireObject(input);
+    const baseRepo = requireString(body.baseRepo, 'baseRepo');
+    if (!path.isAbsolute(baseRepo) || baseRepo.length > 32768 || baseRepo.includes('\0')) {
+      throwIpcError('INVALID_PARAMS', 'Invalid repository path');
+    }
+    return readWorkspaceClutterSummary(baseRepo);
+  });
 
-  ipcMain.handle('worktree:create', (_e, req: CreateWorktreeReq) =>
-    WorktreeManager.createWorktree(req),
-  );
+  ipcMain.handle('worktree:create', (_e, req: CreateWorktreeReq) => {
+    const context = getDeviceLinkInvokeContext();
+    // Experience routing only: mobile/unknown controllers keep using their local ref.
+    return WorktreeManager.createWorktree(req, {
+      refreshDefaultSource: !context || isDesktopPlatform(context.controllerPlatform),
+    });
+  });
 
   ipcMain.handle('worktree:detect-cwd', async (_e, req: DetectCwdReq) => {
     try {
@@ -118,6 +180,27 @@ export function registerWorktreeIpc(ipcMain: IpcMain = ipcMainType): void {
     name: await WorktreeManager.suggestName(req.baseRepo),
   }));
 
+  // Opt-in model-written name for a new task's worktree. Local renderer only: it spends
+  // this computer's auxiliary model on the user's own first message. Remote creation gets
+  // the name from the controlling computer and passes it as an ordinary explicit name.
+  ipcMain.handle('worktree:generate-name', async (event, req: unknown) => {
+    if (isDeviceLinkInvoke()) throwIpcError('PERMISSION_DENIED', 'worktree:generate-name is local only');
+    assertTrustedAppRendererEvent(event);
+    const taskText = (req as { taskText?: unknown } | null)?.taskText;
+    if (typeof taskText !== 'string') return { name: null };
+    // Loaded on demand: maker-host imports this module, a static import would be a cycle.
+    const { requestAuxiliaryText } = await import('../maker-host/auxiliary-title-one-shot.js');
+    const name = await generateModelWorktreeName(taskText, (args) => requestAuxiliaryText({
+      ...args,
+      // Only consulted by the session-agent fallback, which is off: a cold agent start
+      // cannot finish inside the naming budget while the user waits.
+      agentKind: 'claude-code',
+      sessionAgentFallback: false,
+    }));
+    if (!name) log.info('model worktree name unavailable; keeping the generated name');
+    return { name };
+  });
+
   ipcMain.handle('worktree:list-branches', async (_e, req: ListBranchesReq) => {
     const branches = await WorktreeManager.listBranches(req.baseRepo);
     // Optional UI enrichment must never affect creation or the local branch list.
@@ -144,5 +227,33 @@ export function registerWorktreeIpc(ipcMain: IpcMain = ipcMainType): void {
       return { ok: false, message: 'invalid sessionId' };
     }
     return restoreWorktreeForSession(sessionId);
+  });
+
+  ipcMain.handle(WORKTREE_PROVISIONING_CHANNELS.LIST, async (event) => {
+    if (isDeviceLinkInvoke()) {
+      throwIpcError('PERMISSION_DENIED', 'worktree:provisioning:list is local only');
+    }
+    assertTrustedAppRendererEvent(event);
+    const { getHandoffProvisioningService } = await import('../maker-ipc/register.js');
+    const service = getHandoffProvisioningService();
+    if (!service) return [];
+    await service.reconcileForCurrentOwner().catch(() => undefined);
+    return service.listSnapshots();
+  });
+
+  ipcMain.handle(WORKTREE_PROVISIONING_CHANNELS.RETRY, async (event, sessionId: unknown) => {
+    if (isDeviceLinkInvoke()) {
+      throwIpcError('PERMISSION_DENIED', 'worktree:provisioning:retry is local only');
+    }
+    assertTrustedAppRendererEvent(event);
+    if (typeof sessionId !== 'string' || !sessionId.trim()) {
+      throwIpcError('INVALID_PARAMS', 'sessionId required');
+    }
+    const { getHandoffProvisioningService } = await import('../maker-ipc/register.js');
+    const service = getHandoffProvisioningService();
+    if (!service) {
+      throwIpcError('PRECONDITION_FAILED', 'Worktree provisioning service is not ready');
+    }
+    return service.retryProvisioning(sessionId.trim());
   });
 }

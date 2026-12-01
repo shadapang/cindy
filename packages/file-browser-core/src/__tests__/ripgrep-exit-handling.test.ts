@@ -128,6 +128,17 @@ describe('listAllFiles error handling', () => {
     expect(result.files).toEqual(['file1.ts', 'file2.js']);
   });
 
+  it('does not kill rg or truncate when the file count exactly reaches cap', async () => {
+    const child = createFakeChild(0, ['file1.ts', 'file2.ts']);
+    spawnHandler = () => child;
+
+    const { listAllFiles } = await import('../listAllFiles.js');
+    const result = await listAllFiles({ rgPath: '/fake/rg', workdir: '/tmp/work', cap: 2 });
+    expect(result.files).toEqual(['file1.ts', 'file2.ts']);
+    expect(result.truncated).toBe(false);
+    expect(child.kill).not.toHaveBeenCalled();
+  });
+
   it('resolves when truncated (rg killed by us, exit code non-zero is OK)', async () => {
     // When we kill rg after cap, it exits non-zero — should still resolve
     spawnHandler = () => createFakeChild(1, ['a.ts', 'b.ts']);
@@ -146,6 +157,8 @@ describe('listAllFiles error handling', () => {
     const { listAllFiles } = await import('../listAllFiles.js');
     const resultPromise = listAllFiles({ rgPath: '/fake/rg', workdir: '/tmp/work', cap: 1 });
     (child.stdout as PassThrough).write('a.ts\n');
+    expect(child.kill).not.toHaveBeenCalled();
+    (child.stdout as PassThrough).write('b.ts\n');
     expect(child.kill).toHaveBeenCalledWith('SIGTERM');
 
     await vi.advanceTimersByTimeAsync(200);
@@ -197,6 +210,23 @@ describe('RipgrepSearcher fatal exit handling', () => {
       searcher.on('event', handler);
     });
   }
+
+  // #10143, unit: verify the actual rg invocation includes newly previewable
+  // .NET text sources, while package archives stay outside the search scope.
+  it('includes .NET sources in the search glob protocol', async () => {
+    let args: readonly string[] = [];
+    spawnHandler = (_command, actualArgs) => {
+      args = actualArgs ?? [];
+      return createFakeChild(1);
+    };
+    const RipgrepSearcher = await importSearcher();
+    const searcher = new RipgrepSearcher({ rgPath: '/fake/rg', logger: makeLogger() });
+    const id = searcher.start({ query: 'needle', workdir: '/tmp/work', caseSensitive: false, maxMatches: 100 });
+    await waitForSearch(searcher, id);
+    const globs = args.filter((_arg, index) => index > 0 && args[index - 1] === '--glob');
+    expect(globs).toEqual(expect.arrayContaining(['*.props', '*.axaml', '*.csproj.user', '*.razor', '*.graphqls', '*.thrift']));
+    expect(globs).not.toContain('*.nupkg');
+  });
 
   it('emits type:error when rg exits with code 2', async () => {
     spawnHandler = () => createFakeChild(2);
