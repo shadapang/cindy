@@ -1,0 +1,115 @@
+{
+ "no_key": {
+  "http": 401,
+  "sec": 0.06,
+  "body": "{\"error\":{\"code\":\"model_api_key_required\",\"message\":\"模型调用必须选择并携带 API Key，请先在「网关 Key」页创建并启用一把 Key\",\"type\":\"authentication_error\"}}"
+ },
+ "wrong_key": {
+  "http": 401,
+  "sec": 0.0,
+  "body": "{\"error\":{\"code\":\"invalid_api_key\",\"message\":\"所选 API Key 已失效、停用或不可用，请重新选择一把启用的 Key\",\"type\":\"authentication_error\"}}"
+ },
+ "unavailable_model": {
+  "http": 503,
+  "sec": 0.05,
+  "body": "{\"error\":{\"message\":\"没有可用账号，无账号可转发：请在账号页添加并启用账号\",\"type\":\"proxy_error\"}}",
+  "db": {
+   "row_id": 110,
+   "id": "1b74e04d-227e-4358-872d-fffc5855d8f9",
+   "model": "no-such-model-xyz",
+   "client_model": "no-such-model-xyz",
+   "upstream_model": "",
+   "account_name": "",
+   "status": 503,
+   "duration_ms": 7,
+   "attempts": 1,
+   "error": "没有可用账号，无账号可转发：请在账号页添加并启用账号",
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "sessionId": "fe0dba07b0896fe5c5dc7090eab0f811850b4fe973006d92831e98b9ba8b6c24",
+    "sessionSource": "content-hash"
+   }
+  }
+ },
+ "allowed_models_key": {
+  "id": "k1a2b151343b1",
+  "allowedModels": [
+   "ds-4.1"
+  ],
+  "modelListMode": "allow",
+  "v1_models": [
+   "ds-4.1"
+  ],
+  "disallowed_model_call": {
+   "http": 404,
+   "sec": 0.02,
+   "body": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"模型 'mimo-v2.6-flash' 不可用：已被这把网关 Key 的模型名单限制\",\"type\":\"invalid_request_error\"}}",
+   "db": {
+    "row_id": 111,
+    "id": "",
+    "model": "mimo-v2.6-flash",
+    "client_model": "mimo-v2.6-flash",
+    "upstream_model": "",
+    "account_name": "",
+    "status": 404,
+    "duration_ms": 1,
+    "attempts": 1,
+    "error": "模型 'mimo-v2.6-flash' 不可用：已被这把网关 Key 的模型名单限制",
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "",
+    "is_stream": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "credit": null,
+    "route": {}
+   }
+  },
+  "allowed_model_call": {
+   "http": 200,
+   "sec": 2.35,
+   "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"OK\",\"reasoning_content\":\"WeWe need answer only need answer only \\\" \\\"OK\\\". Need complyOK\\\". Need comply..\",\"role\":\"assistant\"}}],\"created\":1798271220,\"id\":\"chatcmpl-od-d1495a51e4dd4a5ba6e4686bc9e819c1\",\"model\":\"ds-4.1\",\"object\":\"cha",
+   "db": {
+    "row_id": 112,
+    "id": "3febc49f-0fb9-43b7-832e-8d3be90ff08d",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 2342,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 33,
+    "completion_tokens": 12,
+    "reasoning_tokens": 10,
+    "credit": null,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "6c9241c116c75e00875473262f810fde395924ef2679fdc57dc9da698d80d12a",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "delete": {
+   "http": 200,
+   "success": true
+  }
+ }
+}

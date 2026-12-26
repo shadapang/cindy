@@ -1,0 +1,2571 @@
+{
+ "session": {
+  "http": 200,
+  "body": {
+   "data": {
+    "accountFeatures": {
+     "chatgpt-subscription": {
+      "edition": false,
+      "email_as_name": true,
+      "expiry": [
+       "expiresAt"
+      ],
+      "identifier": [
+       "email",
+       "uid"
+      ],
+      "long_lived": false,
+      "usage": false
+     },
+     "claude-subscription": {
+      "edition": false,
+      "email_as_name": true,
+      "expiry": [],
+      "identifier": [
+       "email",
+       "uid"
+      ],
+      "long_lived": false,
+      "usage": true
+     },
+     "codex-subscription": {
+      "edition": false,
+      "email_as_name": true,
+      "expiry": [
+       "expiresAt"
+      ],
+      "identifier": [
+       "email",
+       "uid"
+      ],
+      "long_lived": false,
+      "usage": true
+     }
+    },
+    "accountVerificationProviders": [],
+    "accounts": {
+     "accounts": [
+      {
+       "addedAt": 1798263456700,
+       "allowRouteSkip": true,
+       "available": true,
+       "balanceQuery": {
+        "hasAccessToken": false,
+        "hasPassword": false,
+        "hasToken": false,
+        "scheme": "opencode",
+        "userId": "",
+        "username": ""
+       },
+       "canRefresh": false,
+       "chatSupported": true,
+       "checkedInToday": false,
+       "checkinAt": 0,
+       "checkinEnabled": true,
+       "dailyCheckin": null,
+       "displayName": "OpenCode Go 2",
+       "enabled": true,
+       "hasAccessToken": false,
+       "hasApiKey": true,
+       "hasCredentials": true,
+       "hasRefreshToken": false,
+       "id": "custom-acct-3ab7d2c31d70",
+       "limiterGroups": [
+        {
+         "action": "skip",
+         "conditions": [
+          {
+           "comparison": "lt",
+           "join": "or",
+           "metric": "remaining",
+           "models": [],
+           "source": null,
+           "sourceId": "",
+           "threshold": 1.0,
+           "window": null
+          }
+         ],
+         "enabled": true,
+         "target": "account"
+        }
+       ],
+       "limiters": [
+        {
+         "action": "skip",
+         "enabled": true,
+         "reset": "fixed",
+         "threshold": 1.0,
+         "type": "balance"
+        }
+       ],
+       "lowBalance": {
+        "mode": "skip",
+        "threshold": 1.0
+       },
+       "maxConcurrent": 0,
+       "maxRpm": 0,
+       "name": "OpenCode Go 2",
+       "nameCustom": true,
+       "needsRelogin": false,
+       "needsReloginReason": "",
+       "noAuth": false,
+       "priority": 0,
+       "provider": "custom-d94bfd780dac",
+       "proxy": null,
+       "rpmWaitSeconds": 60,
+       "source": "manual",
+       "streakDays": 0,
+       "tokenTail": "MmkR",
+       "updatedAt": 1798263456700,
+       "usageConfigKey": "f0766ea76ee98e54f39d1042f0388aeae0939fa4c24de5e84dd23f0679919830",
+       "usageQuery": {
+        "enabled": true,
+        "interval": 600,
+        "retries": 3,
+        "scheduleMode": "global",
+        "timeoutSeconds": 60
+       },
+       "userAgent": "",
+       "userAgentOverridable": true
+      },
+      {
+       "addedAt": 1798263456716,
+       "allowRouteSkip": true,
+       "available": true,
+       "balanceQuery": {
+        "hasAccessToken": false,
+        "hasPassword": false,
+        "hasToken": false,
+        "scheme": "opencode",
+        "userId": "",
+        "username": ""
+       },
+       "canRefresh": false,
+       "chatSupported": true,
+       "checkedInToday": false,
+       "checkinAt": 0,
+       "checkinEnabled": true,
+       "dailyCheckin": null,
+       "displayName": "OpenCode Go 1",
+       "enabled": true,
+       "hasAccessToken": false,
+       "hasApiKey": true,
+       "hasCredentials": true,
+       "hasRefreshToken": false,
+       "id": "custom-acct-e2f2a181d21b",
+       "limiterGroups": [
+        {
+         "action": "skip",
+         "conditions": [
+          {
+           "comparison": "lt",
+           "join": "or",
+           "metric": "remaining",
+           "models": [],
+           "source": null,
+           "sourceId": "",
+           "threshold": 1.0,
+           "window": null
+          }
+         ],
+         "enabled": true,
+         "target": "account"
+        }
+       ],
+       "limiters": [
+        {
+         "action": "skip",
+         "enabled": true,
+         "reset": "fixed",
+         "threshold": 1.0,
+         "type": "balance"
+        }
+       ],
+       "lowBalance": {
+        "mode": "skip",
+        "threshold": 1.0
+       },
+       "maxConcurrent": 0,
+       "maxRpm": 0,
+       "name": "OpenCode Go 1",
+       "nameCustom": true,
+       "needsRelogin": false,
+       "needsReloginReason": "",
+       "noAuth": false,
+       "priority": 1,
+       "provider": "custom-52c7e053773d",
+       "proxy": null,
+       "rpmWaitSeconds": 60,
+       "source": "manual",
+       "streakDays": 0,
+       "tokenTail": "L4Bc",
+       "updatedAt": 1798263456716,
+       "usageConfigKey": "6a0b7ecd7e2ee4704d40a72fc36b4286394d1371062c3fce8a3202f5505da082",
+       "usageQuery": {
+        "enabled": true,
+        "interval": 600,
+        "retries": 3,
+        "scheduleMode": "global",
+        "timeoutSeconds": 60
+       },
+       "userAgent": "",
+       "userAgentOverridable": true
+      },
+      {
+       "addedAt": 1798263456731,
+       "allowRouteSkip": true,
+       "available": true,
+       "canRefresh": false,
+       "chatSupported": true,
+       "checkedInToday": false,
+       "checkinAt": 0,
+       "checkinEnabled": true,
+       "dailyCheckin": null,
+       "displayName": "OpenDesign Go",
+       "enabled": true,
+       "hasAccessToken": false,
+       "hasApiKey": true,
+       "hasCredentials": true,
+       "hasRefreshToken": false,
+       "id": "custom-acct-c5d40c45dd4a",
+       "limiterGroups": [
+        {
+         "action": "skip",
+         "conditions": [
+          {
+           "comparison": "lt",
+           "join": "or",
+           "metric": "remaining",
+           "models": [],
+           "source": null,
+           "sourceId": "",
+           "threshold": 1.0,
+           "window": null
+          }
+         ],
+         "enabled": true,
+         "target": "account"
+        }
+       ],
+       "limiters": [
+        {
+         "action": "skip",
+         "enabled": true,
+         "reset": "fixed",
+         "threshold": 1.0,
+         "type": "balance"
+        }
+       ],
+       "lowBalance": {
+        "mode": "skip",
+        "threshold": 1.0
+       },
+       "maxConcurrent": 0,
+       "maxRpm": 0,
+       "name": "OpenDesign Go",
+       "nameCustom": true,
+       "needsRelogin": false,
+       "needsReloginReason": "",
+       "noAuth": false,
+       "priority": 2,
+       "provider": "custom-cf612dfc9550",
+       "proxy": null,
+       "rpmWaitSeconds": 60,
+       "source": "manual",
+       "streakDays": 0,
+       "tokenTail": "cTmb",
+       "updatedAt": 1798263456731,
+       "usageConfigKey": "4b836e867b95f6b1b964fbd038d38413ca09d76eec94d804a40e96b98838f750",
+       "usageQuery": {
+        "enabled": true,
+        "interval": 600,
+        "retries": 3,
+        "scheduleMode": "global",
+        "timeoutSeconds": 60
+       },
+       "userAgent": "",
+       "userAgentOverridable": true
+      }
+     ],
+     "currentAccountId": "custom-acct-3ab7d2c31d70",
+     "currentAccountIds": {
+      "custom-52c7e053773d": "custom-acct-e2f2a181d21b",
+      "custom-cf612dfc9550": "custom-acct-c5d40c45dd4a",
+      "custom-d94bfd780dac": "custom-acct-3ab7d2c31d70"
+     },
+     "hiddenAccounts": {
+      "byProvider": {},
+      "providers": [],
+      "total": 0
+     },
+     "providerGroups": {
+      "assignments": {},
+      "groups": []
+     },
+     "providers": [
+      {
+       "category": "agent",
+       "count": 0,
+       "dynamicLogin": true,
+       "id": "claude-subscription",
+       "label": "Claude 订阅",
+       "loginAvailable": true,
+       "source": "builtin",
+       "userAgentOverridable": false
+      },
+      {
+       "category": "agent",
+       "count": 0,
+       "dynamicLogin": true,
+       "id": "chatgpt-subscription",
+       "label": "ChatGPT API 订阅",
+       "loginAvailable": true,
+       "source": "builtin",
+       "userAgentOverridable": false
+      },
+      {
+       "category": "agent",
+       "count": 0,
+       "dynamicLogin": true,
+       "id": "codex-subscription",
+       "label": "Codex 订阅",
+       "loginAvailable": true,
+       "source": "builtin",
+       "userAgentOverridable": false
+      }
+     ],
+     "sorting": {
+      "accountOrder": {
+       "custom-52c7e053773d": [
+        "custom-acct-e2f2a181d21b"
+       ],
+       "custom-cf612dfc9550": [
+        "custom-acct-c5d40c45dd4a"
+       ],
+       "custom-d94bfd780dac": [
+        "custom-acct-3ab7d2c31d70"
+       ]
+      },
+      "balanceSortStates": {
+       "custom-52c7e053773d": "noData",
+       "custom-cf612dfc9550": "unsupported",
+       "custom-d94bfd780dac": "noData"
+      },
+      "balances": {
+       "custom-acct-3ab7d2c31d70": {
+        "remaining": 88.0,
+        "unit": "%",
+        "unlimited": false
+       },
+       "custom-acct-c5d40c45dd4a": {
+        "remaining": null,
+        "unit": "",
+        "unlimited": false
+       },
+       "custom-acct-e2f2a181d21b": {
+        "remaining": 97.0,
+        "unit": "%",
+        "unlimited": false
+       }
+      },
+      "configured": {},
+      "creditExpiresAt": {
+       "custom-acct-3ab7d2c31d70": null,
+       "custom-acct-c5d40c45dd4a": null,
+       "custom-acct-e2f2a181d21b": null
+      },
+      "creditSortStates": {
+       "custom-52c7e053773d": "unsupported",
+       "custom-cf612dfc9550": "unsupported",
+       "custom-d94bfd780dac": "unsupported"
+      },
+      "providerOrder": [
+       "custom-d94bfd780dac",
+       "custom-52c7e053773d",
+       "custom-cf612dfc9550"
+      ],
+      "rules": {
+       "custom-52c7e053773d": [
+        {
+         "dir": "soon",
+         "key": "credit",
+         "on": false
+        },
+        {
+         "dir": "high",
+         "key": "balance",
+         "on": false
+        },
+        {
+         "dir": "new",
+         "key": "added",
+         "on": false
+        }
+       ],
+       "custom-cf612dfc9550": [
+        {
+         "dir": "soon",
+         "key": "credit",
+         "on": false
+        },
+        {
+         "dir": "high",
+         "key": "balance",
+         "on": false
+        },
+        {
+         "dir": "new",
+         "key": "added",
+         "on": false
+        }
+       ],
+       "custom-d94bfd780dac": [
+        {
+         "dir": "soon",
+         "key": "credit",
+         "on": false
+        },
+        {
+         "dir": "high",
+         "key": "balance",
+         "on": false
+        },
+        {
+         "dir": "new",
+         "key": "added",
+         "on": false
+        }
+       ]
+      },
+      "updatedAt": 1798269199326
+     }
+    },
+    "claimVerificationPending": [],
+    "claimVerificationProviders": [],
+    "defaultModel": "auto",
+    "desktopLaunch": {},
+    "desktopLaunchHost": {
+     "deployment": "windows-service",
+     "platform": "windows",
+     "reason": "远程服务器以 Windows 后台服务模式运行，无法访问桌面用户的客户端与系统凭据库",
+     "supported": false
+    },
+    "health": {
+     "authSource": null,
+     "unavailableReason": "暂无可用登录态",
+     "upstreamBaseUrl": null,
+     "upstreamConfigured": false
+    },
+    "lastRequestModel": "ds-4.1",
+    "maintenance": {
+     "running": false
+    },
+    "models": [
+     {
+      "created": 0,
+      "credits": "",
+      "id": "deepseek-v4.1-flash",
+      "input_modalities": [
+       "text",
+       "image"
+      ],
+      "isDefault": false,
+      "is_default": false,
+      "kind": "chat",
+      "max_input_tokens": 1000000,
+      "max_output_tokens": 384000,
+      "models_dev_canonical": "deepseek/deepseek-v4.1-flash",
+      "object": "model",
+      "owned_by": "deepseek",
+      "pricing": {
+       "cache_read": 0.003,
+       "cache_write": 0.0,
+       "input": 0.15,
+       "output": 0.6
+      },
+      "provider": "custom-d94bfd780dac",
+      "providerLabel": "OpenCode Go 2",
+      "reasoning": {
+       "efforts": [
+        {
+         "canonical": "low",
+         "id": "low",
+         "name": "Low"
+        },
+        {
+         "canonical": "high",
+         "id": "high",
+         "name": "High"
+        },
+        {
+         "canonical": "max",
+         "id": "max",
+         "name": "Max"
+        }
+       ],
+       "openai_efforts": [
+        "low",
+        "high",
+        "max"
+       ]
+      },
+      "reasoning_efforts": [
+       "low",
+       "high",
+       "max"
+      ],
+      "reasoning_levels_provider": "302ai",
+      "reasoning_source": "modelsdev",
+      "supports_decisions": false,
+      "supports_embeddings": false,
+      "supports_image_editing": false,
+      "supports_image_generation": false,
+      "supports_images": true,
+      "supports_reasoning": true,
+      "supports_rerank": false,
+      "supports_tool_call": true,
+      "supports_video": false
+     },
+     {
+      "created": 0,
+      "credits": "",
+      "id": "deepseek-v4.1-flash-eco",
+      "input_modalities": [
+       "text"
+      ],
+      "isDefault": false,
+      "is_default": false,
+      "kind": "chat",
+      "object": "model",
+      "owned_by": "deepseek",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go",
+      "reasoning_source": "undeclared",
+      "supports_decisions": false,
+      "supports_embeddings": false,
+      "supports_image_editing": false,
+      "supports_image_generation": false,
+      "supports_images": false,
+      "supports_reasoning": false,
+      "supports_rerank": false,
+      "supports_tool_call": false,
+      "supports_video": false
+     },
+     {
+      "created": 0,
+      "credits": "",
+      "id": "kimi-k3.2-flash",
+      "input_modalities": [
+       "text",
+       "image",
+       "video"
+      ],
+      "isDefault": false,
+      "is_default": false,
+      "kind": "chat",
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 1048576,
+      "models_dev_canonical": "moonshotai/kimi-k3.2-flash",
+      "object": "model",
+      "owned_by": "moonshot",
+      "pricing": {
+       "cache_read": 0.006,
+       "cache_write": 0.3,
+       "input": 0.3,
+       "output": 1.2
+      },
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go",
+      "reasoning": {
+       "efforts": [
+        {
+         "canonical": "low",
+         "id": "low",
+         "name": "Low"
+        },
+        {
+         "canonical": "medium",
+         "id": "medium",
+         "name": "Medium"
+        },
+        {
+         "canonical": "high",
+         "id": "high",
+         "name": "High"
+        },
+        {
+         "canonical": "xhigh",
+         "id": "xhigh",
+         "name": "Extra High"
+        },
+        {
+         "canonical": "max",
+         "id": "max",
+         "name": "Max"
+        }
+       ],
+       "openai_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+       ]
+      },
+      "reasoning_efforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "reasoning_levels_provider": "kilo",
+      "reasoning_source": "modelsdev",
+      "supports_decisions": false,
+      "supports_embeddings": false,
+      "supports_image_editing": false,
+      "supports_image_generation": false,
+      "supports_images": true,
+      "supports_reasoning": true,
+      "supports_rerank": false,
+      "supports_tool_call": true,
+      "supports_video": true
+     },
+     {
+      "created": 0,
+      "credits": "",
+      "id": "kimi-k3.2-flash-eco",
+      "input_modalities": [
+       "text"
+      ],
+      "isDefault": false,
+      "is_default": false,
+      "kind": "chat",
+      "object": "model",
+      "owned_by": "moonshot",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go",
+      "reasoning_source": "undeclared",
+      "supports_decisions": false,
+      "supports_embeddings": false,
+      "supports_image_editing": false,
+      "supports_image_generation": false,
+      "supports_images": false,
+      "supports_reasoning": false,
+      "supports_rerank": false,
+      "supports_tool_call": false,
+      "supports_video": false
+     },
+     {
+      "created": 0,
+      "id": "ds-4.1",
+      "input_modalities": [
+       "text",
+       "image"
+      ],
+      "isDefault": false,
+      "is_default": false,
+      "kind": "chat",
+      "max_input_tokens": 1000000,
+      "max_output_tokens": 384000,
+      "name": "DS-4.1 统一池",
+      "object": "model",
+      "owned_by": "routing-group",
+      "provider": "routing-group",
+      "providerLabel": "routing-group",
+      "routing_group": true,
+      "supports_images": true,
+      "supports_reasoning": true,
+      "supports_tool_call": true,
+      "supports_video": false
+     }
+    ],
+    "pluginStartup": {
+     "availabilityRevision": "e0b79b948013106cb44447e4c5e48427f41f57ff787813ecb9b226e5ebb12730",
+     "bootId": "19236-1798263302428",
+     "booting": false,
+     "error": null,
+     "now": 1798269199325,
+     "packs": [],
+     "pending": false,
+     "providers": {},
+     "revision": "5f67cbefceecd0eb2b258d4d716d5db0dff1aeae6ce09640805699a2a8838908",
+     "scriptOperation": {
+      "active": false
+     }
+    },
+    "providerIcons": {},
+    "providerIconsRev": "e3b0c44298fc1c149afbf4c8996fb924",
+    "proxies": {
+     "clashAvailable": false,
+     "clashError": "未找到 EasyClash 配置",
+     "optionCount": 0
+    },
+    "rev": "25ddd1837b0b8a34",
+    "routedAccountId": "custom-acct-3ab7d2c31d70",
+    "sanitizeBlacklistFingerprints": true,
+    "session": {
+     "authFile": "D:\\data\\Agent2API\\agent2api.db",
+     "edition": null,
+     "endpoint": null,
+     "loggedIn": false,
+     "platform": null,
+     "prefixPath": null,
+     "reason": "尚未登录或凭证缺失"
+    }
+   },
+   "success": true
+  }
+ },
+ "keys": {
+  "http": 200,
+  "body": {
+   "data": {
+    "accounts": [
+     {
+      "enabled": true,
+      "id": "custom-acct-e2f2a181d21b",
+      "name": "OpenCode Go 1",
+      "provider": "custom-52c7e053773d",
+      "providerLabel": "OpenCode Go 1"
+     },
+     {
+      "enabled": true,
+      "id": "custom-acct-c5d40c45dd4a",
+      "name": "OpenDesign Go",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go"
+     },
+     {
+      "enabled": true,
+      "id": "custom-acct-3ab7d2c31d70",
+      "name": "OpenCode Go 2",
+      "provider": "custom-d94bfd780dac",
+      "providerLabel": "OpenCode Go 2"
+     }
+    ],
+    "authRequired": true,
+    "keys": [
+     {
+      "accountListMode": "allow",
+      "allowedAccounts": [],
+      "allowedModels": [],
+      "allowedProviders": [],
+      "allowedRoutingGroups": [],
+      "createdAt": 1798263447243,
+      "enabled": true,
+      "expired": false,
+      "expiresAt": null,
+      "id": "k1a2b0da9ecb0",
+      "inFlight": 0,
+      "key": "sk-a2a<redacted>",
+      "masked": "sk-a2a...6043",
+      "maxConcurrent": null,
+      "modelListMode": "allow",
+      "name": "main-pool",
+      "providerListMode": "allow",
+      "routingGroupListMode": "allow",
+      "usage": {
+       "daily": {
+        "requests": 0,
+        "resetsAt": 1798300800000,
+        "tokens": 0
+       },
+       "exceeded": false,
+       "exceededPeriod": null,
+       "exceededReason": null,
+       "monthly": {
+        "requests": 0,
+        "resetsAt": 1798732800000,
+        "tokens": 0
+       },
+       "total": {
+        "requests": 0,
+        "tokens": 0
+       },
+       "weekly": {
+        "requests": 0,
+        "resetsAt": 1798387200000,
+        "tokens": 0
+       }
+      },
+      "usageLimit": null
+     }
+    ],
+    "modelsByProvider": {
+     "custom-52c7e053773d": [
+      "deepseek-v4.1-flash",
+      "ds-4.1"
+     ],
+     "custom-cf612dfc9550": [
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-eco",
+      "kimi-k3.2-flash",
+      "kimi-k3.2-flash-eco",
+      "ds-4.1"
+     ],
+     "custom-d94bfd780dac": [
+      "deepseek-v4.1-flash",
+      "ds-4.1"
+     ]
+    },
+    "providers": [
+     {
+      "category": "agent",
+      "count": 0,
+      "dynamicLogin": true,
+      "id": "claude-subscription",
+      "label": "Claude 订阅",
+      "loginAvailable": true,
+      "source": "builtin",
+      "userAgentOverridable": false
+     },
+     {
+      "category": "agent",
+      "count": 0,
+      "dynamicLogin": true,
+      "id": "chatgpt-subscription",
+      "label": "ChatGPT API 订阅",
+      "loginAvailable": true,
+      "source": "builtin",
+      "userAgentOverridable": false
+     },
+     {
+      "category": "agent",
+      "count": 0,
+      "dynamicLogin": true,
+      "id": "codex-subscription",
+      "label": "Codex 订阅",
+      "loginAvailable": true,
+      "source": "builtin",
+      "userAgentOverridable": false
+     },
+     {
+      "count": 1,
+      "id": "custom-d94bfd780dac",
+      "label": "OpenCode Go 2"
+     },
+     {
+      "count": 1,
+      "id": "custom-52c7e053773d",
+      "label": "OpenCode Go 1"
+     },
+     {
+      "count": 1,
+      "id": "custom-cf612dfc9550",
+      "label": "OpenDesign Go"
+     }
+    ],
+    "routingGroups": [
+     {
+      "id": "ds-4.1",
+      "memberCount": 3,
+      "model": "ds-4.1",
+      "name": "DS-4.1 统一池"
+     }
+    ],
+    "usableKeyCount": 2
+   },
+   "success": true
+  }
+ },
+ "providers": {
+  "http": 200,
+  "body": {
+   "data": {
+    "providers": [
+     {
+      "anthropicToolType": "",
+      "balanceScheme": "opencode",
+      "baseUrl": "https://opencode.ai/zen/go/v1",
+      "clientEmulation": "",
+      "createdAt": 1798263456699,
+      "enabled": true,
+      "extraBody": {},
+      "extraBodyMode": "default",
+      "headers": {},
+      "id": "custom-d94bfd780dac",
+      "imagesEditStyle": "multipart",
+      "mappings": [],
+      "models": [
+       {
+        "capOverrides": [],
+        "capSources": {
+         "maxInputTokens": "modelsdev",
+         "maxOutputTokens": "modelsdev",
+         "supportsImages": "modelsdev",
+         "supportsReasoning": "modelsdev",
+         "supportsToolCall": "modelsdev",
+         "supportsVideo": "modelsdev"
+        },
+        "effectiveCapabilities": {
+         "maxInputTokens": 1000000,
+         "maxOutputTokens": 384000,
+         "supportsImages": true,
+         "supportsReasoning": true,
+         "supportsToolCall": true,
+         "supportsVideo": false
+        },
+        "enabled": true,
+        "id": "deepseek-v4.1-flash",
+        "modelsDevCanonical": "deepseek/deepseek-v4.1-flash",
+        "modelsDevLevelsProvider": "302ai",
+        "pricing": {
+         "activeWindowRate": null,
+         "base": {
+          "cacheRead": 0.003,
+          "cacheWrite": 0.0,
+          "input": 0.15,
+          "output": 0.6
+         },
+         "costMode": "auto",
+         "creditRate": null,
+         "creditSource": null,
+         "currency": "usd",
+         "effective": {
+          "cacheRead": 0.003,
+          "cacheWrite": 0.0,
+          "input": 0.15,
+          "output": 0.6
+         },
+         "inPeak": false,
+         "peak": null,
+         "priceRate": null,
+         "priced": true,
+         "sameAs": null,
+         "source": "official"
+        },
+        "reasoning": "",
+        "reasoningLevels": [
+         "low",
+         "high",
+         "max"
+        ],
+        "reasoningSource": "modelsdev"
+       }
+      ],
+      "name": "OpenCode Go 2",
+      "presetKey": "opencode-go",
+      "protocol": "chat_completions",
+      "stripAssistantReasoning": false,
+      "urlSuffix": "",
+      "userAgentOverridable": true
+     },
+     {
+      "anthropicToolType": "",
+      "balanceScheme": "opencode",
+      "baseUrl": "https://opencode.ai/zen/go/v1",
+      "clientEmulation": "",
+      "createdAt": 1798263456716,
+      "enabled": true,
+      "extraBody": {},
+      "extraBodyMode": "default",
+      "headers": {},
+      "id": "custom-52c7e053773d",
+      "imagesEditStyle": "multipart",
+      "mappings": [],
+      "models": [
+       {
+        "capOverrides": [],
+        "capSources": {
+         "maxInputTokens": "modelsdev",
+         "maxOutputTokens": "modelsdev",
+         "supportsImages": "modelsdev",
+         "supportsReasoning": "modelsdev",
+         "supportsToolCall": "modelsdev",
+         "supportsVideo": "modelsdev"
+        },
+        "effectiveCapabilities": {
+         "maxInputTokens": 1000000,
+         "maxOutputTokens": 384000,
+         "supportsImages": true,
+         "supportsReasoning": true,
+         "supportsToolCall": true,
+         "supportsVideo": false
+        },
+        "enabled": true,
+        "id": "deepseek-v4.1-flash",
+        "modelsDevCanonical": "deepseek/deepseek-v4.1-flash",
+        "modelsDevLevelsProvider": "302ai",
+        "pricing": {
+         "activeWindowRate": null,
+         "base": {
+          "cacheRead": 0.003,
+          "cacheWrite": 0.0,
+          "input": 0.15,
+          "output": 0.6
+         },
+         "costMode": "auto",
+         "creditRate": null,
+         "creditSource": null,
+         "currency": "usd",
+         "effective": {
+          "cacheRead": 0.003,
+          "cacheWrite": 0.0,
+          "input": 0.15,
+          "output": 0.6
+         },
+         "inPeak": false,
+         "peak": null,
+         "priceRate": null,
+         "priced": true,
+         "sameAs": null,
+         "source": "official"
+        },
+        "reasoning": "",
+        "reasoningLevels": [
+         "low",
+         "high",
+         "max"
+        ],
+        "reasoningSource": "modelsdev"
+       }
+      ],
+      "name": "OpenCode Go 1",
+      "presetKey": "opencode-go",
+      "protocol": "chat_completions",
+      "stripAssistantReasoning": false,
+      "urlSuffix": "",
+      "userAgentOverridable": true
+     },
+     {
+      "anthropicToolType": "",
+      "balanceScheme": "",
+      "baseUrl": "https://amr-link.open-design.ai/v1",
+      "clientEmulation": "",
+      "createdAt": 1798263456731,
+      "enabled": true,
+      "extraBody": {},
+      "extraBodyMode": "default",
+      "headers": {},
+      "id": "custom-cf612dfc9550",
+      "imagesEditStyle": "multipart",
+      "mappings": [],
+      "models": [
+       {
+        "capOverrides": [],
+        "capSources": {
+         "maxInputTokens": "modelsdev",
+         "maxOutputTokens": "modelsdev",
+         "supportsImages": "modelsdev",
+         "supportsReasoning": "modelsdev",
+         "supportsToolCall": "modelsdev",
+         "supportsVideo": "modelsdev"
+        },
+        "effectiveCapabilities": {
+         "maxInputTokens": 1000000,
+         "maxOutputTokens": 384000,
+         "supportsImages": true,
+         "supportsReasoning": true,
+         "supportsToolCall": true,
+         "supportsVideo": false
+        },
+        "enabled": true,
+        "id": "deepseek-v4.1-flash",
+        "modelsDevCanonical": "deepseek/deepseek-v4.1-flash",
+        "modelsDevLevelsProvider": "302ai",
+        "pricing": {
+         "activeWindowRate": null,
+         "base": {
+          "cacheRead": 0.003,
+          "cacheWrite": 0.0,
+          "input": 0.15,
+          "output": 0.6
+         },
+         "costMode": "auto",
+         "creditRate": null,
+         "creditSource": null,
+         "currency": "usd",
+         "effective": {
+          "cacheRead": 0.003,
+          "cacheWrite": 0.0,
+          "input": 0.15,
+          "output": 0.6
+         },
+         "inPeak": false,
+         "peak": null,
+         "priceRate": null,
+         "priced": true,
+         "sameAs": null,
+         "source": "official"
+        },
+        "reasoning": "",
+        "reasoningLevels": [
+         "low",
+         "high",
+         "max"
+        ],
+        "reasoningSource": "modelsdev"
+       },
+       {
+        "capOverrides": [],
+        "effectiveCapabilities": {
+         "maxInputTokens": null,
+         "maxOutputTokens": null,
+         "supportsImages": null,
+         "supportsReasoning": null,
+         "supportsToolCall": null,
+         "supportsVideo": null
+        },
+        "enabled": true,
+        "id": "deepseek-v4.1-flash-eco",
+        "pricing": {
+         "activeWindowRate": null,
+         "base": null,
+         "costMode": "auto",
+         "creditRate": null,
+         "creditSource": null,
+         "effective": null,
+         "inPeak": false,
+         "peak": null,
+         "priceRate": null,
+         "priced": false,
+         "sameAs": null,
+         "source": null
+        },
+        "reasoning": "",
+        "reasoningSource": "undeclared"
+       },
+       {
+        "capOverrides": [],
+        "capSources": {
+         "maxInputTokens": "modelsdev",
+         "maxOutputTokens": "modelsdev",
+         "supportsImages": "modelsdev",
+         "supportsReasoning": "modelsdev",
+         "supportsToolCall": "modelsdev",
+         "supportsVideo": "modelsdev"
+        },
+        "effectiveCapabilities": {
+         "maxInputTokens": 1048576,
+         "maxOutputTokens": 1048576,
+         "supportsImages": true,
+         "supportsReasoning": true,
+         "supportsToolCall": true,
+         "supportsVideo": true
+        },
+        "enabled": true,
+        "id": "kimi-k3.2-flash",
+        "modelsDevCanonical": "moonshotai/kimi-k3.2-flash",
+        "modelsDevLevelsProvider": "kilo",
+        "pricing": {
+         "activeWindowRate": null,
+         "base": {
+          "cacheRead": 0.006,
+          "cacheWrite": 0.3,
+          "input": 0.3,
+          "output": 1.2
+         },
+         "costMode": "auto",
+         "creditRate": null,
+         "creditSource": null,
+         "currency": "usd",
+         "effective": {
+          "cacheRead": 0.006,
+          "cacheWrite": 0.3,
+          "input": 0.3,
+          "output": 1.2
+         },
+         "inPeak": false,
+         "peak": null,
+         "priceRate": null,
+         "priced": true,
+         "sameAs": null,
+         "source": "official"
+        },
+        "reasoning": "",
+        "reasoningLevels": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ],
+        "reasoningSource": "modelsdev"
+       },
+       {
+        "capOverrides": [],
+        "effectiveCapabilities": {
+         "maxInputTokens": null,
+         "maxOutputTokens": null,
+         "supportsImages": null,
+         "supportsReasoning": null,
+         "supportsToolCall": null,
+         "supportsVideo": null
+        },
+        "enabled": true,
+        "id": "kimi-k3.2-flash-eco",
+        "pricing": {
+         "activeWindowRate": null,
+         "base": null,
+         "costMode": "auto",
+         "creditRate": null,
+         "creditSource": null,
+         "effective": null,
+         "inPeak": false,
+         "peak": null,
+         "priceRate": null,
+         "priced": false,
+         "sameAs": null,
+         "source": null
+        },
+        "reasoning": "",
+        "reasoningSource": "undeclared"
+       }
+      ],
+      "name": "OpenDesign Go",
+      "protocol": "chat_completions",
+      "stripAssistantReasoning": false,
+      "urlSuffix": "",
+      "userAgentOverridable": true
+     }
+    ]
+   },
+   "success": true
+  }
+ },
+ "accounts": {
+  "http": 200,
+  "body": {
+   "data": {
+    "accounts": [
+     {
+      "addedAt": 1798263456700,
+      "allowRouteSkip": true,
+      "available": true,
+      "balanceQuery": {
+       "hasAccessToken": false,
+       "hasPassword": false,
+       "hasToken": false,
+       "scheme": "opencode",
+       "userId": "",
+       "username": ""
+      },
+      "canRefresh": false,
+      "chatSupported": true,
+      "checkedInToday": false,
+      "checkinAt": 0,
+      "checkinEnabled": true,
+      "dailyCheckin": null,
+      "displayName": "OpenCode Go 2",
+      "enabled": true,
+      "hasAccessToken": false,
+      "hasApiKey": true,
+      "hasCredentials": true,
+      "hasRefreshToken": false,
+      "id": "custom-acct-3ab7d2c31d70",
+      "limiterGroups": [
+       {
+        "action": "skip",
+        "conditions": [
+         {
+          "comparison": "lt",
+          "join": "or",
+          "metric": "remaining",
+          "models": [],
+          "source": null,
+          "sourceId": "",
+          "threshold": 1.0,
+          "window": null
+         }
+        ],
+        "enabled": true,
+        "target": "account"
+       }
+      ],
+      "limiters": [
+       {
+        "action": "skip",
+        "enabled": true,
+        "reset": "fixed",
+        "threshold": 1.0,
+        "type": "balance"
+       }
+      ],
+      "lowBalance": {
+       "mode": "skip",
+       "threshold": 1.0
+      },
+      "maxConcurrent": 0,
+      "maxRpm": 0,
+      "name": "OpenCode Go 2",
+      "nameCustom": true,
+      "needsRelogin": false,
+      "needsReloginReason": "",
+      "noAuth": false,
+      "priority": 0,
+      "provider": "custom-d94bfd780dac",
+      "proxy": null,
+      "rpmWaitSeconds": 60,
+      "source": "manual",
+      "streakDays": 0,
+      "tokenTail": "MmkR",
+      "updatedAt": 1798263456700,
+      "usageConfigKey": "f0766ea76ee98e54f39d1042f0388aeae0939fa4c24de5e84dd23f0679919830",
+      "usageQuery": {
+       "enabled": true,
+       "interval": 600,
+       "retries": 3,
+       "scheduleMode": "global",
+       "timeoutSeconds": 60
+      },
+      "userAgent": "",
+      "userAgentOverridable": true
+     },
+     {
+      "addedAt": 1798263456716,
+      "allowRouteSkip": true,
+      "available": true,
+      "balanceQuery": {
+       "hasAccessToken": false,
+       "hasPassword": false,
+       "hasToken": false,
+       "scheme": "opencode",
+       "userId": "",
+       "username": ""
+      },
+      "canRefresh": false,
+      "chatSupported": true,
+      "checkedInToday": false,
+      "checkinAt": 0,
+      "checkinEnabled": true,
+      "dailyCheckin": null,
+      "displayName": "OpenCode Go 1",
+      "enabled": true,
+      "hasAccessToken": false,
+      "hasApiKey": true,
+      "hasCredentials": true,
+      "hasRefreshToken": false,
+      "id": "custom-acct-e2f2a181d21b",
+      "limiterGroups": [
+       {
+        "action": "skip",
+        "conditions": [
+         {
+          "comparison": "lt",
+          "join": "or",
+          "metric": "remaining",
+          "models": [],
+          "source": null,
+          "sourceId": "",
+          "threshold": 1.0,
+          "window": null
+         }
+        ],
+        "enabled": true,
+        "target": "account"
+       }
+      ],
+      "limiters": [
+       {
+        "action": "skip",
+        "enabled": true,
+        "reset": "fixed",
+        "threshold": 1.0,
+        "type": "balance"
+       }
+      ],
+      "lowBalance": {
+       "mode": "skip",
+       "threshold": 1.0
+      },
+      "maxConcurrent": 0,
+      "maxRpm": 0,
+      "name": "OpenCode Go 1",
+      "nameCustom": true,
+      "needsRelogin": false,
+      "needsReloginReason": "",
+      "noAuth": false,
+      "priority": 1,
+      "provider": "custom-52c7e053773d",
+      "proxy": null,
+      "rpmWaitSeconds": 60,
+      "source": "manual",
+      "streakDays": 0,
+      "tokenTail": "L4Bc",
+      "updatedAt": 1798263456716,
+      "usageConfigKey": "6a0b7ecd7e2ee4704d40a72fc36b4286394d1371062c3fce8a3202f5505da082",
+      "usageQuery": {
+       "enabled": true,
+       "interval": 600,
+       "retries": 3,
+       "scheduleMode": "global",
+       "timeoutSeconds": 60
+      },
+      "userAgent": "",
+      "userAgentOverridable": true
+     },
+     {
+      "addedAt": 1798263456731,
+      "allowRouteSkip": true,
+      "available": true,
+      "canRefresh": false,
+      "chatSupported": true,
+      "checkedInToday": false,
+      "checkinAt": 0,
+      "checkinEnabled": true,
+      "dailyCheckin": null,
+      "displayName": "OpenDesign Go",
+      "enabled": true,
+      "hasAccessToken": false,
+      "hasApiKey": true,
+      "hasCredentials": true,
+      "hasRefreshToken": false,
+      "id": "custom-acct-c5d40c45dd4a",
+      "limiterGroups": [
+       {
+        "action": "skip",
+        "conditions": [
+         {
+          "comparison": "lt",
+          "join": "or",
+          "metric": "remaining",
+          "models": [],
+          "source": null,
+          "sourceId": "",
+          "threshold": 1.0,
+          "window": null
+         }
+        ],
+        "enabled": true,
+        "target": "account"
+       }
+      ],
+      "limiters": [
+       {
+        "action": "skip",
+        "enabled": true,
+        "reset": "fixed",
+        "threshold": 1.0,
+        "type": "balance"
+       }
+      ],
+      "lowBalance": {
+       "mode": "skip",
+       "threshold": 1.0
+      },
+      "maxConcurrent": 0,
+      "maxRpm": 0,
+      "name": "OpenDesign Go",
+      "nameCustom": true,
+      "needsRelogin": false,
+      "needsReloginReason": "",
+      "noAuth": false,
+      "priority": 2,
+      "provider": "custom-cf612dfc9550",
+      "proxy": null,
+      "rpmWaitSeconds": 60,
+      "source": "manual",
+      "streakDays": 0,
+      "tokenTail": "cTmb",
+      "updatedAt": 1798263456731,
+      "usageConfigKey": "4b836e867b95f6b1b964fbd038d38413ca09d76eec94d804a40e96b98838f750",
+      "usageQuery": {
+       "enabled": true,
+       "interval": 600,
+       "retries": 3,
+       "scheduleMode": "global",
+       "timeoutSeconds": 60
+      },
+      "userAgent": "",
+      "userAgentOverridable": true
+     }
+    ],
+    "currentAccountId": "custom-acct-3ab7d2c31d70",
+    "currentAccountIds": {
+     "custom-52c7e053773d": "custom-acct-e2f2a181d21b",
+     "custom-cf612dfc9550": "custom-acct-c5d40c45dd4a",
+     "custom-d94bfd780dac": "custom-acct-3ab7d2c31d70"
+    },
+    "hiddenAccounts": {
+     "byProvider": {},
+     "providers": [],
+     "total": 0
+    },
+    "providerGroups": {
+     "assignments": {},
+     "groups": []
+    },
+    "providers": [
+     {
+      "category": "agent",
+      "count": 0,
+      "dynamicLogin": true,
+      "id": "claude-subscription",
+      "label": "Claude 订阅",
+      "loginAvailable": true,
+      "source": "builtin",
+      "userAgentOverridable": false
+     },
+     {
+      "category": "agent",
+      "count": 0,
+      "dynamicLogin": true,
+      "id": "chatgpt-subscription",
+      "label": "ChatGPT API 订阅",
+      "loginAvailable": true,
+      "source": "builtin",
+      "userAgentOverridable": false
+     },
+     {
+      "category": "agent",
+      "count": 0,
+      "dynamicLogin": true,
+      "id": "codex-subscription",
+      "label": "Codex 订阅",
+      "loginAvailable": true,
+      "source": "builtin",
+      "userAgentOverridable": false
+     }
+    ],
+    "sorting": {
+     "accountOrder": {
+      "custom-52c7e053773d": [
+       "custom-acct-e2f2a181d21b"
+      ],
+      "custom-cf612dfc9550": [
+       "custom-acct-c5d40c45dd4a"
+      ],
+      "custom-d94bfd780dac": [
+       "custom-acct-3ab7d2c31d70"
+      ]
+     },
+     "balanceSortStates": {
+      "custom-52c7e053773d": "noData",
+      "custom-cf612dfc9550": "unsupported",
+      "custom-d94bfd780dac": "noData"
+     },
+     "balances": {
+      "custom-acct-3ab7d2c31d70": {
+       "remaining": 88.0,
+       "unit": "%",
+       "unlimited": false
+      },
+      "custom-acct-c5d40c45dd4a": {
+       "remaining": null,
+       "unit": "",
+       "unlimited": false
+      },
+      "custom-acct-e2f2a181d21b": {
+       "remaining": 97.0,
+       "unit": "%",
+       "unlimited": false
+      }
+     },
+     "configured": {},
+     "creditExpiresAt": {
+      "custom-acct-3ab7d2c31d70": null,
+      "custom-acct-c5d40c45dd4a": null,
+      "custom-acct-e2f2a181d21b": null
+     },
+     "creditSortStates": {
+      "custom-52c7e053773d": "unsupported",
+      "custom-cf612dfc9550": "unsupported",
+      "custom-d94bfd780dac": "unsupported"
+     },
+     "providerOrder": [
+      "custom-d94bfd780dac",
+      "custom-52c7e053773d",
+      "custom-cf612dfc9550"
+     ],
+     "rules": {
+      "custom-52c7e053773d": [
+       {
+        "dir": "soon",
+        "key": "credit",
+        "on": false
+       },
+       {
+        "dir": "high",
+        "key": "balance",
+        "on": false
+       },
+       {
+        "dir": "new",
+        "key": "added",
+        "on": false
+       }
+      ],
+      "custom-cf612dfc9550": [
+       {
+        "dir": "soon",
+        "key": "credit",
+        "on": false
+       },
+       {
+        "dir": "high",
+        "key": "balance",
+        "on": false
+       },
+       {
+        "dir": "new",
+        "key": "added",
+        "on": false
+       }
+      ],
+      "custom-d94bfd780dac": [
+       {
+        "dir": "soon",
+        "key": "credit",
+        "on": false
+       },
+       {
+        "dir": "high",
+        "key": "balance",
+        "on": false
+       },
+       {
+        "dir": "new",
+        "key": "added",
+        "on": false
+       }
+      ]
+     },
+     "updatedAt": 1798269199372
+    }
+   },
+   "success": true
+  }
+ },
+ "groups": {
+  "http": 200,
+  "body": {
+   "data": {
+    "catalog": [
+     {
+      "accountCount": 0,
+      "capabilities": {
+       "maxInputTokens": null,
+       "maxOutputTokens": null,
+       "supportsImages": true,
+       "supportsReasoning": null,
+       "supportsToolCall": true,
+       "supportsVideo": false
+      },
+      "enabled": true,
+      "model": "default",
+      "name": "default",
+      "provider": "claude-subscription",
+      "providerLabel": "Claude 订阅"
+     },
+     {
+      "accountCount": 0,
+      "capabilities": {
+       "maxInputTokens": null,
+       "maxOutputTokens": null,
+       "supportsImages": true,
+       "supportsReasoning": null,
+       "supportsToolCall": true,
+       "supportsVideo": false
+      },
+      "enabled": true,
+      "model": "haiku",
+      "name": "haiku",
+      "provider": "claude-subscription",
+      "providerLabel": "Claude 订阅"
+     },
+     {
+      "accountCount": 0,
+      "capabilities": {
+       "maxInputTokens": null,
+       "maxOutputTokens": null,
+       "supportsImages": true,
+       "supportsReasoning": null,
+       "supportsToolCall": true,
+       "supportsVideo": false
+      },
+      "enabled": true,
+      "model": "opus",
+      "name": "opus",
+      "provider": "claude-subscription",
+      "providerLabel": "Claude 订阅"
+     },
+     {
+      "accountCount": 0,
+      "capabilities": {
+       "maxInputTokens": null,
+       "maxOutputTokens": null,
+       "supportsImages": true,
+       "supportsReasoning": null,
+       "supportsToolCall": true,
+       "supportsVideo": false
+      },
+      "enabled": true,
+      "model": "sonnet",
+      "name": "sonnet",
+      "provider": "claude-subscription",
+      "providerLabel": "Claude 订阅"
+     },
+     {
+      "accountCount": 1,
+      "capabilities": {
+       "maxInputTokens": 1000000,
+       "maxOutputTokens": 384000,
+       "supportsImages": true,
+       "supportsReasoning": true,
+       "supportsToolCall": true,
+       "supportsVideo": false
+      },
+      "enabled": true,
+      "model": "deepseek-v4.1-flash",
+      "name": "deepseek-v4.1-flash",
+      "provider": "custom-52c7e053773d",
+      "providerLabel": "OpenCode Go 1"
+     },
+     {
+      "accountCount": 1,
+      "capabilities": {
+       "maxInputTokens": 1000000,
+       "maxOutputTokens": 384000,
+       "supportsImages": true,
+       "supportsReasoning": true,
+       "supportsToolCall": true,
+       "supportsVideo": false
+      },
+      "enabled": true,
+      "model": "deepseek-v4.1-flash",
+      "name": "deepseek-v4.1-flash",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go"
+     },
+     {
+      "accountCount": 1,
+      "capabilities": {
+       "maxInputTokens": null,
+       "maxOutputTokens": null,
+       "supportsImages": null,
+       "supportsReasoning": null,
+       "supportsToolCall": null,
+       "supportsVideo": null
+      },
+      "enabled": true,
+      "model": "deepseek-v4.1-flash-eco",
+      "name": "deepseek-v4.1-flash-eco",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go"
+     },
+     {
+      "accountCount": 1,
+      "capabilities": {
+       "maxInputTokens": 1048576,
+       "maxOutputTokens": 1048576,
+       "supportsImages": true,
+       "supportsReasoning": true,
+       "supportsToolCall": true,
+       "supportsVideo": true
+      },
+      "enabled": true,
+      "model": "kimi-k3.2-flash",
+      "name": "kimi-k3.2-flash",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go"
+     },
+     {
+      "accountCount": 1,
+      "capabilities": {
+       "maxInputTokens": null,
+       "maxOutputTokens": null,
+       "supportsImages": null,
+       "supportsReasoning": null,
+       "supportsToolCall": null,
+       "supportsVideo": null
+      },
+      "enabled": true,
+      "model": "kimi-k3.2-flash-eco",
+      "name": "kimi-k3.2-flash-eco",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go"
+     },
+     {
+      "accountCount": 1,
+      "capabilities": {
+       "maxInputTokens": 1000000,
+       "maxOutputTokens": 384000,
+       "supportsImages": true,
+       "supportsReasoning": true,
+       "supportsToolCall": true,
+       "supportsVideo": false
+      },
+      "enabled": true,
+      "model": "deepseek-v4.1-flash",
+      "name": "deepseek-v4.1-flash",
+      "provider": "custom-d94bfd780dac",
+      "providerLabel": "OpenCode Go 2"
+     }
+    ],
+    "groups": [
+     {
+      "group": {
+       "description": "DeepSeek V4.1 Flash 统一池：OpenCode Go 2 / OpenCode Go 1 / OpenDesign Go 三账号真轮询",
+       "id": "ds-4.1",
+       "members": [
+        {
+         "accounts": [
+          "custom-acct-3ab7d2c31d70"
+         ],
+         "id": "ds41-opencode-go-2",
+         "included": true,
+         "model": "deepseek-v4.1-flash",
+         "provider": "custom-d94bfd780dac"
+        },
+        {
+         "accounts": [
+          "custom-acct-e2f2a181d21b"
+         ],
+         "id": "ds41-opencode-go-1",
+         "included": true,
+         "model": "deepseek-v4.1-flash",
+         "provider": "custom-52c7e053773d"
+        },
+        {
+         "accounts": [
+          "custom-acct-c5d40c45dd4a"
+         ],
+         "id": "ds41-opendesign-go",
+         "included": true,
+         "model": "deepseek-v4.1-flash",
+         "provider": "custom-cf612dfc9550"
+        }
+       ],
+       "model": "ds-4.1",
+       "name": "DS-4.1 统一池",
+       "priority": "sticky",
+       "sticky": "session",
+       "strategy": "rotate"
+      },
+      "revision": "956c16abaa32c6c1a65346cd7b08184e58ff79057d28e264c01ddc94871e76b5"
+     }
+    ],
+    "newRevision": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+   },
+   "success": true
+  }
+ },
+ "routing": {
+  "http": 200,
+  "body": {
+   "data": {
+    "providerPrefixedModels": false,
+    "routingBreakerEnabled": true,
+    "routingBreakerSuccessThreshold": 2,
+    "routingBreakerThreshold": 5,
+    "routingBreakerTimeoutSeconds": 60,
+    "routingFailoverBackoff": true,
+    "routingPriority": "sticky",
+    "routingSink": true,
+    "routingSticky": "session",
+    "routingStrategy": "rotate"
+   },
+   "success": true
+  }
+ },
+ "timeouts": {
+  "http": 200,
+  "body": {
+   "data": {
+    "bodyTimeoutSeconds": 300,
+    "connectTimeoutSeconds": 30,
+    "headersTimeoutSeconds": 300,
+    "streamIdleTimeoutSeconds": 300
+   },
+   "success": true
+  }
+ },
+ "routing_errors": {
+  "http": 200,
+  "body": {
+   "data": {
+    "configured": false,
+    "defaults": {
+     "backoff": true,
+     "backoffCapSeconds": 300,
+     "backoffSeconds": 30,
+     "breaker": false,
+     "breakerFailures": 5,
+     "breakerSeconds": 60,
+     "breakerSuccesses": 2,
+     "cooldownFloorSeconds": 30,
+     "intervalSeconds": 5,
+     "overrides": [],
+     "resends": 3,
+     "rules": [
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "upstream",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 60,
+       "id": "rate_limit",
+       "kind": "rate_limit",
+       "model": "",
+       "name": "请求限流",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        429
+       ]
+      },
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "upstream",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 600,
+       "id": "quota",
+       "kind": "quota",
+       "model": "",
+       "name": "额度耗尽",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        429
+       ]
+      },
+      {
+       "action": "refresh_then_switch",
+       "code": "",
+       "cooldown": "fixed",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 300,
+       "id": "auth",
+       "kind": "auth",
+       "model": "",
+       "name": "登录失效",
+       "provider": "*",
+       "scope": "account",
+       "statuses": [
+        401
+       ]
+      },
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "upstream",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 21600,
+       "fallbackSeconds": 600,
+       "id": "balance",
+       "kind": "balance",
+       "model": "",
+       "name": "余额不足",
+       "provider": "*",
+       "scope": "account",
+       "statuses": [
+        402
+       ]
+      },
+      {
+       "action": "retry_then_switch",
+       "code": "",
+       "cooldown": "protection",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 60,
+       "id": "transient",
+       "kind": "transient",
+       "model": "",
+       "name": "连接或服务异常",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        408,
+        500,
+        502,
+        503,
+        504
+       ]
+      },
+      {
+       "action": "switch_provider",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "unsupported",
+       "kind": "unsupported",
+       "model": "",
+       "name": "能力不支持",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        501
+       ]
+      },
+      {
+       "action": "switch_provider",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "bad_request",
+       "kind": "bad_request",
+       "model": "",
+       "name": "请求有误",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        400,
+        413,
+        422
+       ]
+      },
+      {
+       "action": "switch_provider",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "content",
+       "kind": "content",
+       "model": "",
+       "name": "内容被拒绝",
+       "provider": "*",
+       "scope": "provider",
+       "statuses": []
+      },
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "unknown",
+       "kind": "unknown",
+       "model": "",
+       "name": "其他错误",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": []
+      }
+     ],
+     "sink": true,
+     "sinkSeconds": 1800,
+     "switches": 32,
+     "waitBudgetSeconds": 30
+    },
+    "legacy": true,
+    "providerRules": [],
+    "providers": [
+     {
+      "id": "claude-subscription",
+      "label": "Claude 订阅"
+     },
+     {
+      "id": "chatgpt-subscription",
+      "label": "ChatGPT API 订阅"
+     },
+     {
+      "id": "codex-subscription",
+      "label": "Codex 订阅"
+     },
+     {
+      "id": "custom-d94bfd780dac",
+      "label": "OpenCode Go 2"
+     },
+     {
+      "id": "custom-52c7e053773d",
+      "label": "OpenCode Go 1"
+     },
+     {
+      "id": "custom-cf612dfc9550",
+      "label": "OpenDesign Go"
+     }
+    ],
+    "revision": "adcf9cebadafad6c2f1a9c2351723c6a644b95e30d753120ac163fc09d19ebd3",
+    "settings": {
+     "backoff": true,
+     "backoffCapSeconds": 3600,
+     "backoffSeconds": 900,
+     "breaker": true,
+     "breakerFailures": 5,
+     "breakerSeconds": 60,
+     "breakerSuccesses": 2,
+     "cooldownFloorSeconds": 30,
+     "intervalSeconds": 5,
+     "overrides": [
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "upstream",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 21600,
+       "fallbackSeconds": 600,
+       "id": "legacy-402",
+       "kind": "balance",
+       "model": "",
+       "name": "原直接换号设置 402",
+       "provider": "*",
+       "scope": "account",
+       "statuses": [
+        402
+       ]
+      }
+     ],
+     "resends": 3,
+     "rules": [
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "upstream",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 600,
+       "id": "rate_limit",
+       "kind": "rate_limit",
+       "model": "",
+       "name": "请求限流",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        429
+       ]
+      },
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "upstream",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 600,
+       "id": "quota",
+       "kind": "quota",
+       "model": "",
+       "name": "额度耗尽",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        429
+       ]
+      },
+      {
+       "action": "refresh_then_switch",
+       "code": "",
+       "cooldown": "fixed",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 300,
+       "id": "auth",
+       "kind": "auth",
+       "model": "",
+       "name": "登录失效",
+       "provider": "*",
+       "scope": "account",
+       "statuses": [
+        401
+       ]
+      },
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "upstream",
+       "enabled": true,
+       "exponential": true,
+       "fallbackCapSeconds": 21600,
+       "fallbackSeconds": 600,
+       "id": "balance",
+       "kind": "balance",
+       "model": "",
+       "name": "余额不足",
+       "provider": "*",
+       "scope": "account",
+       "statuses": [
+        402
+       ]
+      },
+      {
+       "action": "retry_then_switch",
+       "code": "",
+       "cooldown": "protection",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 60,
+       "id": "transient",
+       "kind": "transient",
+       "model": "",
+       "name": "连接或服务异常",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        408,
+        500,
+        502,
+        503,
+        504
+       ]
+      },
+      {
+       "action": "switch_provider",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "unsupported",
+       "kind": "unsupported",
+       "model": "",
+       "name": "能力不支持",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        501
+       ]
+      },
+      {
+       "action": "switch_provider",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "bad_request",
+       "kind": "bad_request",
+       "model": "",
+       "name": "请求有误",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": [
+        400,
+        413,
+        422
+       ]
+      },
+      {
+       "action": "switch_provider",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "content",
+       "kind": "content",
+       "model": "",
+       "name": "内容被拒绝",
+       "provider": "*",
+       "scope": "provider",
+       "statuses": []
+      },
+      {
+       "action": "switch_account",
+       "code": "",
+       "cooldown": "deprioritize",
+       "enabled": true,
+       "exponential": false,
+       "fallbackCapSeconds": 1800,
+       "fallbackSeconds": 1800,
+       "id": "unknown",
+       "kind": "unknown",
+       "model": "",
+       "name": "其他错误",
+       "provider": "*",
+       "scope": "auto",
+       "statuses": []
+      }
+     ],
+     "sink": true,
+     "sinkSeconds": 1800,
+     "switches": 32,
+     "waitBudgetSeconds": 30
+    }
+   },
+   "success": true
+  }
+ },
+ "v1_models": {
+  "http": 200,
+  "ids": [
+   "deepseek-v4.1-flash",
+   "deepseek-v4.1-flash-eco",
+   "kimi-k3.2-flash",
+   "kimi-k3.2-flash-eco",
+   "ds-4.1"
+  ],
+  "raw": {
+   "data": [
+    {
+     "created": 0,
+     "credits": "",
+     "id": "deepseek-v4.1-flash",
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "is_default": false,
+     "kind": "chat",
+     "max_input_tokens": 1000000,
+     "max_output_tokens": 384000,
+     "models_dev_canonical": "deepseek/deepseek-v4.1-flash",
+     "object": "model",
+     "owned_by": "deepseek",
+     "pricing": {
+      "cache_read": 0.003,
+      "cache_write": 0.0,
+      "input": 0.15,
+      "output": 0.6
+     },
+     "reasoning": {
+      "efforts": [
+       {
+        "canonical": "low",
+        "id": "low",
+        "name": "Low"
+       },
+       {
+        "canonical": "high",
+        "id": "high",
+        "name": "High"
+       },
+       {
+        "canonical": "max",
+        "id": "max",
+        "name": "Max"
+       }
+      ],
+      "openai_efforts": [
+       "low",
+       "high",
+       "max"
+      ]
+     },
+     "reasoning_efforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "reasoning_levels_provider": "302ai",
+     "reasoning_source": "modelsdev",
+     "supports_decisions": false,
+     "supports_embeddings": false,
+     "supports_image_editing": false,
+     "supports_image_generation": false,
+     "supports_images": true,
+     "supports_reasoning": true,
+     "supports_rerank": false,
+     "supports_tool_call": true,
+     "supports_video": false
+    },
+    {
+     "created": 0,
+     "credits": "",
+     "id": "deepseek-v4.1-flash-eco",
+     "input_modalities": [
+      "text"
+     ],
+     "is_default": false,
+     "kind": "chat",
+     "object": "model",
+     "owned_by": "deepseek",
+     "reasoning_source": "undeclared",
+     "supports_decisions": false,
+     "supports_embeddings": false,
+     "supports_image_editing": false,
+     "supports_image_generation": false,
+     "supports_images": false,
+     "supports_reasoning": false,
+     "supports_rerank": false,
+     "supports_tool_call": false,
+     "supports_video": false
+    },
+    {
+     "created": 0,
+     "credits": "",
+     "id": "kimi-k3.2-flash",
+     "input_modalities": [
+      "text",
+      "image",
+      "video"
+     ],
+     "is_default": false,
+     "kind": "chat",
+     "max_input_tokens": 1048576,
+     "max_output_tokens": 1048576,
+     "models_dev_canonical": "moonshotai/kimi-k3.2-flash",
+     "object": "model",
+     "owned_by": "moonshot",
+     "pricing": {
+      "cache_read": 0.006,
+      "cache_write": 0.3,
+      "input": 0.3,
+      "output": 1.2
+     },
+     "reasoning": {
+      "efforts": [
+       {
+        "canonical": "low",
+        "id": "low",
+        "name": "Low"
+       },
+       {
+        "canonical": "medium",
+        "id": "medium",
+        "name": "Medium"
+       },
+       {
+        "canonical": "high",
+        "id": "high",
+        "name": "High"
+       },
+       {
+        "canonical": "xhigh",
+        "id": "xhigh",
+        "name": "Extra High"
+       },
+       {
+        "canonical": "max",
+        "id": "max",
+        "name": "Max"
+       }
+      ],
+      "openai_efforts": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     },
+     "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "reasoning_levels_provider": "kilo",
+     "reasoning_source": "modelsdev",
+     "supports_decisions": false,
+     "supports_embeddings": false,
+     "supports_image_editing": false,
+     "supports_image_generation": false,
+     "supports_images": true,
+     "supports_reasoning": true,
+     "supports_rerank": false,
+     "supports_tool_call": true,
+     "supports_video": true
+    },
+    {
+     "created": 0,
+     "credits": "",
+     "id": "kimi-k3.2-flash-eco",
+     "input_modalities": [
+      "text"
+     ],
+     "is_default": false,
+     "kind": "chat",
+     "object": "model",
+     "owned_by": "moonshot",
+     "reasoning_source": "undeclared",
+     "supports_decisions": false,
+     "supports_embeddings": false,
+     "supports_image_editing": false,
+     "supports_image_generation": false,
+     "supports_images": false,
+     "supports_reasoning": false,
+     "supports_rerank": false,
+     "supports_tool_call": false,
+     "supports_video": false
+    },
+    {
+     "created": 0,
+     "id": "ds-4.1",
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "is_default": false,
+     "kind": "chat",
+     "max_input_tokens": 1000000,
+     "max_output_tokens": 384000,
+     "name": "DS-4.1 统一池",
+     "object": "model",
+     "owned_by": "routing-group",
+     "routing_group": true,
+     "supports_images": true,
+     "supports_reasoning": true,
+     "supports_tool_call": true,
+     "supports_video": false
+    }
+   ],
+   "meta": {
+    "count": 5,
+    "lastRefreshedAt": 0,
+    "source": "aggregate"
+   },
+   "object": "list"
+  }
+ },
+ "queue_ds41": {
+  "http": 200,
+  "body": {
+   "data": {
+    "blocked": [],
+    "ordered": [
+     {
+      "candidateId": "ds41-opencode-go-2\u0000custom-acct-3ab7d2c31d70",
+      "id": "custom-acct-3ab7d2c31d70",
+      "memberId": "ds41-opencode-go-2",
+      "model": "deepseek-v4.1-flash",
+      "name": "OpenCode Go 2",
+      "provider": "custom-d94bfd780dac",
+      "providerLabel": "OpenCode Go 2",
+      "reason": "本轮轮到它：轮流均摊下每条请求换下一位",
+      "resetAt": 0,
+      "state": "usable"
+     },
+     {
+      "candidateId": "ds41-opencode-go-1\u0000custom-acct-e2f2a181d21b",
+      "id": "custom-acct-e2f2a181d21b",
+      "memberId": "ds41-opencode-go-1",
+      "model": "deepseek-v4.1-flash",
+      "name": "OpenCode Go 1",
+      "provider": "custom-52c7e053773d",
+      "providerLabel": "OpenCode Go 1",
+      "reason": "排在第 2 位：等前面的轮完或失败才到它",
+      "resetAt": 0,
+      "state": "usable"
+     },
+     {
+      "candidateId": "ds41-opendesign-go\u0000custom-acct-c5d40c45dd4a",
+      "id": "custom-acct-c5d40c45dd4a",
+      "memberId": "ds41-opendesign-go",
+      "model": "deepseek-v4.1-flash",
+      "name": "OpenDesign Go",
+      "provider": "custom-cf612dfc9550",
+      "providerLabel": "OpenDesign Go",
+      "reason": "排在第 3 位：等前面的轮完或失败才到它",
+      "resetAt": 0,
+      "state": "usable"
+     }
+    ],
+    "pickedId": "custom-acct-3ab7d2c31d70",
+    "priority": "sticky",
+    "sticky": "session",
+    "strategy": "rotate"
+   },
+   "success": true
+  }
+ }
+}

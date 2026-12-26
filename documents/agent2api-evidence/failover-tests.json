@@ -1,0 +1,135 @@
+{
+ "429_switch": {
+  "http": 200,
+  "sec": 2.41,
+  "content": "OK",
+  "error": null,
+  "db": {
+   "row_id": 117,
+   "id": "3e320e26-5de1-4ea2-9e12-99c61ea5a9bb",
+   "model": "stub-429-test",
+   "status": 200,
+   "account_name": "OpenCode Go 1",
+   "attempts": 2,
+   "error": null,
+   "attempt_details": [
+    {
+     "provider": "custom-58fda43a0211",
+     "account": "TEST-Stub-429",
+     "accountId": "custom-acct-26fe9f02cca5",
+     "candidateId": "m-stub\u0000custom-acct-26fe9f02cca5",
+     "memberId": "m-stub",
+     "model": "stub-model-429",
+     "reasoning": "",
+     "reason": "队列第 1 位：顺序优先下它接走所有请求，直到不能答",
+     "stickyHit": false,
+     "startedAt": 1798271697254,
+     "responseAt": null,
+     "finishedAt": 1798271697259,
+     "status": 429,
+     "error": "上游返回 429: test upstream rate limit",
+     "retries": [],
+     "notice": null,
+     "bodyBytes": null,
+     "errorPolicy": {
+      "action": "switch_account",
+      "cooldownMode": "upstream",
+      "exception": false,
+      "kind": "rate_limit",
+      "reason": "直接换账号",
+      "resetAt": 1798271727259,
+      "ruleId": "rate_limit",
+      "ruleName": "请求限流",
+      "scope": "model",
+      "source": "global",
+      "timeSource": "fallback"
+     },
+     "proxyMode": "system"
+    },
+    {
+     "provider": "custom-52c7e053773d",
+     "account": "OpenCode Go 1",
+     "accountId": "custom-acct-e2f2a181d21b",
+     "candidateId": "m-go1\u0000custom-acct-e2f2a181d21b",
+     "memberId": "m-go1",
+     "model": "deepseek-v4.1-flash",
+     "reasoning": "",
+     "reason": "队列第 1 位：顺序优先下它接走所有请求，直到不能答",
+     "stickyHit": false,
+     "startedAt": 1798271697260,
+     "responseAt": 1798271699601,
+     "finishedAt": 1798271699601,
+     "status": 200,
+     "error": null,
+     "retries": [],
+     "notice": null,
+     "bodyBytes": null,
+     "proxyMode": "system"
+    }
+   ],
+   "route_error": null
+  }
+ },
+ "unconfirmed_hard_stop": {
+  "http": 502,
+  "sec": 0.06,
+  "body": {
+   "error": {
+    "code": "upstream_submission_unconfirmed",
+    "message": "上游请求失败（跟随系统代理）: error sending request for url (http://127.0.0.1:3998/v1/chat/completions) → client error (SendRequest) → connection closed before message completed",
+    "type": "proxy_error"
+   }
+  },
+  "raw": "{\"error\":{\"code\":\"upstream_submission_unconfirmed\",\"message\":\"上游请求失败（跟随系统代理）: error sending request for url (http://127.0.0.1:3998/v1/chat/completions) → client error (SendRequest) → connection closed before message completed\",\"type\":\"proxy_error\"}}",
+  "db": {
+   "row_id": 118,
+   "id": "5251459e-2c62-4ec7-9ad9-05679cc923a5",
+   "model": "stub-reset-test",
+   "status": 502,
+   "account_name": "TEST-Stub-Reset",
+   "attempts": 1,
+   "error": "上游请求失败（跟随系统代理）: error sending request for url (http://127.0.0.1:3998/v1/chat/completions) → client error (SendRequest) → connection closed before message completed",
+   "attempt_details": [
+    {
+     "provider": "custom-aa3412110800",
+     "account": "TEST-Stub-Reset",
+     "accountId": "custom-acct-1cccc9db8e1d",
+     "candidateId": "m-stub\u0000custom-acct-1cccc9db8e1d",
+     "memberId": "m-stub",
+     "model": "stub-model-reset",
+     "reasoning": "",
+     "reason": "队列第 1 位：顺序优先下它接走所有请求，直到不能答",
+     "stickyHit": false,
+     "startedAt": 1798271700083,
+     "responseAt": null,
+     "finishedAt": 1798271700110,
+     "status": 502,
+     "error": "上游请求失败（跟随系统代理）: error sending request for url (http://127.0.0.1:3998/v1/chat/completions) → client error (SendRequest) → connection closed before message completed",
+     "retries": [],
+     "notice": null,
+     "bodyBytes": null,
+     "errorPolicy": {
+      "action": "return_error",
+      "cooldownMode": "protection",
+      "exception": false,
+      "kind": "transient",
+      "reason": "直接返回错误",
+      "resetAt": null,
+      "ruleId": "transient",
+      "ruleName": "连接或服务异常",
+      "scope": "model",
+      "source": "global",
+      "timeSource": "none"
+     },
+     "proxyMode": "system"
+    }
+   ],
+   "route_error": null
+  }
+ },
+ "stub_log_tail": [
+  "1798271688.388 GET /models",
+  "1798271697.259 POST /v1/chat/completions mode=429",
+  "1798271700.110 POST /v1/chat/completions mode=reset"
+ ]
+}

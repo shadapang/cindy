@@ -1,0 +1,126 @@
+{
+ "deepseek-v4.1-flash": {
+  "entry": "deepseek-v4.1-flash",
+  "rotation": [
+   {
+    "http": 200,
+    "sec": 1.78,
+    "resp_model": "ds-4.1",
+    "finish": "stop",
+    "content": "OK",
+    "account": "OpenCode Go 2",
+    "upstream_model": "deepseek-v4.1-flash",
+    "client_model": "deepseek-v4.1-flash",
+    "stickyHit": false,
+    "attempts": 1,
+    "error": null
+   },
+   {
+    "http": 200,
+    "sec": 1.36,
+    "resp_model": "ds-4.1",
+    "finish": "stop",
+    "content": "OK",
+    "account": "OpenCode Go 1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "client_model": "deepseek-v4.1-flash",
+    "stickyHit": false,
+    "attempts": 1,
+    "error": null
+   },
+   {
+    "http": 200,
+    "sec": 7.17,
+    "resp_model": "ds-4.1",
+    "finish": "stop",
+    "content": "OK",
+    "account": "OpenDesign Go",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "client_model": "deepseek-v4.1-flash",
+    "stickyHit": false,
+    "attempts": 1,
+    "error": null
+   }
+  ],
+  "sticky": [
+   {
+    "http": 200,
+    "account": "OpenCode Go 2",
+    "upstream_model": "deepseek-v4.1-flash",
+    "stickyHit": false,
+    "sessionSource": "content-hash",
+    "sessionId": "a2bc2baf4c075f674c34ad5fd6b2d9f38e06b47584108ec688936962a82afcf9"
+   },
+   {
+    "http": 200,
+    "account": "OpenCode Go 2",
+    "upstream_model": "deepseek-v4.1-flash",
+    "stickyHit": true,
+    "sessionSource": "content-hash",
+    "sessionId": "a2bc2baf4c075f674c34ad5fd6b2d9f38e06b47584108ec688936962a82afcf9"
+   }
+  ]
+ },
+ "ds-4.1": {
+  "entry": "ds-4.1",
+  "rotation": [
+   {
+    "http": 200,
+    "sec": 1.44,
+    "resp_model": "ds-4.1",
+    "finish": "stop",
+    "content": "OK",
+    "account": "OpenCode Go 1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "client_model": "ds-4.1",
+    "stickyHit": false,
+    "attempts": 1,
+    "error": null
+   },
+   {
+    "http": 200,
+    "sec": 1.85,
+    "resp_model": "ds-4.1",
+    "finish": "stop",
+    "content": "OK",
+    "account": "OpenDesign Go",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "client_model": "ds-4.1",
+    "stickyHit": false,
+    "attempts": 1,
+    "error": null
+   },
+   {
+    "http": 200,
+    "sec": 1.08,
+    "resp_model": "ds-4.1",
+    "finish": "stop",
+    "content": "OK",
+    "account": "OpenCode Go 2",
+    "upstream_model": "deepseek-v4.1-flash",
+    "client_model": "ds-4.1",
+    "stickyHit": false,
+    "attempts": 1,
+    "error": null
+   }
+  ],
+  "sticky": [
+   {
+    "http": 200,
+    "account": "OpenCode Go 1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "stickyHit": false,
+    "sessionSource": "content-hash",
+    "sessionId": "6c3f1be7bca92a9a2ea67cc2dc044c9a06bba5d20e2e9988664184523a10eea1"
+   },
+   {
+    "http": 200,
+    "account": "OpenCode Go 1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "stickyHit": true,
+    "sessionSource": "content-hash",
+    "sessionId": "6c3f1be7bca92a9a2ea67cc2dc044c9a06bba5d20e2e9988664184523a10eea1"
+   }
+  ]
+ }
+}
