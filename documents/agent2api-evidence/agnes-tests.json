@@ -1,0 +1,205 @@
+{
+ "model": "agnes-3.0-flash",
+ "nonstream": {
+  "http": 200,
+  "sec": 0.61,
+  "model": "agnes-3.0-flash",
+  "id": "e6fb80aeac3c44d78eac6dfa0fbb722b",
+  "finish": "stop",
+  "content": "OK",
+  "reasoning_len": 0,
+  "reasoning_head": "",
+  "tool_calls": null,
+  "usage": {
+   "completion_tokens": 2,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "prompt_tokens": 87,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "total_tokens": 89
+  },
+  "error": null,
+  "db": {
+   "row_id": 85,
+   "id": "61237889-68cb-422b-ac22-6df4f5759921",
+   "model": "agnes-3.0-flash",
+   "client_model": "agnes-3.0-flash",
+   "upstream_model": "agnes-3.0-flash",
+   "account_name": "Agnes AI International",
+   "status": 200,
+   "duration_ms": 530,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "chat_completions",
+   "is_stream": 0,
+   "prompt_tokens": 87,
+   "completion_tokens": 2,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionId": "2b3bbf3034b369517b86806fbfeb3bda72ba308aa82757bb007933c715d4b8b8",
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-dae064796909"
+   }
+  }
+ },
+ "sse": {
+  "http": 200,
+  "sec": 0.78,
+  "done": true,
+  "finish": "stop",
+  "data_events": 6,
+  "content": "1\n2\n3\n4\n5",
+  "reasoning_len": 0,
+  "raw_head": null,
+  "db": {
+   "row_id": 86,
+   "id": "cd74996a-d95b-4236-ae21-8d13c209477a",
+   "model": "agnes-3.0-flash",
+   "client_model": "agnes-3.0-flash",
+   "upstream_model": "agnes-3.0-flash",
+   "account_name": "Agnes AI International",
+   "status": 200,
+   "duration_ms": 752,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "chat_completions",
+   "is_stream": 1,
+   "prompt_tokens": 94,
+   "completion_tokens": 10,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionId": "ef339bb6ff322318f9e98f25156ce0b1ad10bff427b8c3658d486449fae6c6a8",
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-dae064796909"
+   }
+  }
+ },
+ "tool": {
+  "http": 200,
+  "sec": 0.54,
+  "model": "agnes-3.0-flash",
+  "id": "db4d0eddc1354b378e064c2d0bab42e3",
+  "finish": "tool_calls",
+  "content": "",
+  "reasoning_len": 0,
+  "reasoning_head": "",
+  "tool_calls": [
+   {
+    "function": {
+     "arguments": "{\"city\": \"北京\"}",
+     "name": "get_weather"
+    },
+    "id": "call_09efed2827604dcaa1d25e0f",
+    "type": "function"
+   }
+  ],
+  "usage": {
+   "completion_tokens": 26,
+   "prompt_tokens": 279,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "total_tokens": 305
+  },
+  "error": null,
+  "db": {
+   "row_id": 87,
+   "id": "d8fa72ff-3495-4c0e-91dc-2f1e3fe2faf5",
+   "model": "agnes-3.0-flash",
+   "client_model": "agnes-3.0-flash",
+   "upstream_model": "agnes-3.0-flash",
+   "account_name": "Agnes AI International",
+   "status": 200,
+   "duration_ms": 532,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "chat_completions",
+   "is_stream": 0,
+   "prompt_tokens": 279,
+   "completion_tokens": 26,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionId": "a859334afbafa9ac0618596283d6d2c19d44a67883e83240fbdce0755289d7e9",
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-dae064796909"
+   }
+  }
+ },
+ "multiturn": {
+  "http": 200,
+  "sec": 0.5,
+  "model": "agnes-3.0-flash",
+  "id": "9e38722ed9624f64a0a9145f17d51c96",
+  "finish": "stop",
+  "content": "小明",
+  "reasoning_len": 0,
+  "reasoning_head": "",
+  "tool_calls": null,
+  "usage": {
+   "completion_tokens": 2,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "prompt_tokens": 105,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "total_tokens": 107
+  },
+  "error": null,
+  "db": {
+   "row_id": 88,
+   "id": "68cfe9e5-2ad6-404a-8cb3-504b86cd8dfe",
+   "model": "agnes-3.0-flash",
+   "client_model": "agnes-3.0-flash",
+   "upstream_model": "agnes-3.0-flash",
+   "account_name": "Agnes AI International",
+   "status": 200,
+   "duration_ms": 477,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "chat_completions",
+   "is_stream": 0,
+   "prompt_tokens": 105,
+   "completion_tokens": 2,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionId": "0439b515a90fdf965b9bce2a0f612ec40dd7b9c698d5188317228f338f404561",
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-dae064796909"
+   }
+  }
+ },
+ "observations": {
+  "content_empty_in_nonstream": false,
+  "reasoning_content_present": false,
+  "reasoning_tokens": 0
+ }
+}

@@ -1,0 +1,678 @@
+{
+ "health": "{\"status\": \"ok\"}",
+ "v1_models": [
+  {
+   "id": "deepseek-v4.1-flash",
+   "kind": "chat",
+   "routing_group": true,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": null,
+   "supports_image_editing": null
+  },
+  {
+   "id": "deepseek-v4.1-flash-1214",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "deepseek-v4.1-flash-eco",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "kimi-k3.2-flash",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "kimi-k3.2-flash-eco",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "neohorse-1.6-flash",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "NeoHorse-Jev-4B",
+   "kind": "decision",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "bge-m3",
+   "kind": "embedding",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "qwen-image-2.0",
+   "kind": "image",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": true,
+   "supports_image_editing": true
+  },
+  {
+   "id": "wan2.7-image",
+   "kind": "image",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": true,
+   "supports_image_editing": true
+  },
+  {
+   "id": "tr-ds-4.1-1214",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "agnes-3.0-flash",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": false,
+   "supports_reasoning": false,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "mimo-v2.6-flash",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "mimo-v2.6-pro",
+   "kind": "chat",
+   "routing_group": false,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": false,
+   "supports_image_editing": false
+  },
+  {
+   "id": "ds-4.1",
+   "kind": "chat",
+   "routing_group": true,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": null,
+   "supports_image_editing": null
+  },
+  {
+   "id": "ds-4.1-1214",
+   "kind": "chat",
+   "routing_group": true,
+   "supports_tool_call": true,
+   "supports_reasoning": true,
+   "supports_image_generation": null,
+   "supports_image_editing": null
+  }
+ ],
+ "providers": [
+  {
+   "id": "custom-d94bfd780dac",
+   "name": "OpenCode Go 2",
+   "protocol": "chat_completions",
+   "baseUrl": "https://opencode.ai/zen/go/v1",
+   "presetKey": "opencode-go",
+   "enabled": true,
+   "models": [
+    [
+     "deepseek-v4.1-flash",
+     true,
+     null,
+     null
+    ]
+   ],
+   "mappings": []
+  },
+  {
+   "id": "custom-52c7e053773d",
+   "name": "OpenCode Go 1",
+   "protocol": "chat_completions",
+   "baseUrl": "https://opencode.ai/zen/go/v1",
+   "presetKey": "opencode-go",
+   "enabled": true,
+   "models": [
+    [
+     "deepseek-v4.1-flash",
+     true,
+     null,
+     null
+    ]
+   ],
+   "mappings": []
+  },
+  {
+   "id": "custom-cf612dfc9550",
+   "name": "OpenDesign Go",
+   "protocol": "chat_completions",
+   "baseUrl": "https://amr-link.open-design.ai/v1",
+   "presetKey": null,
+   "enabled": true,
+   "models": [
+    [
+     "deepseek-v4.1-flash-1214",
+     true,
+     null,
+     null
+    ],
+    [
+     "deepseek-v4.1-flash-eco",
+     true,
+     null,
+     null
+    ],
+    [
+     "kimi-k3.2-flash",
+     true,
+     null,
+     null
+    ],
+    [
+     "kimi-k3.2-flash-eco",
+     true,
+     null,
+     null
+    ]
+   ],
+   "mappings": []
+  },
+  {
+   "id": "custom-20b49112bd27",
+   "name": "TokenRhythm",
+   "protocol": "chat_completions",
+   "baseUrl": "https://tokenrhythm.studio/v1",
+   "presetKey": null,
+   "enabled": true,
+   "models": [
+    [
+     "neohorse-1.6-flash",
+     true,
+     null,
+     null
+    ],
+    [
+     "deepseek-v4.1-flash-1214",
+     false,
+     null,
+     null
+    ],
+    [
+     "NeoHorse-Jev-4B",
+     true,
+     "systemone",
+     "decision"
+    ],
+    [
+     "bge-m3",
+     true,
+     "embeddings",
+     "embedding"
+    ],
+    [
+     "qwen-image-2.0",
+     true,
+     "images",
+     "image"
+    ],
+    [
+     "wan2.7-image",
+     true,
+     "images",
+     "image"
+    ]
+   ],
+   "mappings": [
+    [
+     "tr-ds-4.1-1214",
+     "deepseek-v4.1-flash-1214",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "custom-ec228a8a73b0",
+   "name": "Agnes AI International",
+   "protocol": "chat_completions",
+   "baseUrl": "https://apihub.agnes-ai.cn/v1",
+   "presetKey": null,
+   "enabled": true,
+   "models": [
+    [
+     "agnes-3.0-flash",
+     true,
+     null,
+     null
+    ]
+   ],
+   "mappings": []
+  },
+  {
+   "id": "custom-d5453231157d",
+   "name": "Xiaomi MiMo Token Plan",
+   "protocol": "chat_completions",
+   "baseUrl": "https://token-plan-cn.xiaomimimo.com/v1",
+   "presetKey": null,
+   "enabled": true,
+   "models": [
+    [
+     "mimo-v2.6-flash",
+     true,
+     null,
+     null
+    ],
+    [
+     "mimo-v2.6-pro",
+     true,
+     null,
+     null
+    ]
+   ],
+   "mappings": []
+  }
+ ],
+ "accounts": [
+  {
+   "id": "custom-acct-3ab7d2c31d70",
+   "name": "OpenCode Go 2",
+   "provider": "custom-d94bfd780dac",
+   "enabled": true,
+   "hasApiKey": true
+  },
+  {
+   "id": "custom-acct-e2f2a181d21b",
+   "name": "OpenCode Go 1",
+   "provider": "custom-52c7e053773d",
+   "enabled": true,
+   "hasApiKey": true
+  },
+  {
+   "id": "custom-acct-c5d40c45dd4a",
+   "name": "OpenDesign Go",
+   "provider": "custom-cf612dfc9550",
+   "enabled": true,
+   "hasApiKey": true
+  },
+  {
+   "id": "custom-acct-e29822ce7a5c",
+   "name": "TokenRhythm",
+   "provider": "custom-20b49112bd27",
+   "enabled": true,
+   "hasApiKey": true
+  },
+  {
+   "id": "custom-acct-dae064796909",
+   "name": "Agnes AI International",
+   "provider": "custom-ec228a8a73b0",
+   "enabled": true,
+   "hasApiKey": true
+  },
+  {
+   "id": "custom-acct-70c7f325b4a2",
+   "name": "Xiaomi MiMo Token Plan",
+   "provider": "custom-d5453231157d",
+   "enabled": true,
+   "hasApiKey": true
+  }
+ ],
+ "groups": [
+  {
+   "id": "ds-4.1",
+   "name": "DS-4.1 1214 主力池",
+   "model": "ds-4.1",
+   "matchers": [
+    {
+     "mode": "exact",
+     "pattern": "deepseek-v4.1-flash"
+    }
+   ],
+   "strategy": "rotate",
+   "sticky": "session",
+   "priority": "sticky",
+   "members": [
+    [
+     "ds41-opencode-go-2",
+     "custom-d94bfd780dac",
+     "deepseek-v4.1-flash",
+     [
+      "custom-acct-3ab7d2c31d70"
+     ],
+     true
+    ],
+    [
+     "ds41-opencode-go-1",
+     "custom-52c7e053773d",
+     "deepseek-v4.1-flash",
+     [
+      "custom-acct-e2f2a181d21b"
+     ],
+     true
+    ],
+    [
+     "ds41-opendesign-go",
+     "custom-cf612dfc9550",
+     "deepseek-v4.1-flash-1214",
+     [
+      "custom-acct-c5d40c45dd4a"
+     ],
+     true
+    ]
+   ]
+  },
+  {
+   "id": "ds-4.1-1214",
+   "name": "DS-4.1 1214 显式池",
+   "model": "ds-4.1-1214",
+   "matchers": null,
+   "strategy": "rotate",
+   "sticky": "session",
+   "priority": "sticky",
+   "members": [
+    [
+     "ds41-opencode-go-2",
+     "custom-d94bfd780dac",
+     "deepseek-v4.1-flash",
+     [
+      "custom-acct-3ab7d2c31d70"
+     ],
+     true
+    ],
+    [
+     "ds41-opencode-go-1",
+     "custom-52c7e053773d",
+     "deepseek-v4.1-flash",
+     [
+      "custom-acct-e2f2a181d21b"
+     ],
+     true
+    ],
+    [
+     "ds41-opendesign-go",
+     "custom-cf612dfc9550",
+     "deepseek-v4.1-flash-1214",
+     [
+      "custom-acct-c5d40c45dd4a"
+     ],
+     true
+    ]
+   ]
+  }
+ ],
+ "smoke": {
+  "pool_ds41": {
+   "http": 200,
+   "sec": 1.58,
+   "model": "ds-4.1",
+   "resp_model": "ds-4.1",
+   "content": "OK",
+   "finish": "stop",
+   "account": "OpenCode Go 2",
+   "upstream_model": "deepseek-v4.1-flash",
+   "error": null
+  },
+  "pool_raw_name": {
+   "http": 200,
+   "sec": 1.78,
+   "model": "deepseek-v4.1-flash",
+   "resp_model": "ds-4.1",
+   "content": "OK",
+   "finish": "stop",
+   "account": "OpenCode Go 1",
+   "upstream_model": "deepseek-v4.1-flash",
+   "error": null
+  },
+  "tr_ds": {
+   "http": 200,
+   "sec": 0.75,
+   "model": "tr-ds-4.1-1214",
+   "resp_model": "tr-ds-4.1-1214",
+   "content": "OK",
+   "finish": "stop",
+   "account": "TokenRhythm",
+   "upstream_model": "deepseek-v4.1-flash-1214",
+   "error": null
+  },
+  "agnes": {
+   "http": 200,
+   "sec": 1.41,
+   "model": "agnes-3.0-flash",
+   "resp_model": "agnes-3.0-flash",
+   "content": "OK",
+   "finish": "stop",
+   "account": "Agnes AI International",
+   "upstream_model": "agnes-3.0-flash",
+   "error": null
+  },
+  "mimo_flash": {
+   "http": 200,
+   "sec": 1.0,
+   "model": "mimo-v2.6-flash",
+   "resp_model": "mimo-v2.6-flash",
+   "content": "OK",
+   "finish": "stop",
+   "account": "Xiaomi MiMo Token Plan",
+   "upstream_model": "mimo-v2.6-flash",
+   "error": null
+  },
+  "mimo_pro": {
+   "http": 200,
+   "sec": 0.87,
+   "model": "mimo-v2.6-pro",
+   "resp_model": "mimo-v2.6-pro",
+   "content": "OK",
+   "finish": "stop",
+   "account": "Xiaomi MiMo Token Plan",
+   "upstream_model": "mimo-v2.6-pro",
+   "error": null
+  },
+  "decision": {
+   "http": 200,
+   "sec": 0.28,
+   "has_answers": true,
+   "answers": {
+    "stop": {
+     "noul": 0.9887357354164124,
+     "type": "noul"
+    }
+   },
+   "db": {
+    "row_id": 125,
+    "id": "e660865a-2af9-40c1-af62-c9451e42a0e9",
+    "model": "NeoHorse-Jev-4B",
+    "client_model": "NeoHorse-Jev-4B",
+    "upstream_model": "NeoHorse-Jev-4B",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 266,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "systemone",
+    "upstream_protocol": "systemone",
+    "is_stream": 0,
+    "prompt_tokens": 19,
+    "completion_tokens": 34,
+    "reasoning_tokens": 0,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "embeddings": {
+   "http": 200,
+   "sec": 5.6,
+   "dims": [
+    1024
+   ],
+   "db": {
+    "row_id": 126,
+    "id": "71870df8-a88c-4595-a781-eb0ab78b192a",
+    "model": "bge-m3",
+    "client_model": "bge-m3",
+    "upstream_model": "bge-m3",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 5594,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "embeddings",
+    "upstream_protocol": "embeddings",
+    "is_stream": 0,
+    "prompt_tokens": 8,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "no_key": {
+   "http": 401,
+   "body": "{\"error\":{\"code\":\"model_api_key_required\",\"message\":\"模型调用必须选择并携带 API Key，请先在「网关 Key」页创建并启用一把 Key\",\"type\":\"authentication_error\"}}"
+  }
+ },
+ "db_stats": {
+  "requests_total": 126,
+  "logs_total": 237,
+  "providers_kv": 1,
+  "debug_traffic": 0,
+  "by_account": [
+   [
+    "OpenDesign Go",
+    30,
+    30
+   ],
+   [
+    "OpenCode Go 1",
+    24,
+    24
+   ],
+   [
+    "OpenCode Go 2",
+    21,
+    21
+   ],
+   [
+    "TokenRhythm",
+    16,
+    16
+   ],
+   [
+    "",
+    12,
+    0
+   ],
+   [
+    "Xiaomi MiMo Token Plan",
+    10,
+    10
+   ],
+   [
+    "Agnes AI International",
+    7,
+    6
+   ],
+   [
+    "TEST-Stub Reset",
+    4,
+    0
+   ],
+   [
+    "TEST-Stub-Reset",
+    1,
+    0
+   ],
+   [
+    "TEST-Stub Slow",
+    1,
+    0
+   ]
+  ],
+  "by_status": [
+   [
+    200,
+    107
+   ],
+   [
+    502,
+    7
+   ],
+   [
+    400,
+    6
+   ],
+   [
+    429,
+    4
+   ],
+   [
+    503,
+    1
+   ],
+   [
+    404,
+    1
+   ]
+  ]
+ },
+ "secret_leak_scan": {
+  "log_leaks": [],
+  "db_leaks": [],
+  "scanned_tables": [
+   "logs",
+   "requests",
+   "debug_traffic"
+  ],
+  "scanned_log_bytes": 121114
+ }
+}

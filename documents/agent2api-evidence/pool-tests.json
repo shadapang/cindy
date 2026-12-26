@@ -1,0 +1,630 @@
+{
+ "rotation": [
+  {
+   "http": 200,
+   "sec": 2.95,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 95,
+   "tool_calls": null,
+   "usage": {
+    "cached_tokens": 0,
+    "completion_tokens": 39,
+    "completion_tokens_details": {
+     "reasoning_tokens": 37
+    },
+    "cost": 0,
+    "opencode": {
+     "allowance": 1.809e-05,
+     "billing_source": "go",
+     "list_cost": 3.015e-05,
+     "tokens": {
+      "cache_read": 0,
+      "cache_write_1h": 0,
+      "cache_write_5m": 0,
+      "input": 45,
+      "output": 39,
+      "reasoning": 37
+     }
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 45,
+    "prompt_tokens": 45,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 84
+   },
+   "error": null,
+   "db": {
+    "row_id": 40,
+    "id": "af004c6c-0d6d-43ac-a5bf-6ff635e5330a",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "account_name": "OpenCode Go 2",
+    "status": 200,
+    "duration_ms": 2862,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "7857cf37ee101889d600e8ead210dec809ea81bd58429378f708d98d185f6c16",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-3ab7d2c31d70"
+    }
+   }
+  },
+  {
+   "http": 200,
+   "sec": 1.36,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 65,
+   "tool_calls": null,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "completion_tokens": 23,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 20,
+     "rejected_prediction_tokens": 0
+    },
+    "cost": 0,
+    "opencode": {
+     "allowance": 1.233e-05,
+     "billing_source": "go",
+     "list_cost": 2.055e-05,
+     "tokens": {
+      "cache_read": 0,
+      "cache_write_1h": 0,
+      "cache_write_5m": 0,
+      "input": 45,
+      "output": 23,
+      "reasoning": 20
+     }
+    },
+    "prompt_tokens": 45,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 68
+   },
+   "error": null,
+   "db": {
+    "row_id": 41,
+    "id": "46b26fdc-fcaa-4fc3-9b01-00f5f6f8312d",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "account_name": "OpenCode Go 1",
+    "status": 200,
+    "duration_ms": 1322,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "32a6d733d5dd69c5c52b2fdfc622200041b1522983589c905eefa2f867409309",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e2f2a181d21b"
+    }
+   }
+  },
+  {
+   "http": 200,
+   "sec": 1.61,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 242,
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 47,
+    "completion_tokens_details": {
+     "reasoning_tokens": 45
+    },
+    "prompt_tokens": 45,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 92
+   },
+   "error": null,
+   "db": {
+    "row_id": 42,
+    "id": "6c156304-4095-4e1e-ba78-6a7eb6e87fc5",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 1586,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "364fcec2878f1f5b906f3fcb7698f248725e88f81771fa4d9be87cdb250e819b",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  {
+   "http": 200,
+   "sec": 2.96,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 36,
+   "tool_calls": null,
+   "usage": {
+    "cached_tokens": 0,
+    "completion_tokens": 12,
+    "completion_tokens_details": {
+     "reasoning_tokens": 10
+    },
+    "cost": 0,
+    "opencode": {
+     "allowance": 8.37e-06,
+     "billing_source": "go",
+     "list_cost": 1.395e-05,
+     "tokens": {
+      "cache_read": 0,
+      "cache_write_1h": 0,
+      "cache_write_5m": 0,
+      "input": 45,
+      "output": 12,
+      "reasoning": 10
+     }
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 45,
+    "prompt_tokens": 45,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 57
+   },
+   "error": null,
+   "db": {
+    "row_id": 43,
+    "id": "1d4db8ff-2b21-4a7a-8d45-ac905c2bb11f",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "account_name": "OpenCode Go 2",
+    "status": 200,
+    "duration_ms": 2936,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "5296a0543d3530201f91083043ff58ed6f658eb2b6b87e73f75b7cf203c85ce5",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-3ab7d2c31d70"
+    }
+   }
+  },
+  {
+   "http": 200,
+   "sec": 1.63,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 101,
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 40,
+    "completion_tokens_details": {
+     "reasoning_tokens": 38
+    },
+    "cost": 0,
+    "opencode": {
+     "allowance": 1.845e-05,
+     "billing_source": "go",
+     "list_cost": 3.075e-05,
+     "tokens": {
+      "cache_read": 0,
+      "cache_write_1h": 0,
+      "cache_write_5m": 0,
+      "input": 45,
+      "output": 40,
+      "reasoning": 38
+     }
+    },
+    "prompt_tokens": 45,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 85
+   },
+   "error": null,
+   "db": {
+    "row_id": 44,
+    "id": "a6bde9ae-999a-4dd0-943c-b632c5191fd8",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "account_name": "OpenCode Go 1",
+    "status": 200,
+    "duration_ms": 1603,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "5429184667580d1c6a4f4bdcb45e3556fb21f570deeb0cf47439283693769fc8",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e2f2a181d21b"
+    }
+   }
+  },
+  {
+   "http": 200,
+   "sec": 1.22,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 46,
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 8,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6
+    },
+    "prompt_tokens": 45,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 53
+   },
+   "error": null,
+   "db": {
+    "row_id": 45,
+    "id": "fd54bca7-f6ba-411c-b37b-4ba3dddf5fb5",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 1199,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "c6787c24aa22eccd0e6c4426333242354f4fd016b62d9cc7b40bd6d9f1eb4058",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  }
+ ],
+ "sticky": [
+  {
+   "http": 200,
+   "sec": 1.57,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 21,
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 14,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12
+    },
+    "cost": 0,
+    "opencode": {
+     "allowance": 8.91e-06,
+     "billing_source": "go",
+     "list_cost": 1.485e-05,
+     "tokens": {
+      "cache_read": 0,
+      "cache_write_1h": 0,
+      "cache_write_5m": 0,
+      "input": 43,
+      "output": 14,
+      "reasoning": 12
+     }
+    },
+    "prompt_tokens": 43,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 57
+   },
+   "error": null,
+   "db": {
+    "row_id": 46,
+    "id": "a6c48b83-8b0f-45d1-88a2-45c5c8298e92",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "account_name": "OpenCode Go 2",
+    "status": 200,
+    "duration_ms": 1534,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "37361d368473d70e3b6bdb1bc85f77fec34b4420845df4f7516bf5034d73ad5c",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-3ab7d2c31d70"
+    }
+   }
+  },
+  {
+   "http": 200,
+   "sec": 1.5,
+   "resp_model": "ds-4.1",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 196,
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 61,
+    "completion_tokens_details": {
+     "reasoning_tokens": 59
+    },
+    "cost": 0,
+    "opencode": {
+     "allowance": 2.583e-05,
+     "billing_source": "go",
+     "list_cost": 4.305e-05,
+     "tokens": {
+      "cache_read": 0,
+      "cache_write_1h": 0,
+      "cache_write_5m": 0,
+      "input": 43,
+      "output": 61,
+      "reasoning": 59
+     }
+    },
+    "prompt_tokens": 43,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 104
+   },
+   "error": null,
+   "db": {
+    "row_id": 47,
+    "id": "331ec27c-c6ed-434b-86bb-436d84f3e794",
+    "model": "ds-4.1",
+    "client_model": "ds-4.1",
+    "upstream_model": "deepseek-v4.1-flash",
+    "account_name": "OpenCode Go 2",
+    "status": 200,
+    "duration_ms": 1461,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "route": {
+     "scope": "ds-4.1",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": true,
+     "sessionId": "37361d368473d70e3b6bdb1bc85f77fec34b4420845df4f7516bf5034d73ad5c",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-3ab7d2c31d70"
+    }
+   }
+  }
+ ],
+ "tool": {
+  "http": 200,
+  "sec": 1.17,
+  "resp_model": "ds-4.1",
+  "finish": "tool_calls",
+  "content": "",
+  "reasoning_len": 217,
+  "tool_calls": [
+   {
+    "function": {
+     "arguments": "{\"city\": \"北京\"}",
+     "name": "get_weather"
+    },
+    "id": "call_69684f4765d14cbb8e5ab82f",
+    "type": "function"
+   }
+  ],
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "completion_tokens": 91,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "audio_tokens": 0,
+    "reasoning_tokens": 51,
+    "rejected_prediction_tokens": 0
+   },
+   "cost": 0,
+   "opencode": {
+    "allowance": 5.976e-05,
+    "billing_source": "go",
+    "list_cost": 9.96e-05,
+    "tokens": {
+     "cache_read": 0,
+     "cache_write_1h": 0,
+     "cache_write_5m": 0,
+     "input": 300,
+     "output": 91,
+     "reasoning": 51
+    }
+   },
+   "prompt_tokens": 300,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "total_tokens": 391
+  },
+  "error": null,
+  "db": {
+   "row_id": 48,
+   "id": "e81d196a-03d1-49d1-97a7-542ab48620d4",
+   "model": "ds-4.1",
+   "client_model": "ds-4.1",
+   "upstream_model": "deepseek-v4.1-flash",
+   "account_name": "OpenCode Go 1",
+   "status": 200,
+   "duration_ms": 1144,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "chat_completions",
+   "is_stream": 0,
+   "route": {
+    "scope": "ds-4.1",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionId": "b2f129b2b4b05d7514cb8b10f0ca88d6a3686d6147df300afb6a49e15953f7e3",
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-e2f2a181d21b"
+   }
+  }
+ },
+ "sse": {
+  "http": 200,
+  "sec": 2.34,
+  "has_done": true,
+  "n_data_lines": 27,
+  "content": "123456",
+  "db": {
+   "row_id": 49,
+   "id": "c6dd31d3-6870-40a3-9384-abcf431507b0",
+   "model": "ds-4.1",
+   "client_model": "ds-4.1",
+   "upstream_model": "deepseek-v4.1-flash-1214",
+   "account_name": "OpenDesign Go",
+   "status": 200,
+   "duration_ms": 2332,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "chat_completions",
+   "is_stream": 1,
+   "route": {
+    "scope": "ds-4.1",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionId": "6855da044d9200c467c16505f1d700b99f936768fd7c66f72dd9846db817b803",
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-c5d40c45dd4a"
+   }
+  }
+ },
+ "explicit_1214": {
+  "http": 200,
+  "sec": 1.6,
+  "resp_model": "ds-4.1-1214",
+  "finish": "stop",
+  "content": "OK",
+  "reasoning_len": 45,
+  "tool_calls": null,
+  "usage": {
+   "completion_tokens": 14,
+   "completion_tokens_details": {
+    "reasoning_tokens": 12
+   },
+   "cost": 0,
+   "opencode": {
+    "allowance": 9.09e-06,
+    "billing_source": "go",
+    "list_cost": 1.515e-05,
+    "tokens": {
+     "cache_read": 0,
+     "cache_write_1h": 0,
+     "cache_write_5m": 0,
+     "input": 45,
+     "output": 14,
+     "reasoning": 12
+    }
+   },
+   "prompt_tokens": 45,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "total_tokens": 59
+  },
+  "error": null,
+  "db": {
+   "row_id": 50,
+   "id": "b82f5294-d346-42d0-860c-251685077e99",
+   "model": "ds-4.1-1214",
+   "client_model": "ds-4.1-1214",
+   "upstream_model": "deepseek-v4.1-flash",
+   "account_name": "OpenCode Go 2",
+   "status": 200,
+   "duration_ms": 1578,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "chat_completions",
+   "is_stream": 0,
+   "route": {
+    "scope": "ds-4.1-1214",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionId": "08edd5ad18335d769f7ade387ca4887f3cd853d090ebbbf43952adc7e3fa0d25",
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-3ab7d2c31d70"
+   }
+  }
+ }
+}

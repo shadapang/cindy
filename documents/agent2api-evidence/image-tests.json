@@ -1,0 +1,206 @@
+{
+ "qwen-image-2.0_chat_rejected": {
+  "http": 400,
+  "sec": 0.07,
+  "body": "{\"error\":{\"code\":\"image_generation_required\",\"message\":\"模型 'qwen-image-2.0' 是图片生成模型，请使用 POST /v1/images/generations\",\"type\":\"invalid_request_error\"}}",
+  "db": {
+   "row_id": 104,
+   "id": "",
+   "model": "qwen-image-2.0",
+   "client_model": "qwen-image-2.0",
+   "upstream_model": "",
+   "account_name": "",
+   "status": 400,
+   "duration_ms": 4,
+   "attempts": 1,
+   "error": "模型 'qwen-image-2.0' 是图片生成模型，请使用 POST /v1/images/generations",
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {}
+  }
+ },
+ "wan2.7-image_chat_rejected": {
+  "http": 400,
+  "sec": 0.01,
+  "body": "{\"error\":{\"code\":\"image_generation_required\",\"message\":\"模型 'wan2.7-image' 是图片生成模型，请使用 POST /v1/images/generations\",\"type\":\"invalid_request_error\"}}",
+  "db": {
+   "row_id": 105,
+   "id": "",
+   "model": "wan2.7-image",
+   "client_model": "wan2.7-image",
+   "upstream_model": "",
+   "account_name": "",
+   "status": 400,
+   "duration_ms": 0,
+   "attempts": 1,
+   "error": "模型 'wan2.7-image' 是图片生成模型，请使用 POST /v1/images/generations",
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {}
+  }
+ },
+ "qwen-image-2.0_generation": {
+  "http": 200,
+  "sec": 7.47,
+  "request": {
+   "model": "qwen-image-2.0",
+   "prompt": "一只戴红色围巾的橘猫坐在窗台上，Q版可爱卡通插画，纯色背景",
+   "n": 1,
+   "size": "1024x1024"
+  },
+  "top_keys": [
+   "created",
+   "data",
+   "output_format"
+  ],
+  "created": 1798271085,
+  "usage": null,
+  "error": null,
+  "data_len": 1,
+  "data0_keys": [
+   "b64_json"
+  ],
+  "b64_len": 1690284,
+  "b64_head": "iVBORw0KGgoAAAANSUhEUgAA",
+  "revised_prompt": "",
+  "db": {
+   "row_id": 106,
+   "id": "b7b57c9e-7e83-43d8-b49b-bab3e06b0708",
+   "model": "qwen-image-2.0",
+   "client_model": "qwen-image-2.0",
+   "upstream_model": "qwen-image-2.0",
+   "account_name": "TokenRhythm",
+   "status": 200,
+   "duration_ms": 7433,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "images_generations",
+   "upstream_protocol": "images_generations",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-e29822ce7a5c"
+   }
+  }
+ },
+ "wan2.7-image_generation": {
+  "http": 200,
+  "sec": 15.62,
+  "request": {
+   "model": "wan2.7-image",
+   "prompt": "一只戴红色围巾的橘猫坐在窗台上，Q版可爱卡通插画，纯色背景",
+   "n": 1,
+   "size": "1024x1024"
+  },
+  "top_keys": [
+   "created",
+   "data",
+   "output_format"
+  ],
+  "created": 1798271101,
+  "usage": null,
+  "error": null,
+  "data_len": 1,
+  "data0_keys": [
+   "b64_json"
+  ],
+  "b64_len": 2225276,
+  "b64_head": "iVBORw0KGgoAAAANSUhEUgAA",
+  "revised_prompt": "",
+  "db": {
+   "row_id": 107,
+   "id": "a77a62f3-4b42-4648-84af-2710425c9d71",
+   "model": "wan2.7-image",
+   "client_model": "wan2.7-image",
+   "upstream_model": "wan2.7-image",
+   "account_name": "TokenRhythm",
+   "status": 200,
+   "duration_ms": 15560,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "images_generations",
+   "upstream_protocol": "images_generations",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-e29822ce7a5c"
+   }
+  }
+ },
+ "qwen-image-2.0_edits_probe": {
+  "http": 400,
+  "sec": 0.02,
+  "body": "{\"error\":{\"message\":\"图片编辑需要 1 到 16 张参考图\",\"type\":\"invalid_request_error\"}}",
+  "db": {
+   "row_id": 108,
+   "id": "",
+   "model": "qwen-image-2.0",
+   "client_model": "qwen-image-2.0",
+   "upstream_model": "",
+   "account_name": "",
+   "status": 400,
+   "duration_ms": 0,
+   "attempts": 1,
+   "error": "图片编辑需要 1 到 16 张参考图",
+   "client_protocol": "images_edits",
+   "upstream_protocol": "",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {}
+  }
+ },
+ "wan2.7-image_edits_probe": {
+  "http": 400,
+  "sec": 0.01,
+  "body": "{\"error\":{\"message\":\"图片编辑需要 1 到 16 张参考图\",\"type\":\"invalid_request_error\"}}",
+  "db": {
+   "row_id": 109,
+   "id": "",
+   "model": "wan2.7-image",
+   "client_model": "wan2.7-image",
+   "upstream_model": "",
+   "account_name": "",
+   "status": 400,
+   "duration_ms": 1,
+   "attempts": 1,
+   "error": "图片编辑需要 1 到 16 张参考图",
+   "client_protocol": "images_edits",
+   "upstream_protocol": "",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {}
+  }
+ }
+}

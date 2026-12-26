@@ -1,0 +1,210 @@
+{
+ "decision_systemone": {
+  "http": 200,
+  "sec": 0.62,
+  "response": {
+   "answers": {
+    "action": {
+     "choice": "stop",
+     "confidence": 0.9938856363296509,
+     "probabilities": {
+      "go": 0.00305713783018291,
+      "stop": 0.9969428181648254
+     },
+     "type": "choice"
+    },
+    "stop": {
+     "noul": 0.9895584583282471,
+     "type": "noul"
+    }
+   },
+   "extensions": {
+    "backend": "neohorse-vllm-experimental",
+    "batch_stats": {},
+    "confidence_source": "local_delivery_formula_not_verified_as_typesafe_equivalent",
+    "decision_seconds": 0.08297920413315296,
+    "input_tokens_definition": "reference_packed_encoding",
+    "output_tokens_definition": "serialized_answers_local_tokenizer_not_generated_tokens",
+    "probability_source": "pointer_head",
+    "question_execution": "native_vllm_async_scheduler"
+   },
+   "model": "NeoHorse-Jev-4B",
+   "usage": {
+    "input_tokens": 41,
+    "output_tokens": 123
+   }
+  },
+  "db": {
+   "row_id": 99,
+   "id": "921a4a07-0a5d-4810-b897-080e9bbe8cff",
+   "model": "NeoHorse-Jev-4B",
+   "client_model": "NeoHorse-Jev-4B",
+   "upstream_model": "NeoHorse-Jev-4B",
+   "account_name": "TokenRhythm",
+   "status": 200,
+   "duration_ms": 551,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "systemone",
+   "upstream_protocol": "systemone",
+   "is_stream": 0,
+   "prompt_tokens": 41,
+   "completion_tokens": 123,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-e29822ce7a5c"
+   }
+  }
+ },
+ "decision_via_chat_rejected": {
+  "http": 400,
+  "sec": 0.0,
+  "body": "{\"error\":{\"code\":\"decision_endpoint_required\",\"message\":\"模型 'NeoHorse-Jev-4B' 是决策模型，请使用 POST /v1/decisions 或 POST /v1/systemone\",\"type\":\"invalid_request_error\"}}",
+  "db": {
+   "row_id": 100,
+   "id": "",
+   "model": "NeoHorse-Jev-4B",
+   "client_model": "NeoHorse-Jev-4B",
+   "upstream_model": "",
+   "account_name": "",
+   "status": 400,
+   "duration_ms": 0,
+   "attempts": 1,
+   "error": "模型 'NeoHorse-Jev-4B' 是决策模型，请使用 POST /v1/decisions 或 POST /v1/systemone",
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {}
+  }
+ },
+ "embeddings_single": {
+  "http": 200,
+  "sec": 0.42,
+  "object": "list",
+  "model": "bge-m3",
+  "n": 1,
+  "dims": [
+   1024
+  ],
+  "dtype": "float",
+  "usage": {
+   "prompt_tokens": 6,
+   "total_tokens": 6
+  },
+  "first_values": [
+   -0.012664794921875,
+   0.0221405029296875,
+   -0.03668212890625
+  ],
+  "db": {
+   "row_id": 101,
+   "id": "d16d900b-d8f6-4afb-90c8-9f59fcfc51e2",
+   "model": "bge-m3",
+   "client_model": "bge-m3",
+   "upstream_model": "bge-m3",
+   "account_name": "TokenRhythm",
+   "status": 200,
+   "duration_ms": 398,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "embeddings",
+   "upstream_protocol": "embeddings",
+   "is_stream": 0,
+   "prompt_tokens": 6,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-e29822ce7a5c"
+   }
+  }
+ },
+ "embeddings_batch": {
+  "http": 200,
+  "sec": 0.72,
+  "object": "list",
+  "model": "bge-m3",
+  "n": 2,
+  "dims": [
+   1024,
+   1024
+  ],
+  "dtype": "float",
+  "usage": {
+   "prompt_tokens": 10,
+   "total_tokens": 10
+  },
+  "first_values": [
+   -0.017578125,
+   0.045806884765625,
+   -0.049468994140625
+  ],
+  "db": {
+   "row_id": 102,
+   "id": "c27602ca-e655-4952-bd1f-0cedac3f8af9",
+   "model": "bge-m3",
+   "client_model": "bge-m3",
+   "upstream_model": "bge-m3",
+   "account_name": "TokenRhythm",
+   "status": 200,
+   "duration_ms": 704,
+   "attempts": 1,
+   "error": null,
+   "client_protocol": "embeddings",
+   "upstream_protocol": "embeddings",
+   "is_stream": 0,
+   "prompt_tokens": 10,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {
+    "scope": "",
+    "strategy": "rotate",
+    "sticky": "session",
+    "stickyHit": false,
+    "sessionSource": "content-hash",
+    "picked": "custom-acct-e29822ce7a5c"
+   }
+  }
+ },
+ "embeddings_via_chat_rejected": {
+  "http": 400,
+  "sec": 0.04,
+  "body": "{\"error\":{\"code\":\"embedding_endpoint_required\",\"message\":\"模型 'bge-m3' 是嵌入模型，请使用 POST /v1/embeddings\",\"type\":\"invalid_request_error\"}}",
+  "db": {
+   "row_id": 103,
+   "id": "",
+   "model": "bge-m3",
+   "client_model": "bge-m3",
+   "upstream_model": "",
+   "account_name": "",
+   "status": 400,
+   "duration_ms": 1,
+   "attempts": 1,
+   "error": "模型 'bge-m3' 是嵌入模型，请使用 POST /v1/embeddings",
+   "client_protocol": "chat_completions",
+   "upstream_protocol": "",
+   "is_stream": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "reasoning_tokens": 0,
+   "credit": null,
+   "route": {}
+  }
+ }
+}

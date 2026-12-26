@@ -1,0 +1,1672 @@
+{
+ "deepseek-v4.1-flash-eco": {
+  "model": "deepseek-v4.1-flash-eco",
+  "nonstream": {
+   "http": 200,
+   "sec": 1.84,
+   "model": "deepseek-v4.1-flash-eco",
+   "id": "chatcmpl-od-ebf366a788d545cbb0e84ec9f3a3e296",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 98,
+   "reasoning_head": "WeWe need answer only OK need answer only OK. Need. Need com",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 14,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12
+    },
+    "prompt_tokens": 41,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 55
+   },
+   "error": null,
+   "db": {
+    "row_id": 51,
+    "id": "2f7c9f90-597d-432a-b7f5-b219c53488a4",
+    "model": "deepseek-v4.1-flash-eco",
+    "client_model": "deepseek-v4.1-flash-eco",
+    "upstream_model": "deepseek-v4.1-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 1774,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 41,
+    "completion_tokens": 14,
+    "reasoning_tokens": 12,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "a29758043a44245ff68bf05ab78d739b33ba2fa18455d516970b9fe46fe7609c",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 2.51,
+   "done": true,
+   "finish": "stop",
+   "data_events": 31,
+   "content": "12345",
+   "reasoning_len": 397,
+   "raw_head": null,
+   "db": {
+    "row_id": 52,
+    "id": "cdaeaa38-2f56-4d4f-b612-f0a72008b251",
+    "model": "deepseek-v4.1-flash-eco",
+    "client_model": "deepseek-v4.1-flash-eco",
+    "upstream_model": "deepseek-v4.1-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 2481,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 48,
+    "completion_tokens": 132,
+    "reasoning_tokens": 129,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "eb54441845840839f63a267335c5937ed42859a900535c4fdfebf28a34f713ea",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 2.14,
+   "model": "deepseek-v4.1-flash-eco",
+   "id": "chatcmpl-od-6692503f54db40db8096ba27567bf59a",
+   "finish": "tool_calls",
+   "content": "",
+   "reasoning_len": 100,
+   "reasoning_head": "TheThe user wants me to call get user wants me to call get_w",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\": \"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "call_00_vl1q649ebi5w60y1cel5vwsh",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 51,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12
+    },
+    "prompt_tokens": 300,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 256,
+     "cached_tokens": 256
+    },
+    "total_tokens": 351
+   },
+   "error": null,
+   "db": {
+    "row_id": 53,
+    "id": "846584a7-2b97-445e-943e-09b6d7f6fea3",
+    "model": "deepseek-v4.1-flash-eco",
+    "client_model": "deepseek-v4.1-flash-eco",
+    "upstream_model": "deepseek-v4.1-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 2119,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 300,
+    "completion_tokens": 51,
+    "reasoning_tokens": 12,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "cee9c3a59fc9f4acb0325913e8977ca663bb66d9a107c7e338764fcfab250d1c",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 1.87,
+   "model": "deepseek-v4.1-flash-eco",
+   "id": "chatcmpl-od-713166ec05ab4bcd9ef5af1d290e6e30",
+   "finish": "stop",
+   "content": "小明",
+   "reasoning_len": 70,
+   "reasoning_head": "我们需要我们需要回答只回答只回答名字。用户之前回答名字。用户之前说说叫叫小明。小明。需只需只回答名字。回答回答名字。回答",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 23,
+    "completion_tokens_details": {
+     "reasoning_tokens": 21
+    },
+    "prompt_tokens": 54,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 77
+   },
+   "error": null,
+   "db": {
+    "row_id": 54,
+    "id": "a4081d98-e235-4327-95fa-2793441a4ca5",
+    "model": "deepseek-v4.1-flash-eco",
+    "client_model": "deepseek-v4.1-flash-eco",
+    "upstream_model": "deepseek-v4.1-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 1843,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 54,
+    "completion_tokens": 23,
+    "reasoning_tokens": 21,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "caf2b30f7ca85b3e4e24927369cff63c4ad41d07265df9c40bf1c117456865fd",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": true,
+   "reasoning_tokens": 12
+  }
+ },
+ "kimi-k3.2-flash": {
+  "model": "kimi-k3.2-flash",
+  "nonstream": {
+   "http": 200,
+   "sec": 2.31,
+   "model": "kimi-k3.2-flash",
+   "id": "chatcmpl-od-9673f5048cf14df8ba51d58daf1e9376",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 74,
+   "reasoning_head": "TheThe user wants me to reply only \"OK\". user wants me to re",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 27,
+    "completion_tokens_details": {
+     "reasoning_tokens": 11
+    },
+    "prompt_tokens": 101,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 128
+   },
+   "error": null,
+   "db": {
+    "row_id": 55,
+    "id": "4f83b982-b46c-4b78-9c22-4ab45b1f31d5",
+    "model": "kimi-k3.2-flash",
+    "client_model": "kimi-k3.2-flash",
+    "upstream_model": "kimi-k3.2-flash",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 2288,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 101,
+    "completion_tokens": 27,
+    "reasoning_tokens": 11,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "266602e083486748c380834f4aef512cc15bf0783fc29aeddc7fb13f738d22a9",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 2.42,
+   "done": true,
+   "finish": "stop",
+   "data_events": 4,
+   "content": "1\n2\n3\n4\n5",
+   "reasoning_len": 21,
+   "raw_head": null,
+   "db": {
+    "row_id": 56,
+    "id": "3e327393-c374-4bcb-8cef-4464cc40f811",
+    "model": "kimi-k3.2-flash",
+    "client_model": "kimi-k3.2-flash",
+    "upstream_model": "kimi-k3.2-flash",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 2384,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 108,
+    "completion_tokens": 40,
+    "reasoning_tokens": 16,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "50c5c2d8c46f5987a5f3af7d0285ae91de160e68c759187994fe2e17e09e7664",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 6.53,
+   "model": "kimi-k3.2-flash",
+   "id": "chatcmpl-od-ccd4e27303f34070858bad9f36e9811e",
+   "finish": "tool_calls",
+   "content": "",
+   "reasoning_len": 206,
+   "reasoning_head": "TheThe user is asking me to call `get_weather` for Beijing a",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\":\"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "tool_axcooM3gA8YMKhYo4nTYzJuQ",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 77,
+    "completion_tokens_details": {
+     "reasoning_tokens": 25
+    },
+    "prompt_tokens": 179,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 256
+   },
+   "error": null,
+   "db": {
+    "row_id": 57,
+    "id": "11af8132-5376-4bd1-82d8-cc2e6812419a",
+    "model": "kimi-k3.2-flash",
+    "client_model": "kimi-k3.2-flash",
+    "upstream_model": "kimi-k3.2-flash",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 6483,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 179,
+    "completion_tokens": 77,
+    "reasoning_tokens": 25,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "a65c686430144d2abddd0f4f481e888843ffa2ed134211a13379967d7221ebbe",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 3.81,
+   "model": "kimi-k3.2-flash",
+   "id": "chatcmpl-od-1a50e770f4454203963ab43be11c80c4",
+   "finish": "stop",
+   "content": "小明",
+   "reasoning_len": 42,
+   "reasoning_head": "用户用户问刚才说的名字，只回答名字。回答问刚才说的名字，只回答名字。回答小明。小明。",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 30,
+    "completion_tokens_details": {
+     "reasoning_tokens": 14
+    },
+    "prompt_tokens": 142,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 172
+   },
+   "error": null,
+   "db": {
+    "row_id": 58,
+    "id": "9d518043-ec55-4fc9-837a-4978972b91a0",
+    "model": "kimi-k3.2-flash",
+    "client_model": "kimi-k3.2-flash",
+    "upstream_model": "kimi-k3.2-flash",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 3778,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 142,
+    "completion_tokens": 30,
+    "reasoning_tokens": 14,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "2006e540c01f1d572ec46d2f30cae5e3067dc114f3c7a87ecac45e298221abd7",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": true,
+   "reasoning_tokens": 11
+  }
+ },
+ "kimi-k3.2-flash-eco": {
+  "model": "kimi-k3.2-flash-eco",
+  "nonstream": {
+   "http": 200,
+   "sec": 1.82,
+   "model": "kimi-k3.2-flash-eco",
+   "id": "chatcmpl-od-268cbeb27e6940359b0c6e38096546fd",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 90,
+   "reasoning_head": "WeWe need answer only OK. Need ensure no extra. need answer ",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 28,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12
+    },
+    "prompt_tokens": 118,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 146
+   },
+   "error": null,
+   "db": {
+    "row_id": 59,
+    "id": "7ccc2b7d-597d-4691-b5ea-6f0390339c07",
+    "model": "kimi-k3.2-flash-eco",
+    "client_model": "kimi-k3.2-flash-eco",
+    "upstream_model": "kimi-k3.2-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 1790,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 118,
+    "completion_tokens": 28,
+    "reasoning_tokens": 12,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "a2ee061dab8beb89e65b0c242113883edcc2da78d40ee54e24d147fa71fe953e",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 2.72,
+   "done": true,
+   "finish": "stop",
+   "data_events": 6,
+   "content": "1 2 3 4 5",
+   "reasoning_len": 30,
+   "raw_head": null,
+   "db": {
+    "row_id": 60,
+    "id": "3073d069-42c4-41e2-b605-a905089a7675",
+    "model": "kimi-k3.2-flash-eco",
+    "client_model": "kimi-k3.2-flash-eco",
+    "upstream_model": "kimi-k3.2-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 2702,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 125,
+    "completion_tokens": 46,
+    "reasoning_tokens": 22,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "c37daa7af5bd41a86061231efdf22b7c9c3d1217a1bf38a296df54f0c738798f",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 2.0,
+   "model": "kimi-k3.2-flash-eco",
+   "id": "chatcmpl-od-2b5fbcc418b146e4af8abdf62450549f",
+   "finish": "tool_calls",
+   "content": "",
+   "reasoning_len": 84,
+   "reasoning_head": "用户用户要求调用 get_weather 查询北京天气，不要直接回答。直接调用工具要求调用 get_weather 查询",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\":\"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "get_weather_0_9d5e56a6",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 73,
+    "completion_tokens_details": {
+     "reasoning_tokens": 21
+    },
+    "prompt_tokens": 196,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 269
+   },
+   "error": null,
+   "db": {
+    "row_id": 61,
+    "id": "9b153a70-0ceb-41cf-9ebd-2e49c6c36a0c",
+    "model": "kimi-k3.2-flash-eco",
+    "client_model": "kimi-k3.2-flash-eco",
+    "upstream_model": "kimi-k3.2-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 1969,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 196,
+    "completion_tokens": 73,
+    "reasoning_tokens": 21,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "bc60a29f678af8127b252ca5dbce0a5c1d860b3ffc03f1d1afadc462f686eb02",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 1.98,
+   "model": "kimi-k3.2-flash-eco",
+   "id": "chatcmpl-od-ec4ae1dced8d49768044f66c9db4e6a2",
+   "finish": "stop",
+   "content": "小明",
+   "reasoning_len": 70,
+   "reasoning_head": "用户用户刚才说他叫小明，现在问刚才刚才说他叫小明，现在问刚才说什么名字，只回答名字。直接答\"小明\"。说什么名字，只回答名",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 38,
+    "completion_tokens_details": {
+     "reasoning_tokens": 22
+    },
+    "prompt_tokens": 159,
+    "prompt_tokens_details": {
+     "cached_read_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 197
+   },
+   "error": null,
+   "db": {
+    "row_id": 62,
+    "id": "951aafb2-ccd7-4021-a240-1a43fa2644b3",
+    "model": "kimi-k3.2-flash-eco",
+    "client_model": "kimi-k3.2-flash-eco",
+    "upstream_model": "kimi-k3.2-flash-eco",
+    "account_name": "OpenDesign Go",
+    "status": 200,
+    "duration_ms": 1930,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 159,
+    "completion_tokens": 38,
+    "reasoning_tokens": 22,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "3ea652e23b4f96d4ecec9657d48ccf8c1a7bae78298800d433154b7de3895aa1",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-c5d40c45dd4a"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": true,
+   "reasoning_tokens": 12
+  }
+ },
+ "neohorse-1.6-flash": {
+  "model": "neohorse-1.6-flash",
+  "nonstream": {
+   "http": 200,
+   "sec": 26.75,
+   "model": "neohorse-1.6-flash",
+   "id": "5c713545-9b17-436e-bfca-993cc71a4d31",
+   "finish": "stop",
+   "content": "\n\nOK",
+   "reasoning_len": 28,
+   "reasoning_head": "用户要求只回复 OK。这是一个简单的指令，我需要遵守。\n",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 18,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15
+    },
+    "prompt_tokens": 63,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 81
+   },
+   "error": null,
+   "db": {
+    "row_id": 63,
+    "id": "ea25ff53-2a0b-4228-a947-267c8526b1d0",
+    "model": "neohorse-1.6-flash",
+    "client_model": "neohorse-1.6-flash",
+    "upstream_model": "neohorse-1.6-flash",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 26729,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 63,
+    "completion_tokens": 18,
+    "reasoning_tokens": 15,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "403e62e5171f122602778cb8e6b99b1fc5e18e129104ff644b957f3355691d9a",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 1.1,
+   "done": true,
+   "finish": "stop",
+   "data_events": 12,
+   "content": "\n\n12345",
+   "reasoning_len": 108,
+   "raw_head": null,
+   "db": {
+    "row_id": 64,
+    "id": "09465bf2-d02a-4a3e-9bd5-d8c373a06df5",
+    "model": "neohorse-1.6-flash",
+    "client_model": "neohorse-1.6-flash",
+    "upstream_model": "neohorse-1.6-flash",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 1068,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 70,
+    "completion_tokens": 85,
+    "reasoning_tokens": 78,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "032ba894a74383bb4f72a4c1bcb85f10c787aa6429d4996163477095e87e588f",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 0.84,
+   "model": "neohorse-1.6-flash",
+   "id": "6063eb87-3243-4f7b-8e30-3dfd80ff9a74",
+   "finish": "tool_calls",
+   "content": "\n\n",
+   "reasoning_len": 48,
+   "reasoning_head": "用户要求我调用 get_weather 工具查询北京的天气，不要直接回答。我需要调用这个工具。\n",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\": \"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "call_78ed49ca9ee04b42931cda9a",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+     "reasoning_tokens": 23
+    },
+    "prompt_tokens": 326,
+    "prompt_tokens_details": {
+     "cached_tokens": 64
+    },
+    "total_tokens": 376
+   },
+   "error": null,
+   "db": {
+    "row_id": 65,
+    "id": "489d88ca-1d9a-4059-b2b7-645b7d195f8d",
+    "model": "neohorse-1.6-flash",
+    "client_model": "neohorse-1.6-flash",
+    "upstream_model": "neohorse-1.6-flash",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 793,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 326,
+    "completion_tokens": 50,
+    "reasoning_tokens": 23,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "b0fb6a338b6fa0059e2911a052c81ef127cf9f3f79f0233602f15055e4080eb8",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 1.08,
+   "model": "neohorse-1.6-flash",
+   "id": "38d0a194-8eb5-4af4-877b-204664119ed1",
+   "finish": "stop",
+   "content": "\n\n小明",
+   "reasoning_len": 200,
+   "reasoning_head": "We need to answer user's request: \"我刚才说我叫什么名字？只回答名字。\" In sam",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 64,
+    "completion_tokens_details": {
+     "reasoning_tokens": 61
+    },
+    "prompt_tokens": 87,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 151
+   },
+   "error": null,
+   "db": {
+    "row_id": 66,
+    "id": "2827f5b8-d51b-4374-bb25-a006bbda23c6",
+    "model": "neohorse-1.6-flash",
+    "client_model": "neohorse-1.6-flash",
+    "upstream_model": "neohorse-1.6-flash",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 1060,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 87,
+    "completion_tokens": 64,
+    "reasoning_tokens": 61,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "c745df21c6d7e1492ec4709322500cb1a51be56e4a51d2f7ebc44df2e8d58b97",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": true,
+   "reasoning_tokens": 15
+  }
+ },
+ "tr-ds-4.1-1214": {
+  "model": "tr-ds-4.1-1214",
+  "nonstream": {
+   "http": 200,
+   "sec": 0.9,
+   "model": "tr-ds-4.1-1214",
+   "id": "021798270614725034d021d1c7434dbb2c855dd0aef562fd7a046",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 23,
+   "reasoning_head": "We need answer only OK.",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 8,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6
+    },
+    "prompt_tokens": 41,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 49
+   },
+   "error": null,
+   "db": {
+    "row_id": 67,
+    "id": "37e562b7-15af-4a1d-a990-1dfffed31e0b",
+    "model": "tr-ds-4.1-1214",
+    "client_model": "tr-ds-4.1-1214",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 864,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 41,
+    "completion_tokens": 8,
+    "reasoning_tokens": 6,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "e5d041cb46aa1f260fb09d6ad3ab3055da009dbea2a882331248467ffa25caa2",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 1.6,
+   "done": true,
+   "finish": "stop",
+   "data_events": 16,
+   "content": "12345",
+   "reasoning_len": 213,
+   "raw_head": null,
+   "db": {
+    "row_id": 68,
+    "id": "f7b069c1-31d2-466b-ad19-c6258402a602",
+    "model": "tr-ds-4.1-1214",
+    "client_model": "tr-ds-4.1-1214",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 1574,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 48,
+    "completion_tokens": 145,
+    "reasoning_tokens": 142,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "583721c6781bc179e66a5f92d1544f70286843df468991adcf6e528f895b3db9",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 0.95,
+   "model": "tr-ds-4.1-1214",
+   "id": "021798270617931c5962d2ff0c11c118c6b5d934e5fbaa1af9414",
+   "finish": "tool_calls",
+   "content": "",
+   "reasoning_len": 73,
+   "reasoning_head": "The user asks me to call get_weather for Beijing. I should c",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\": \"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "call_00_g41373vapiiyzg38okrhi6j1",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 57,
+    "completion_tokens_details": {
+     "reasoning_tokens": 18
+    },
+    "prompt_tokens": 300,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 357
+   },
+   "error": null,
+   "db": {
+    "row_id": 69,
+    "id": "d35503d8-c8f1-479b-a0b4-2ba7cb1c1505",
+    "model": "tr-ds-4.1-1214",
+    "client_model": "tr-ds-4.1-1214",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 929,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 300,
+    "completion_tokens": 57,
+    "reasoning_tokens": 18,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "3b0d924472b09b72cdf35f130f307b163eab4cf343f58cdb3169d67baa8faae6",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 1.02,
+   "model": "tr-ds-4.1-1214",
+   "id": "0217982706192144f460b4bf651d7f47e0086eafd8c8f0eebb8b1",
+   "finish": "stop",
+   "content": "小明",
+   "reasoning_len": 36,
+   "reasoning_head": "我们需要回答只回答名字。用户问刚才说叫什么名字？只回答名字。答案：小明。",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 23,
+    "completion_tokens_details": {
+     "reasoning_tokens": 21
+    },
+    "prompt_tokens": 54,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 77
+   },
+   "error": null,
+   "db": {
+    "row_id": 70,
+    "id": "388922b1-fb98-49ee-ac18-e8fad5aea651",
+    "model": "tr-ds-4.1-1214",
+    "client_model": "tr-ds-4.1-1214",
+    "upstream_model": "deepseek-v4.1-flash-1214",
+    "account_name": "TokenRhythm",
+    "status": 200,
+    "duration_ms": 971,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 54,
+    "completion_tokens": 23,
+    "reasoning_tokens": 21,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "74701f120fe85f242f87a0b7d7a9f2c9f691e5bc1a37aef783e94810e6ec39ec",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-e29822ce7a5c"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": true,
+   "reasoning_tokens": 6
+  }
+ },
+ "agnes-3.0-flash": {
+  "model": "agnes-3.0-flash",
+  "nonstream": {
+   "http": 200,
+   "sec": 0.61,
+   "model": "agnes-3.0-flash",
+   "id": "e6fb80aeac3c44d78eac6dfa0fbb722b",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 0,
+   "reasoning_head": "",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 2,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 87,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 89
+   },
+   "error": null,
+   "db": {
+    "row_id": 85,
+    "id": "61237889-68cb-422b-ac22-6df4f5759921",
+    "model": "agnes-3.0-flash",
+    "client_model": "agnes-3.0-flash",
+    "upstream_model": "agnes-3.0-flash",
+    "account_name": "Agnes AI International",
+    "status": 200,
+    "duration_ms": 530,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 87,
+    "completion_tokens": 2,
+    "reasoning_tokens": 0,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "2b3bbf3034b369517b86806fbfeb3bda72ba308aa82757bb007933c715d4b8b8",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-dae064796909"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 0.78,
+   "done": true,
+   "finish": "stop",
+   "data_events": 6,
+   "content": "1\n2\n3\n4\n5",
+   "reasoning_len": 0,
+   "raw_head": null,
+   "db": {
+    "row_id": 86,
+    "id": "cd74996a-d95b-4236-ae21-8d13c209477a",
+    "model": "agnes-3.0-flash",
+    "client_model": "agnes-3.0-flash",
+    "upstream_model": "agnes-3.0-flash",
+    "account_name": "Agnes AI International",
+    "status": 200,
+    "duration_ms": 752,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 94,
+    "completion_tokens": 10,
+    "reasoning_tokens": 0,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "ef339bb6ff322318f9e98f25156ce0b1ad10bff427b8c3658d486449fae6c6a8",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-dae064796909"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 0.54,
+   "model": "agnes-3.0-flash",
+   "id": "db4d0eddc1354b378e064c2d0bab42e3",
+   "finish": "tool_calls",
+   "content": "",
+   "reasoning_len": 0,
+   "reasoning_head": "",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\": \"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "call_09efed2827604dcaa1d25e0f",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 26,
+    "prompt_tokens": 279,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 305
+   },
+   "error": null,
+   "db": {
+    "row_id": 87,
+    "id": "d8fa72ff-3495-4c0e-91dc-2f1e3fe2faf5",
+    "model": "agnes-3.0-flash",
+    "client_model": "agnes-3.0-flash",
+    "upstream_model": "agnes-3.0-flash",
+    "account_name": "Agnes AI International",
+    "status": 200,
+    "duration_ms": 532,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 279,
+    "completion_tokens": 26,
+    "reasoning_tokens": 0,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "a859334afbafa9ac0618596283d6d2c19d44a67883e83240fbdce0755289d7e9",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-dae064796909"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 0.5,
+   "model": "agnes-3.0-flash",
+   "id": "9e38722ed9624f64a0a9145f17d51c96",
+   "finish": "stop",
+   "content": "小明",
+   "reasoning_len": 0,
+   "reasoning_head": "",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 2,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 105,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 107
+   },
+   "error": null,
+   "db": {
+    "row_id": 88,
+    "id": "68cfe9e5-2ad6-404a-8cb3-504b86cd8dfe",
+    "model": "agnes-3.0-flash",
+    "client_model": "agnes-3.0-flash",
+    "upstream_model": "agnes-3.0-flash",
+    "account_name": "Agnes AI International",
+    "status": 200,
+    "duration_ms": 477,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 105,
+    "completion_tokens": 2,
+    "reasoning_tokens": 0,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "0439b515a90fdf965b9bce2a0f612ec40dd7b9c698d5188317228f338f404561",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-dae064796909"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": false,
+   "reasoning_tokens": 0
+  }
+ },
+ "mimo-v2.6-flash": {
+  "model": "mimo-v2.6-flash",
+  "nonstream": {
+   "http": 200,
+   "sec": 1.24,
+   "model": "mimo-v2.6-flash",
+   "id": "4bacdf0a-6b25-4341-a3ad-800bd64c0407_2srmzpg8f2zyqfrm68_c26d07b05c974961b5523cf2863f1bf8",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 62,
+   "reasoning_head": "The user is asking me to reply only with \"OK\" as a basic tes",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 21,
+    "completion_tokens_details": {
+     "reasoning_tokens": 18
+    },
+    "prompt_tokens": 18,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 39
+   },
+   "error": null,
+   "db": {
+    "row_id": 75,
+    "id": "cd341e7f-4c0f-4938-a7dd-b4e2fcb35186",
+    "model": "mimo-v2.6-flash",
+    "client_model": "mimo-v2.6-flash",
+    "upstream_model": "mimo-v2.6-flash",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 1235,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 18,
+    "completion_tokens": 21,
+    "reasoning_tokens": 18,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "fd24c8fb23ed0e3b9d9cc23ca6bcf5a166922a56be8d90a25a3e3322548c5d66",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 1.8,
+   "done": true,
+   "finish": "stop",
+   "data_events": 8,
+   "content": "1\n2\n3\n4\n5",
+   "reasoning_len": 71,
+   "raw_head": null,
+   "db": {
+    "row_id": 76,
+    "id": "cc7ef5a8-eefa-452f-a332-77ea8a2ffc0a",
+    "model": "mimo-v2.6-flash",
+    "client_model": "mimo-v2.6-flash",
+    "upstream_model": "mimo-v2.6-flash",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 1774,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 25,
+    "completion_tokens": 31,
+    "reasoning_tokens": 20,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "7f25e3f9078d06d0d58355f18046dedd2ad49e84656fe9e702f1509f0ccf2efb",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 1.53,
+   "model": "mimo-v2.6-flash",
+   "id": "61f10aef-06fa-42ab-99c6-28d1d5dd93e5_2y39r8g8f305mfn1ts_9b05523ed14f42cfa6f9e987ded479fb",
+   "finish": "tool_calls",
+   "content": "",
+   "reasoning_len": 41,
+   "reasoning_head": "用户要求调用 get_weather 查询北京天气。这是直接指令，我需要调用工具。",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\": \"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "call_002b05f7d1304ff9b31a5ae0",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 40,
+    "completion_tokens_details": {
+     "reasoning_tokens": 21
+    },
+    "prompt_tokens": 91,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 131
+   },
+   "error": null,
+   "db": {
+    "row_id": 77,
+    "id": "4d17db6e-ecb3-4c2a-992a-62e6a305e551",
+    "model": "mimo-v2.6-flash",
+    "client_model": "mimo-v2.6-flash",
+    "upstream_model": "mimo-v2.6-flash",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 1524,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 91,
+    "completion_tokens": 40,
+    "reasoning_tokens": 21,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "a7f9297fbc09d6b257c2a80f59ce79cdfec2a785c467783ca922a20378326d12",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 0.89,
+   "model": "mimo-v2.6-flash",
+   "id": "8cb7a81b-24c6-43b8-826a-dfbc85b9b588_2srxf8g8f3097yoxz5_240efe096e1c471d9d5f88c632b022b0",
+   "finish": "stop",
+   "content": "小明。",
+   "reasoning_len": 3,
+   "reasoning_head": "小明。",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 9,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4
+    },
+    "prompt_tokens": 41,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 50
+   },
+   "error": null,
+   "db": {
+    "row_id": 78,
+    "id": "ad01892c-f9a9-4dea-b10f-1ff4dcd23191",
+    "model": "mimo-v2.6-flash",
+    "client_model": "mimo-v2.6-flash",
+    "upstream_model": "mimo-v2.6-flash",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 867,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 41,
+    "completion_tokens": 9,
+    "reasoning_tokens": 4,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "bdab926883049cc339350c55f4525c90c5c9d77bf711878e91200ba61fa504f8",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": true,
+   "reasoning_tokens": 18
+  }
+ },
+ "mimo-v2.6-pro": {
+  "model": "mimo-v2.6-pro",
+  "nonstream": {
+   "http": 200,
+   "sec": 0.97,
+   "model": "mimo-v2.6-pro",
+   "id": "5b084a4d-0242-4d94-850a-aef08848e05f_2xzqs5g8f30bl43zsw_afca9163d60846819ec4585e9a06ad51",
+   "finish": "stop",
+   "content": "OK",
+   "reasoning_len": 58,
+   "reasoning_head": "The user is asking me to reply only \"OK\" for a basic test.",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 20,
+    "completion_tokens_details": {
+     "reasoning_tokens": 17
+    },
+    "prompt_tokens": 18,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 38
+   },
+   "error": null,
+   "db": {
+    "row_id": 79,
+    "id": "d9dbb90e-07e0-4044-a022-f236607023f2",
+    "model": "mimo-v2.6-pro",
+    "client_model": "mimo-v2.6-pro",
+    "upstream_model": "mimo-v2.6-pro",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 919,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 18,
+    "completion_tokens": 20,
+    "reasoning_tokens": 17,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "44084468ee1ab9314ba5dd6dd59e24096d7f68b8746a1f2f7edbbf2c4e074b82",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "sse": {
+   "http": 200,
+   "sec": 0.84,
+   "done": true,
+   "finish": "stop",
+   "data_events": 6,
+   "content": "1\n2\n3\n4\n5",
+   "reasoning_len": 68,
+   "raw_head": null,
+   "db": {
+    "row_id": 80,
+    "id": "311c4cd3-5aec-40fc-a69b-58ea0ea3a553",
+    "model": "mimo-v2.6-pro",
+    "client_model": "mimo-v2.6-pro",
+    "upstream_model": "mimo-v2.6-pro",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 811,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 1,
+    "prompt_tokens": 25,
+    "completion_tokens": 31,
+    "reasoning_tokens": 21,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "9ca50f090d050b1e15a6427648ac3452200883849d87239fb652a9b6d3adda7d",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "tool": {
+   "http": 200,
+   "sec": 1.02,
+   "model": "mimo-v2.6-pro",
+   "id": "chatcmpl-ec9bf68b-e587-9aac-8dc6-29ea59e2e84c",
+   "finish": "tool_calls",
+   "content": "",
+   "reasoning_len": 50,
+   "reasoning_head": "The user wants me to call get_weather for Beijing.",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"city\": \"北京\"}",
+      "name": "get_weather"
+     },
+     "id": "call_199cccd0db654212aa445966",
+     "type": "function"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 31,
+    "completion_tokens_details": {
+     "reasoning_tokens": 13
+    },
+    "prompt_tokens": 97,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 128
+   },
+   "error": null,
+   "db": {
+    "row_id": 81,
+    "id": "a534f3bb-d242-49bf-84a7-3863375f4ca6",
+    "model": "mimo-v2.6-pro",
+    "client_model": "mimo-v2.6-pro",
+    "upstream_model": "mimo-v2.6-pro",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 973,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 97,
+    "completion_tokens": 31,
+    "reasoning_tokens": 13,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "ecec98b97317ab12e2bcffb1bf7066c56be94a618bf1abc34b65945c16ac6154",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "multiturn": {
+   "http": 200,
+   "sec": 0.9,
+   "model": "mimo-v2.6-pro",
+   "id": "chatcmpl-b8ad8bc7-02b7-9ade-9521-4a1a08fb84bb",
+   "finish": "stop",
+   "content": "小明",
+   "reasoning_len": 87,
+   "reasoning_head": "The user is asking what name they said earlier. They said th",
+   "tool_calls": null,
+   "usage": {
+    "completion_tokens": 28,
+    "completion_tokens_details": {
+     "reasoning_tokens": 25
+    },
+    "prompt_tokens": 41,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 69
+   },
+   "error": null,
+   "db": {
+    "row_id": 82,
+    "id": "a6dfc9f4-1d12-4f8f-aacf-80b52da4356c",
+    "model": "mimo-v2.6-pro",
+    "client_model": "mimo-v2.6-pro",
+    "upstream_model": "mimo-v2.6-pro",
+    "account_name": "Xiaomi MiMo Token Plan",
+    "status": 200,
+    "duration_ms": 877,
+    "attempts": 1,
+    "error": null,
+    "client_protocol": "chat_completions",
+    "upstream_protocol": "chat_completions",
+    "is_stream": 0,
+    "prompt_tokens": 41,
+    "completion_tokens": 28,
+    "reasoning_tokens": 25,
+    "credit": null,
+    "route": {
+     "scope": "",
+     "strategy": "rotate",
+     "sticky": "session",
+     "stickyHit": false,
+     "sessionId": "da0f30c46ff5ea8f88cc4789a114e4a2b8a700536cf515a34481154cb3b1c8ee",
+     "sessionSource": "content-hash",
+     "picked": "custom-acct-70c7f325b4a2"
+    }
+   }
+  },
+  "observations": {
+   "content_empty_in_nonstream": false,
+   "reasoning_content_present": true,
+   "reasoning_tokens": 17
+  }
+ }
+}
