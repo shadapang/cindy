@@ -1,0 +1,43 @@
+{
+ "note": "同会话二次请求上游缓存命中（cached_tokens）证明 x-opencode-session 稳定送达；不同首句会话 sessionId 不同",
+ "open_code": [
+  {
+   "account": "OpenCode Go 1",
+   "sessionId": "b54c727c6afb9b6e54a2c597c22e46e320cda43933626206464c90d77bfcbf74",
+   "second_sessionId": "b54c727c6afb9b6e54a2c597c22e46e320cda43933626206464c90d77bfcbf74",
+   "r1_http": 200,
+   "r2_http": 200,
+   "same_account": true,
+   "r2_stickyHit": true,
+   "prompt_tokens": 2991,
+   "r1_cached": 0,
+   "r2_cached": 2816
+  },
+  {
+   "account": "OpenCode Go 2",
+   "sessionId": "45904457bfdf600914461619c6a863ea28038076ce310c5862111709cd2841e8",
+   "second_sessionId": "45904457bfdf600914461619c6a863ea28038076ce310c5862111709cd2841e8",
+   "r1_http": 200,
+   "r2_http": 200,
+   "same_account": true,
+   "r2_stickyHit": true,
+   "prompt_tokens": 2991,
+   "r1_cached": 0,
+   "r2_cached": 2816
+  }
+ ],
+ "open_design": [
+  {
+   "account": "OpenDesign Go",
+   "sessionId": "218b65e8bb4c5cbb04e8d3d99f5987344cc0ece379b76191cca07918692a855c",
+   "second_sessionId": "218b65e8bb4c5cbb04e8d3d99f5987344cc0ece379b76191cca07918692a855c",
+   "r1_http": 200,
+   "r2_http": 200,
+   "same_account": true,
+   "r2_stickyHit": true,
+   "prompt_tokens": 2991,
+   "r1_cached": 0,
+   "r2_cached": 2944
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 > 执行日期：2026-12-26 ｜ 执行角色：本任务唯一执行者（L2）｜ 机器：Redmi（Windows 11 Home China）
 > 配套机器可读终态：同目录 `agent2api-final-deployment-state.json`
-> 原始证据目录：同目录 `agent2api-evidence/`（stage0-state / pool-tests / dual-entry-tests / model-chat-tests / special-protocol-tests / image-tests / error-handling-tests / failover-tests / agnes-tests / upstream-metadata-20261226 / final-verification）
+> 原始证据目录：同目录 `agent2api-evidence/`（stage0-state / pool-tests / dual-entry-tests / model-chat-tests / special-protocol-tests / image-tests / error-handling-tests / failover-tests / agnes-tests / session-cache-evidence / upstream-metadata-20261226 / final-verification，共 12 个 JSON）
 > 所有密钥全程脱敏；本报告不含任何密钥明文。
 
 ---
@@ -18,7 +18,7 @@
 | 机器可读登记表（无密钥） | `E:\LLM-Vault\method-Agent2API-provider-registry.json` | ✅ |
 | 原统一配置指南引用 | `E:\LLM-Vault\method-技术-渠道与模型统一配置指南.md` 文首新增 1 条引用（保持 LF；改前备份 `.bak-20261226-pre-agent2api`） | ✅ |
 | 阶段 1 备份 | `D:\backup\agent2api-20261226-pre-order-final` | ✅ |
-| 证据集 | `…\workspace\documents\agent2api-evidence\`（11 个 JSON） | ✅ |
+| 证据集 | `…\workspace\documents\agent2api-evidence\`（12 个 JSON，含 `session-cache-evidence.json`） | ✅ |
 
 **关键数字**：6 个独立 Provider / 6 个独立账号；15 个模型登记（含 2 个隐藏/禁用项：TokenRhythm DS 1214 原始 ID disabled + OpenCode 上游真名）；`/v1/models` 16 项（含 3 个路由组入口名：`ds-4.1`、`deepseek-v4.1-flash`、`ds-4.1-1214`）；2 个路由组（成员完全相同）；1 把 Gateway Key（main-pool）；监听 `127.0.0.1:3065`。
 
@@ -90,7 +90,7 @@
 - 每个成员只绑自己的账号（`accounts=[各自 acct id]`），组内不跨账号混用；不混入其他模型家族。
 - **轮询实测**（`pool-tests.json`）：6 条不同首句请求 → OpenCode Go 2 ×2 / OpenCode Go 1 ×2 / OpenDesign Go ×2，全部 200 content=`OK`；OpenCode 行 `upstream_model=deepseek-v4.1-flash`，OpenDesign 行 `upstream_model=deepseek-v4.1-flash-1214`。
 - **双入口实测**（`dual-entry-tests.json`）：`deepseek-v4.1-flash` 与 `ds-4.1` 各发 3 条不同会话 → 均覆盖三账号（各 1 次）且全 200；同首条消息二次请求均 `stickyHit=true` 命中同一账号。响应 `model` 字段均回显 `ds-4.1`（Agent2API 路由组行为）。
-- **OpenCode `x-opencode-session`**：上游强制要求（缺头/空头 → 400 `MissingSessionID`，两账号新旧端点均实测）；网关对其 `baseUrl` 逐字匹配 `https://opencode.ai/zen/go/v1` 时自动补该头（v3.7.5 源码 `emulation::apply_go_headers`，会话 id 由首条 user 消息 SHA-256 派生 `ses_<12hex><14base62>`，低 12 位 0xFFE；同会话稳定、不同会话独立）；经网关真实请求全部 200，间接证明头部已正确携带。`debugMode` 抓包本次未落 `debug_traffic`（0 条），原值未存档，见 §13。
+- **OpenCode `x-opencode-session`**：上游强制要求（缺头/空头 → 400 `MissingSessionID`，两账号新旧端点均实测）；网关对其 `baseUrl` 逐字匹配 `https://opencode.ai/zen/go/v1` 时自动补该头（v3.7.5 源码 `emulation::apply_go_headers`，会话 id 由首条 user 消息 SHA-256 派生 `ses_<12hex><14base62>`，低 12 位 0xFFE；同会话稳定、不同会话独立）；经网关真实请求全部 200。**补测上游缓存实证（`session-cache-evidence.json`，2026-12-26）**：约 2991 prompt tokens 的同一首句长对话连续请求两次——OpenCode Go 1：r1 `cached_tokens=0` → r2 `cached_tokens=2816`，同账号、`stickyHit=true`、`sessionId` 相同；OpenCode Go 2：同样 0→2816；OpenDesign Go：0→2944；换不同首句 → 新 `sessionId`、命中另一账号、缓存从 0 起。证明稳定会话头确实送达上游并产生会话亲和缓存，不同会话独立。`debugMode` 抓包本次未落 `debug_traffic`（0 条），头部原值未存档，见 §13。
 - **单成员成功实证**：OpenCode Go 2 200（2.95s，`OK`）、OpenCode Go 1 200（1.36s，`OK`）、OpenDesign Go 200（1.61s，`OK`，上游 `deepseek-v4.1-flash-1214`）；OpenCode 直连两账号各自 200。
 - **Tool Calling / SSE / 显式入口**：`tools=[get_weather]` → 200 `finish_reason=tool_calls`，`tool_calls=[{function:{name:"get_weather",arguments:"{\"city\": \"北京\"}"}}]`；SSE 200 27 个 data 事件 + `[DONE]`，拼接内容 `123456`（命中 OpenDesign Go）；`ds-4.1-1214` 200（OpenCode Go 2，响应 `model=ds-4.1-1214`）。
 - **429 立即换号**（临时桩实测，`failover-tests.json`）：临时组 `stub-429-test`（429 桩 + OpenCode Go 1）→ HTTP 200 由 OpenCode Go 1 返回；`attempts=2`，链 `[("TEST-Stub-429",429,errorPolicy.action="switch_account"), ("OpenCode Go 1",200)]`（429 不重试该账号，立即换号）；测后临时组/Provider 已删除。
@@ -137,7 +137,7 @@
 | 10 | TokenRhythm | `bge-m3` | **PASS** | `/v1/embeddings` 单条 200 → 1024 维 float；批量 200 → 2×1024；`usage prompt_tokens 6 / 10`；Chat 路径 400 `embedding_endpoint_required` |
 | 11 | TokenRhythm | `qwen-image-2.0` | **PASS**（生图） | `/v1/images/generations` 1 次 200（7.47s）→ `data[0].b64_json` PNG（1,690,284 字符，头 `iVBORw0KGgo`）；Chat 路径 400 `image_generation_required`；编辑仅路由验证（缺图 400） |
 | 12 | TokenRhythm | `wan2.7-image` | **PASS**（生图） | `/v1/images/generations` 1 次 200（15.62s）→ `b64_json` PNG（2,225,276 字符）；Chat 路径 400；编辑仅路由验证 |
-| 13 | Agnes AI International | `agnes-3.0-flash` | **PASS** | 经 `.cn` 备线：非流式 200（0.61s）`OK`；SSE 200 `1\n2\n3\n4\n5`；Tool 200 `tool_calls`；多轮 200 `小明`；`.com` POST chat SSL EOF/网关 502 超时已记录 |
+| 13 | Agnes AI International | `agnes-3.0-flash` | **PASS** | 经 `.cn` 备线：非流式 200 `OK`（0.55s）；SSE 200 `1\n2\n3\n4\n5`；Tool 200 `tool_calls` get_weather；多轮 200 `小明`。`.com` 二次复测：python 直连 POST chat 3/3 200，但 Agent2API 网关（系统代理与账号直连两种出口）访问 `.com` POST 均 30s 连接超时→502，故正式流量按执行令用 `.cn` 国际版备线 |
 | 14 | Xiaomi MiMo Token Plan | `mimo-v2.6-flash` | **PASS** | 非流式 200 `OK`（rlen=62，reasoning_tokens=18）；SSE 200；Tool 200 `tool_calls`；多轮 200 `小明。` |
 | 15 | Xiaomi MiMo Token Plan | `mimo-v2.6-pro` | **PASS** | 非流式 200 `OK`（rlen=58，reasoning_tokens=17）；SSE 200；Tool 200；多轮 200 `小明` |
 
@@ -214,7 +214,7 @@ ds-4.1-1214                  chat       routing_group=true
 |---|---|---|---|
 | 图片编辑付费验收 | 未做（按令限额） | 每模型最多 1 次计费验收已用于文生图；编辑仅验证网关路由存在（缺参考图 400）与官方能力登记 `imageEditing=true` | 如需补测：任选一模型发一次带参考图 `/v1/images/edits`（约 ¥0.20/张） |
 | OpenDesign / TokenRhythm / MiMo / Agnes 实际账号剩余额度 | 未知/不可查询 | 无公开查额 API 或需登录控制台；本次未登录、不推算（公开额度与实际余量分列在登记表） | 登录各控制台用量/账单页人工核 |
-| Agnes 官方 `.com` 连通性 | 不稳定 | 本次 `.com` GET models 一度 200，但 POST chat 出现 SSL EOF / 网关 30s 超时 502；已按令切 `.cn` 国际版备线（同 Key，TLS 正常）。`.com` 仍为官方首选地址 | `.com` 网络恢复后重测 POST chat 200 再改回 baseUrl |
+| Agnes 官方 `.com` 连通性 | 网关出口不通（直连 Python 可用） | `.com` 直连 python POST chat 3/3 200；但 Agent2API 网关走系统代理（127.0.0.1:7890）与账号级直连两种出口访问 `.com` POST 均 30s 连接超时→502（疑 IPv6/SNI 阻断或 Rust 出口差异）；已按令用 `.cn` 国际版备线（同 Key，TLS 正常，未 curl -k，账号出口恢复默认） | 网关出口能访问 `.com` 后：重测经网关 POST `.com` 200 再改回 baseUrl |
 | OpenCode `x-opencode-session` 上游头原值抓包 | 间接验证 | `debugMode` 开启后 `debug_traffic` 表仍 0 条（未采集到自定义提供商报文）；证据为上游缺头 400 + 网关带请求 200 + 源码派生规则（SHA-256 首条 user 消息）+ 会话粘性实测 | 若能取得抓包/自定义 provider 调试采集可补原值存档 |
 | 开机重启后自启 | 已配置未实机重启 | 服务 `START_TYPE=AUTO_START` 且本次重启服务成功；未物理重启电脑 | 下次重启电脑后核 `/health` 与 `netstat 127.0.0.1:3065` |
 | OpenCode 新官方端点 `/inference/go/openai/v1` 切换 | 未切换（有意保留） | v3.7.5 源码仅对 `/zen/go/v1` 逐字匹配自动补 `x-opencode-session`；现用官方称「兼容别名」的 `/zen/go/v1` 实测 200，新端点补头后亦 200 | 升级 Agent2API 支持新端点后切换并回归 |
@@ -244,7 +244,7 @@ ds-4.1-1214                  chat       routing_group=true
 2. OpenCode 官方新端点 `/inference/go/openai/v1` 未切换（v3.7.5 自动会话头只认 `/zen/go/v1`）。
 3. 同一路由组以 matcher 精确别名同时提供 `ds-4.1` 与 `deepseek-v4.1-flash`；响应 `model` 回显组主名 `ds-4.1`。
 4. TokenRhythm Decision 经官方兼容 `/v1/systemone` 接入网关（官方 `/v1/decision` 直连可用；`/v1/decisions` 404）。
-5. Agnes 使用 `.cn` 国际版备线（`.com` 本次 POST 推理失败）。
+5. Agnes 使用 `.cn` 国际版备线（`.com` python 直连 3/3 200，但 Agent2API 网关两种出口访问 `.com` POST 均 30s 超时→502）。
 6. 图片模型实际返回 `b64_json`（PNG）而非 URL；编辑未做付费验收。
 7. OpenDesign `deepseek-v4.1-flash-1214` 上游 `max_completion_tokens=32000`（网关目录显示 384000 系 models.dev 元数据，以登记表为准）。
 8. `allowedModels` 复测已生效（更新迁移期「不生效」结论）。

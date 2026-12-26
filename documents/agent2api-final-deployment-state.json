@@ -1330,15 +1330,22 @@
     "tool": {
      "http": 200,
      "finish": "tool_calls",
-     "tool_calls": true,
-     "tool_call_head": "[{\"function\": {\"arguments\": \"{\\\"city\\\": \\\"北京\\\"}\", \"name\": \"get_weather\"}, \"id\": \"call_09efed2827604dcaa1d25e0f\", \"type\":"
+     "tool_calls": true
     },
     "multiturn": {
      "http": 200,
      "content": "小明"
     },
     "base_url": "https://apihub.agnes-ai.cn/v1（国际版备线）",
-    "com_probe": "GET /v1/models 200 但 POST chat SSL EOF/网关 502 超时；按令改用 .cn"
+    "com_probe": "GET /v1/models 200 但 POST chat SSL EOF/网关 502 超时；按令改用 .cn",
+    "com_retest": "python 直连 .com POST chat 3/3 200；Agent2API 网关系统代理/账号直连两种出口访问 .com POST 均 30s 超时→502；按令用 .cn 备线",
+    "egress": "默认（账号 proxy 已恢复 null）",
+    "nonstream": {
+     "http": 200,
+     "sec": 0.55,
+     "content": "OK",
+     "finish": "stop"
+    }
    }
   },
   {
@@ -1778,9 +1785,9 @@
   },
   {
    "item": "Agnes 官方 .com 连通性",
-   "status": "FLAKY",
-   "reason": "本次 POST chat SSL EOF/网关 30s 超时 502；已用 .cn 国际版备线；.com 为官方首选，恢复后可切回（改 baseUrl）",
-   "unlock": "待网络/.com 恢复后重测 POST /v1/chat/completions 200 再切回"
+   "status": "GATEWAY_EGRESS_BLOCKED（直连可用）",
+   "reason": "python 直连 .com POST chat 3/3 200；Agent2API 网关走系统代理(127.0.0.1:7890)与账号级直连两种出口访问 .com POST 均 30s 连接超时→502；按令正式流量用 .cn 国际版备线（同 Key，TLS 正常，账号出口已恢复默认）",
+   "unlock": "网关出口可访问 .com 后：经网关重测 POST .com 200 再改回 baseUrl"
   },
   {
    "item": "OpenCode x-opencode-session 上游头抓包原值",
@@ -1913,5 +1920,49 @@
   "workbuddy": "仍指 3000（未改）",
   "cindy_pi": "~/.pi/agent/models.json 仍 new-api 3000（未改）",
   "ai_workbench": "dsh-failover → http://127.0.0.1:3065/v1，默认 ds-4.1（未改；ds-4.1 实测 200）"
+ },
+ "session_header_evidence": {
+  "note": "同会话二次请求上游缓存命中（cached_tokens）证明 x-opencode-session 稳定送达；不同首句会话 sessionId 不同",
+  "evidence_file": "documents/agent2api-evidence/session-cache-evidence.json",
+  "open_code": [
+   {
+    "account": "OpenCode Go 1",
+    "sessionId": "b54c727c6afb9b6e54a2c597c22e46e320cda43933626206464c90d77bfcbf74",
+    "second_sessionId": "b54c727c6afb9b6e54a2c597c22e46e320cda43933626206464c90d77bfcbf74",
+    "r1_http": 200,
+    "r2_http": 200,
+    "same_account": true,
+    "r2_stickyHit": true,
+    "prompt_tokens": 2991,
+    "r1_cached": 0,
+    "r2_cached": 2816
+   },
+   {
+    "account": "OpenCode Go 2",
+    "sessionId": "45904457bfdf600914461619c6a863ea28038076ce310c5862111709cd2841e8",
+    "second_sessionId": "45904457bfdf600914461619c6a863ea28038076ce310c5862111709cd2841e8",
+    "r1_http": 200,
+    "r2_http": 200,
+    "same_account": true,
+    "r2_stickyHit": true,
+    "prompt_tokens": 2991,
+    "r1_cached": 0,
+    "r2_cached": 2816
+   }
+  ],
+  "open_design": [
+   {
+    "account": "OpenDesign Go",
+    "sessionId": "218b65e8bb4c5cbb04e8d3d99f5987344cc0ece379b76191cca07918692a855c",
+    "second_sessionId": "218b65e8bb4c5cbb04e8d3d99f5987344cc0ece379b76191cca07918692a855c",
+    "r1_http": 200,
+    "r2_http": 200,
+    "same_account": true,
+    "r2_stickyHit": true,
+    "prompt_tokens": 2991,
+    "r1_cached": 0,
+    "r2_cached": 2944
+   }
+  ]
  }
 }
